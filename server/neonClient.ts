@@ -1,3 +1,5 @@
+import crypto from "crypto";
+
 export type PipelineQueueName =
   | "research"
   | "re_research"
@@ -14,6 +16,28 @@ interface EnvSlotResult {
   value: string;
 }
 
+interface NeonAuthSession {
+  sessionToken: string;
+  email: string;
+  name?: string;
+  neonJwt: string;
+  jwtExpMs: number;
+  cookies: string;
+  createdAt: number;
+}
+
+const activeSessions = new Map<string, NeonAuthSession>();
+const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
+
+function pruneExpiredSessions() {
+  const now = Date.now();
+  for (const [k, s] of activeSessions.entries()) {
+    if (now - s.createdAt > SESSION_TTL_MS) {
+      activeSessions.delete(k);
+    }
+  }
+}
+
 function pickEnv(candidates: string[]): EnvSlotResult {
   for (const name of candidates) {
     const raw = process.env[name];
@@ -26,6 +50,7 @@ function pickEnv(candidates: string[]): EnvSlotResult {
 
 export function inspectPipelineEnvVars(): {
   neonUrlVar: string | null;
+  neonAuthUrlVar: string | null;
   neonKeyVar: string | null;
   commandCodeKeyVar: string | null;
   firecrawlKeyVar: string | null;
@@ -40,6 +65,11 @@ export function inspectPipelineEnvVars(): {
     "NEON_DATA_URL",
     "neon_data_api_url",
     "neon_data_api",
+  ]);
+  const neonAuthUrl = pickEnv([
+    "NEON_AUTH_URL",
+    "NEON_AUTH_BASE_URL",
+    "neon_auth_url",
   ]);
   const neonKey = pickEnv([
     "NEON_DATA_API_KEY",
@@ -77,6 +107,7 @@ export function inspectPipelineEnvVars(): {
 
   return {
     neonUrlVar: neonUrl.varName,
+    neonAuthUrlVar: neonAuthUrl.varName,
     neonKeyVar: neonKey.varName,
     commandCodeKeyVar: ccKey.varName,
     firecrawlKeyVar: fcKey.varName,
@@ -86,9 +117,32 @@ export function inspectPipelineEnvVars(): {
   };
 }
 
+function validateHttpsPublicUrl(rawUrl: string, label: string): URL {
+  let parsed: URL;
+  try {
+    parsed = new URL(rawUrl);
+  } catch {
+    throw new Error(`${label} is not a valid URL.`);
+  }
+  if (parsed.protocol !== "https:") {
+    throw new Error(`${label} must use https://.`);
+  }
+  const host = parsed.hostname.toLowerCase();
+  if (
+    host === "localhost" ||
+    host.startsWith("127.") ||
+    host.startsWith("10.") ||
+    host.startsWith("192.168.") ||
+    host === "169.254.169.254"
+  ) {
+    throw new Error(`${label} host is not permitted.`);
+  }
+  return parsed;
+}
+
 function getValidatedNeonConfig(): {
   baseUrl: string;
-  apiKey: string;
+  staticKey: string;
   host: string;
 } {
   const urlSlot = pickEnv([
@@ -115,33 +169,381 @@ function getValidatedNeonConfig(): {
     );
   }
 
-  let parsed: URL;
+  const parsed = validateHttpsPublicUrl(urlSlot.value, "NEON_DATA_API_URL");
+  return {
+    baseUrl: urlSlot.value.replace(/\/+$/, ""),
+    staticKey: keySlot.value,
+    host: parsed.hostname,
+  };
+}
+
+function getValidatedNeonAuthUrl(): string {
+  const authSlot = pickEnv([
+    "NEON_AUTH_URL",
+    "NEON_AUTH_BASE_URL",
+    "neon_auth_url",
+  ]);
+  if (!authSlot.value) {
+    throw new Error("NEON_AUTH_URL is not configured in environment variables.");
+  }
+  let clean = authSlot.value.trim().replace(/\/+$/, "");
+  clean = clean.replace(/\/\.well-known\/jwks\.json$/i, "");
+  validateHttpsPublicUrl(clean, "NEON_AUTH_URL");
+  return clean;
+}
+
+function parseJwtExpMs(jwt: string): number {
   try {
-    parsed = new URL(urlSlot.value);
+    const parts = jwt.split(".");
+    if (parts.length !== 3) return Date.now() + 10 * 60 * 1000;
+    const payloadJson = Buffer.from(parts[1], "base64url").toString("utf8");
+    const payload = JSON.parse(payloadJson) as { exp?: number };
+    if (typeof payload.exp === "number" && Number.isFinite(payload.exp)) {
+      return payload.exp * 1000;
+    }
   } catch {
-    throw new Error("NEON_DATA_API_URL is not a valid URL.");
+    // Fallback
+  }
+  return Date.now() + 10 * 60 * 1000;
+}
+
+function looksLikeJwt(val: string | null | undefined): boolean {
+  if (!val) return false;
+  const parts = val.trim().split(".");
+  return parts.length === 3 && parts.every((p) => p.length > 0);
+}
+
+function extractSetCookieHeader(resp: Response): string {
+  const anyHeaders = resp.headers as unknown as {
+    getSetCookie?: () => string[];
+  };
+  let rawCookies: string[] = [];
+  if (typeof anyHeaders.getSetCookie === "function") {
+    rawCookies = anyHeaders.getSetCookie();
+  } else {
+    const single = resp.headers.get("set-cookie");
+    if (single) rawCookies = [single];
+  }
+  const pairs: string[] = [];
+  for (const c of rawCookies) {
+    const firstPart = c.split(";")[0]?.trim();
+    if (firstPart && firstPart.includes("=")) {
+      pairs.push(firstPart);
+    }
+  }
+  return pairs.join("; ");
+}
+
+async function fetchJwtFromAuthTokenEndpoint(
+  authUrl: string,
+  cookies: string,
+  sessionBearer?: string
+): Promise<string | null> {
+  if (!cookies && !sessionBearer) return null;
+  const authOrigin = new URL(authUrl).origin;
+  const buildHeaders = (): Record<string, string> => {
+    const h: Record<string, string> = {
+      Accept: "application/json",
+      Origin: authOrigin,
+      Referer: `${authOrigin}/`,
+    };
+    if (cookies) h.Cookie = cookies;
+    if (sessionBearer) h.Authorization = `Bearer ${sessionBearer}`;
+    return h;
+  };
+
+  for (const pathSuffix of ["/token", "/get-session"]) {
+    try {
+      const resp = await fetch(`${authUrl}${pathSuffix}`, {
+        method: "GET",
+        headers: buildHeaders(),
+        signal: AbortSignal.timeout(10000),
+      });
+      const headerJwt = resp.headers.get("set-auth-jwt");
+      if (looksLikeJwt(headerJwt)) return headerJwt!.trim();
+      if (!resp.ok) continue;
+      try {
+        const data = (await resp.json()) as {
+          token?: string;
+          access_token?: string;
+          jwt?: string;
+        };
+        if (looksLikeJwt(data?.token)) return data.token!.trim();
+        if (looksLikeJwt(data?.access_token)) return data.access_token!.trim();
+        if (looksLikeJwt(data?.jwt)) return data.jwt!.trim();
+      } catch {
+        // Ignore non-JSON body
+      }
+    } catch {
+      // Try next endpoint
+    }
+  }
+  return null;
+}
+
+export async function probeNeonAuthCapabilities(): Promise<{
+  authConfigured: boolean;
+  dataApiConfigured: boolean;
+  okStatus: number | null;
+  jwksStatus: number | null;
+  jwksKeyCount: number;
+  tokenEndpointStatus: number | null;
+  dataApiRootStatus: number | null;
+  dataApiWwwAuth: string | null;
+}> {
+  let authUrl = "";
+  let dataApiUrl = "";
+  try {
+    authUrl = getValidatedNeonAuthUrl();
+  } catch {
+    authUrl = "";
+  }
+  try {
+    dataApiUrl = getValidatedNeonConfig().baseUrl;
+  } catch {
+    dataApiUrl = "";
   }
 
-  if (parsed.protocol !== "https:") {
-    throw new Error("NEON_DATA_API_URL must use https://.");
+  let okStatus: number | null = null;
+  let jwksStatus: number | null = null;
+  let jwksKeyCount = 0;
+  let tokenEndpointStatus: number | null = null;
+  let dataApiRootStatus: number | null = null;
+  let dataApiWwwAuth: string | null = null;
+
+  if (authUrl) {
+    try {
+      const r = await fetch(`${authUrl}/ok`, { signal: AbortSignal.timeout(6000) });
+      okStatus = r.status;
+    } catch {
+      okStatus = 0;
+    }
+    try {
+      const r = await fetch(`${authUrl}/.well-known/jwks.json`, {
+        signal: AbortSignal.timeout(6000),
+      });
+      jwksStatus = r.status;
+      if (r.ok) {
+        const j = (await r.json()) as { keys?: unknown[] };
+        jwksKeyCount = Array.isArray(j?.keys) ? j.keys.length : 0;
+      }
+    } catch {
+      jwksStatus = 0;
+    }
+    try {
+      const r = await fetch(`${authUrl}/token`, { signal: AbortSignal.timeout(6000) });
+      tokenEndpointStatus = r.status;
+    } catch {
+      tokenEndpointStatus = 0;
+    }
   }
 
-  const host = parsed.hostname.toLowerCase();
-  if (
-    host === "localhost" ||
-    host.startsWith("127.") ||
-    host.startsWith("10.") ||
-    host.startsWith("192.168.") ||
-    host === "169.254.169.254"
-  ) {
-    throw new Error("NEON_DATA_API_URL host is not permitted.");
+  if (dataApiUrl) {
+    try {
+      const r = await fetch(`${dataApiUrl}/`, { signal: AbortSignal.timeout(6000) });
+      dataApiRootStatus = r.status;
+      dataApiWwwAuth = r.headers.get("www-authenticate");
+    } catch {
+      dataApiRootStatus = 0;
+    }
   }
 
   return {
-    baseUrl: urlSlot.value.replace(/\/+$/, ""),
-    apiKey: keySlot.value,
-    host: parsed.hostname,
+    authConfigured: Boolean(authUrl),
+    dataApiConfigured: Boolean(dataApiUrl),
+    okStatus,
+    jwksStatus,
+    jwksKeyCount,
+    tokenEndpointStatus,
+    dataApiRootStatus,
+    dataApiWwwAuth,
   };
+}
+
+export async function authenticateWithNeonAuth(params: {
+  mode: "sign-in" | "sign-up";
+  email: string;
+  password: string;
+  name?: string;
+}): Promise<{
+  sessionToken: string;
+  user: { email: string; name?: string };
+  expiresAt: string;
+}> {
+  pruneExpiredSessions();
+  const authUrl = getValidatedNeonAuthUrl();
+  const authOrigin = new URL(authUrl).origin;
+  const email = String(params.email || "").trim();
+  const password = String(params.password || "");
+  if (!email || !password) {
+    throw new Error("Email and password are required.");
+  }
+
+  const endpoint =
+    params.mode === "sign-up"
+      ? `${authUrl}/sign-up/email`
+      : `${authUrl}/sign-in/email`;
+
+  const payload =
+    params.mode === "sign-up"
+      ? {
+          email,
+          password,
+          name: (params.name || email.split("@")[0] || "Researcher").trim(),
+        }
+      : { email, password };
+
+  const resp = await fetch(endpoint, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      Origin: authOrigin,
+      Referer: `${authOrigin}/`,
+    },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(15000),
+  });
+
+  const rawText = await resp.text();
+  let bodyJson: Record<string, unknown> = {};
+  try {
+    if (rawText.trim()) bodyJson = JSON.parse(rawText) as Record<string, unknown>;
+  } catch {
+    bodyJson = {};
+  }
+
+  if (!resp.ok) {
+    const rawMsg =
+      (typeof bodyJson.message === "string" && bodyJson.message) ||
+      (typeof bodyJson.error === "string" && bodyJson.error) ||
+      `Neon Auth HTTP ${resp.status}${rawText ? `: ${rawText.slice(0, 140)}` : ""}`;
+    if (
+      params.mode === "sign-in" &&
+      /invalid email or password/i.test(rawMsg)
+    ) {
+      throw new Error(
+        "Invalid email or password in Neon Auth. (Note: Neon Auth database users are separate from your Neon Console login — switch to 'Create Account' if you have not registered in this project's Neon Auth yet.)"
+      );
+    }
+    throw new Error(rawMsg);
+  }
+
+  const cookies = extractSetCookieHeader(resp);
+  let jwt = resp.headers.get("set-auth-jwt")?.trim() || "";
+  const bodyToken =
+    typeof bodyJson.token === "string" ? bodyJson.token.trim() : "";
+  const sessionObj = bodyJson.session as Record<string, unknown> | undefined;
+  const sessionAccessToken =
+    typeof sessionObj?.access_token === "string"
+      ? sessionObj.access_token.trim()
+      : "";
+  const sessionObjToken =
+    typeof sessionObj?.token === "string" ? sessionObj.token.trim() : "";
+
+  if (!looksLikeJwt(jwt)) {
+    if (looksLikeJwt(bodyToken)) {
+      jwt = bodyToken;
+    } else if (looksLikeJwt(sessionAccessToken)) {
+      jwt = sessionAccessToken;
+    } else {
+      const exchanged = await fetchJwtFromAuthTokenEndpoint(
+        authUrl,
+        cookies,
+        bodyToken || sessionObjToken || undefined
+      );
+      if (exchanged) jwt = exchanged;
+    }
+  }
+
+  if (!looksLikeJwt(jwt)) {
+    throw new Error(
+      `Signed in to Neon Auth (${resp.status}), but no Data API JWT was returned (hasCookies=${Boolean(
+        cookies
+      )}, hasSessionToken=${Boolean(bodyToken || sessionObjToken)}). Ensure JWT / Data API Auth is enabled in Neon Console.`
+    );
+  }
+
+  const userObj = bodyJson.user as Record<string, unknown> | undefined;
+  const resolvedEmail =
+    typeof userObj?.email === "string" ? userObj.email : email;
+  const resolvedName =
+    typeof userObj?.name === "string" ? userObj.name : undefined;
+
+  const sessionToken = crypto.randomBytes(32).toString("hex");
+  const jwtExpMs = parseJwtExpMs(jwt);
+
+  activeSessions.set(sessionToken, {
+    sessionToken,
+    email: resolvedEmail,
+    name: resolvedName,
+    neonJwt: jwt,
+    jwtExpMs,
+    cookies,
+    createdAt: Date.now(),
+  });
+
+  return {
+    sessionToken,
+    user: { email: resolvedEmail, name: resolvedName },
+    expiresAt: new Date(jwtExpMs).toISOString(),
+  };
+}
+
+export function revokeNeonSession(sessionToken: string | null | undefined): void {
+  if (sessionToken) {
+    activeSessions.delete(sessionToken);
+  }
+}
+
+export function extractBearerSessionToken(
+  authHeader: string | undefined
+): string | null {
+  if (!authHeader) return null;
+  const match = authHeader.match(/^Bearer\s+([A-Za-z0-9._-]+)$/i);
+  return match ? match[1] : null;
+}
+
+export function getSessionUserInfo(
+  sessionToken: string | null
+): { authenticated: boolean; user?: { email: string; name?: string } } {
+  pruneExpiredSessions();
+  if (!sessionToken) return { authenticated: false };
+  const sess = activeSessions.get(sessionToken);
+  if (!sess) return { authenticated: false };
+  return {
+    authenticated: true,
+    user: { email: sess.email, name: sess.name },
+  };
+}
+
+export async function resolveNeonJwtForSession(
+  sessionToken: string | null
+): Promise<string> {
+  pruneExpiredSessions();
+  if (sessionToken) {
+    const sess = activeSessions.get(sessionToken);
+    if (sess) {
+      if (Date.now() > sess.jwtExpMs - 60_000 && sess.cookies) {
+        try {
+          const authUrl = getValidatedNeonAuthUrl();
+          const refreshed = await fetchJwtFromAuthTokenEndpoint(
+            authUrl,
+            sess.cookies
+          );
+          if (refreshed && looksLikeJwt(refreshed)) {
+            sess.neonJwt = refreshed;
+            sess.jwtExpMs = parseJwtExpMs(refreshed);
+          }
+        } catch {
+          // Keep existing JWT until natural expiry
+        }
+      }
+      return sess.neonJwt;
+    }
+  }
+  const cfg = getValidatedNeonConfig();
+  return cfg.staticKey;
 }
 
 export async function neonRequest<T = unknown>(
@@ -152,6 +554,7 @@ export async function neonRequest<T = unknown>(
     body?: unknown;
     prefer?: string[];
     signal?: AbortSignal;
+    sessionToken?: string | null;
   } = {}
 ): Promise<{
   ok: boolean;
@@ -161,6 +564,8 @@ export async function neonRequest<T = unknown>(
   error?: string;
 }> {
   const cfg = getValidatedNeonConfig();
+  const bearerJwt = await resolveNeonJwtForSession(options.sessionToken ?? null);
+
   const cleanPath = tableOrPath.replace(/^\/+/, "");
   const url = new URL(`${cfg.baseUrl}/${cleanPath}`);
 
@@ -175,9 +580,9 @@ export async function neonRequest<T = unknown>(
   const headers: Record<string, string> = {
     Accept: "application/json",
   };
-  if (cfg.apiKey) {
-    headers["Authorization"] = `Bearer ${cfg.apiKey}`;
-    headers["apikey"] = cfg.apiKey;
+  if (bearerJwt) {
+    headers["Authorization"] = `Bearer ${bearerJwt}`;
+    headers["apikey"] = bearerJwt;
   }
   if (options.body !== undefined) {
     headers["Content-Type"] = "application/json";
@@ -217,7 +622,13 @@ export async function neonRequest<T = unknown>(
     } catch {
       if (rawText) errMsg += `: ${rawText.slice(0, 240)}`;
     }
-    return { ok: false, status: resp.status, data: null, totalCount, error: errMsg };
+    return {
+      ok: false,
+      status: resp.status,
+      data: null,
+      totalCount,
+      error: errMsg,
+    };
   }
 
   if (!rawText.trim()) {
@@ -282,24 +693,38 @@ const QUEUE_FILTERS: Record<PipelineQueueName, Record<string, string>> = {
   },
 };
 
-export async function getNeonQueueCounts(): Promise<{
+export async function getNeonQueueCounts(
+  sessionToken?: string | null
+): Promise<{
   connected: boolean;
   host?: string;
+  authMode: "neon_auth_session" | "static_jwt" | "unauthenticated";
   counts: Record<string, number | null>;
   tablesAccessible: Record<string, boolean>;
   error?: string;
 }> {
   let cfgHost = "";
+  let hasStaticKey = false;
   try {
-    cfgHost = getValidatedNeonConfig().host;
+    const cfg = getValidatedNeonConfig();
+    cfgHost = cfg.host;
+    hasStaticKey = Boolean(cfg.staticKey);
   } catch (err) {
     return {
       connected: false,
+      authMode: "unauthenticated",
       counts: {},
       tablesAccessible: {},
       error: err instanceof Error ? err.message : "Neon Data API not configured.",
     };
   }
+
+  const sessInfo = getSessionUserInfo(sessionToken ?? null);
+  const authMode = sessInfo.authenticated
+    ? "neon_auth_session"
+    : hasStaticKey
+    ? "static_jwt"
+    : "unauthenticated";
 
   const counts: Record<string, number | null> = {};
   const queueNames: PipelineQueueName[] = [
@@ -326,6 +751,7 @@ export async function getNeonQueueCounts(): Promise<{
           ...QUEUE_FILTERS[q],
         },
         prefer: ["count=exact"],
+        sessionToken,
       });
       if (!r.ok && !firstError) {
         firstError = r.error;
@@ -346,6 +772,7 @@ export async function getNeonQueueCounts(): Promise<{
     const probe = await neonRequest<unknown[]>(tbl, {
       method: "GET",
       query: { select: "*", limit: "1" },
+      sessionToken,
     });
     tablesAccessible[tbl] = probe.ok;
   }
@@ -353,9 +780,12 @@ export async function getNeonQueueCounts(): Promise<{
   return {
     connected: tablesAccessible.institutions,
     host: cfgHost,
+    authMode,
     counts,
     tablesAccessible,
-    ...(firstError && !tablesAccessible.institutions ? { error: firstError } : {}),
+    ...(firstError && !tablesAccessible.institutions
+      ? { error: firstError }
+      : {}),
   };
 }
 
@@ -364,6 +794,7 @@ export async function fetchQueueInstitutions(params: {
   limit: number;
   offset?: number;
   search?: string;
+  sessionToken?: string | null;
 }): Promise<{
   rows: Array<Record<string, unknown>>;
   stagingById: Record<string, Record<string, unknown>>;
@@ -394,6 +825,7 @@ export async function fetchQueueInstitutions(params: {
     method: "GET",
     query,
     prefer: ["count=exact"],
+    sessionToken: params.sessionToken,
   });
 
   if (!res.ok) {
@@ -415,6 +847,7 @@ export async function fetchQueueInstitutions(params: {
           select: "*",
           institution_id: `in.(${ids.join(",")})`,
         },
+        sessionToken: params.sessionToken,
       }
     );
     if (stgRes.ok && Array.isArray(stgRes.data)) {
@@ -432,7 +865,10 @@ export async function fetchQueueInstitutions(params: {
   };
 }
 
-export async function fetchInstitutionBundle(institutionId: string): Promise<{
+export async function fetchInstitutionBundle(
+  institutionId: string,
+  sessionToken?: string | null
+): Promise<{
   institution: Record<string, unknown> | null;
   staging: Record<string, unknown> | null;
   sourceEvidence: Array<Record<string, unknown>>;
@@ -446,11 +882,13 @@ export async function fetchInstitutionBundle(institutionId: string): Promise<{
   const [instRes, stgRes, evRes, runsRes] = await Promise.all([
     neonRequest<Array<Record<string, unknown>>>("institutions", {
       query: { select: "*", id: `eq.${cleanId}`, limit: "1" },
+      sessionToken,
     }),
     neonRequest<Array<Record<string, unknown>>>(
       "institution_research_staging",
       {
         query: { select: "*", institution_id: `eq.${cleanId}`, limit: "1" },
+        sessionToken,
       }
     ),
     neonRequest<Array<Record<string, unknown>>>("source_evidence", {
@@ -460,6 +898,7 @@ export async function fetchInstitutionBundle(institutionId: string): Promise<{
         order: "fetched_at.desc",
         limit: "50",
       },
+      sessionToken,
     }),
     neonRequest<Array<Record<string, unknown>>>("research_runs", {
       query: {
@@ -468,6 +907,7 @@ export async function fetchInstitutionBundle(institutionId: string): Promise<{
         order: "started_at.desc",
         limit: "10",
       },
+      sessionToken,
     }),
   ]);
 
@@ -481,4 +921,77 @@ export async function fetchInstitutionBundle(institutionId: string): Promise<{
     sourceEvidence: evRes.ok && Array.isArray(evRes.data) ? evRes.data : [],
     researchRuns: runsRes.ok && Array.isArray(runsRes.data) ? runsRes.data : [],
   };
+}
+
+export async function patchInstitutionInNeon(
+  institutionId: string,
+  patch: Record<string, unknown>,
+  sessionToken?: string | null
+): Promise<Record<string, unknown>> {
+  const cleanId = String(institutionId || "").trim();
+  if (!/^[A-Za-z0-9._-]{2,120}$/.test(cleanId)) {
+    throw new Error("Invalid institution ID format.");
+  }
+
+  const res = await neonRequest<Array<Record<string, unknown>>>("institutions", {
+    method: "PATCH",
+    query: { id: `eq.${cleanId}` },
+    body: {
+      ...patch,
+      updated_at: new Date().toISOString(),
+    },
+    prefer: ["return=representation"],
+    sessionToken,
+  });
+
+  if (!res.ok) {
+    throw new Error(res.error || "Failed to update institution in Neon.");
+  }
+  return res.data?.[0] ?? {};
+}
+
+export async function upsertStagingInNeon(
+  institutionId: string,
+  stagingPayload: Record<string, unknown>,
+  sessionToken?: string | null
+): Promise<Record<string, unknown>> {
+  const cleanId = String(institutionId || "").trim();
+  if (!/^[A-Za-z0-9._-]{2,120}$/.test(cleanId)) {
+    throw new Error("Invalid institution ID format.");
+  }
+
+  const nowIso = new Date().toISOString();
+  const res = await neonRequest<Array<Record<string, unknown>>>(
+    "institution_research_staging",
+    {
+      method: "POST",
+      query: { on_conflict: "institution_id" },
+      body: {
+        ...stagingPayload,
+        institution_id: cleanId,
+        updated_at: nowIso,
+      },
+      prefer: ["resolution=merge-duplicates", "return=representation"],
+      sessionToken,
+    }
+  );
+
+  if (!res.ok) {
+    throw new Error(
+      res.error || "Failed to save staging research in Neon."
+    );
+  }
+  return res.data?.[0] ?? {};
+}
+
+export async function insertResearchRunInNeon(
+  runPayload: Record<string, unknown>,
+  sessionToken?: string | null
+): Promise<void> {
+  await neonRequest("research_runs", {
+    method: "POST",
+    body: runPayload,
+    prefer: ["return=minimal"],
+    sessionToken,
+  });
 }

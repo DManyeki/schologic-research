@@ -970,11 +970,18 @@ export function buildInstitutionRecords(
       triageState = prev.triageState;
     }
 
+    const neonId =
+      typeof activeRaw.id === "string" && activeRaw.id.trim()
+        ? activeRaw.id.trim()
+        : undefined;
+
     return {
-      id: prev?.id ?? `inst-${idx + 1}`,
+      id: prev?.id ?? neonId ?? `inst-${idx + 1}`,
+      neonId: prev?.neonId ?? neonId,
       rowIndex: idx,
       initialRaw,
       raw: activeRaw,
+      stagingRaw: prev?.stagingRaw ?? null,
       displayName,
       websiteUrl,
       locationLabel,
@@ -994,6 +1001,102 @@ export function buildInstitutionRecords(
       errorMessage: prev?.errorMessage,
     };
   });
+}
+
+export function buildDefaultRulesForNeonQueue(
+  queue: string,
+  columns: string[]
+): UnresolvedRuleConfig {
+  const defaultFilterSetup = buildDefaultColumnFilters(columns);
+  const noteField =
+    columns.find((c) => normalizeColName(c) === "research_note") ?? "";
+  const flaggedField =
+    columns.find((c) => normalizeColName(c) === "target_fields") ?? "";
+
+  const base: UnresolvedRuleConfig = {
+    matchLogic: defaultFilterSetup.matchLogic,
+    columnFilters: defaultFilterSetup.filters,
+    noteField,
+    flaggedField,
+    treatEmptyAsUnresolved: defaultFilterSetup.treatEmptyAsUnresolved,
+  };
+
+  if (queue === "flagged") {
+    return {
+      ...base,
+      matchLogic: "AND",
+      columnFilters: [
+        {
+          id: "neon-flagged",
+          column: columns.includes("verification_status")
+            ? "verification_status"
+            : base.columnFilters[0]?.column ?? "",
+          operator: "equals",
+          value: "flagged",
+          enabled: true,
+        },
+      ],
+    };
+  }
+  if (queue === "verification") {
+    return {
+      ...base,
+      matchLogic: "AND",
+      columnFilters: [
+        {
+          id: "neon-unverified",
+          column: columns.includes("verification_status")
+            ? "verification_status"
+            : base.columnFilters[0]?.column ?? "",
+          operator: "equals",
+          value: "unverified",
+          enabled: true,
+        },
+      ],
+    };
+  }
+  if (queue === "conflict") {
+    const conflictFilters: ColumnFilterRule[] = [];
+    if (columns.includes("sync_status")) {
+      conflictFilters.push({
+        id: "neon-conflict-sync",
+        column: "sync_status",
+        operator: "equals",
+        value: "conflict",
+        enabled: true,
+      });
+    }
+    if (columns.includes("research_origin")) {
+      conflictFilters.push({
+        id: "neon-conflict-origin",
+        column: "research_origin",
+        operator: "equals",
+        value: "conflict",
+        enabled: true,
+      });
+    }
+    return {
+      ...base,
+      matchLogic: "OR",
+      columnFilters: conflictFilters,
+    };
+  }
+  if (queue === "research" || queue === "re_research" || queue === "sync") {
+    return {
+      ...base,
+      matchLogic: "OR",
+      columnFilters: [
+        {
+          id: "neon-id-present",
+          column: columns.includes("id") ? "id" : columns[0] ?? "",
+          operator: "is_not_empty",
+          value: "",
+          enabled: true,
+        },
+      ],
+    };
+  }
+  return base;
 }
 
 export const SAMPLE_PYTHON_OUTPUT_JSON = JSON.stringify(

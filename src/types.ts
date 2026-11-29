@@ -106,9 +106,11 @@ export type TriageState =
 
 export interface InstitutionRecord {
   id: string;
+  neonId?: string;
   rowIndex: number;
   initialRaw: Record<string, unknown>;
   raw: Record<string, unknown>;
+  stagingRaw?: Record<string, unknown> | null;
   displayName: string;
   websiteUrl: string;
   locationLabel: string;
@@ -141,6 +143,115 @@ export type GeminiModelId =
   | 'gemini-3.1-flash-lite'
   | 'gemini-4-neon'
   | 'gemini-4-carbon';
+
+export type NeonQueueName =
+  | 'research'
+  | 're_research'
+  | 'sync'
+  | 'verification'
+  | 'flagged'
+  | 'conflict'
+  | 'verified'
+  | 'pending_review'
+  | 'all';
+
+export interface NeonStatusPayload {
+  env: {
+    neonUrlVar: string | null;
+    neonAuthUrlVar: string | null;
+    neonKeyVar: string | null;
+    commandCodeKeyVar: string | null;
+    firecrawlKeyVar: string | null;
+    tavilyKeyVar: string | null;
+    geminiKeyVar: string | null;
+    detectedKeyNames: string[];
+  };
+  evidence: {
+    evidenceRoot: string;
+    dossiersCount: number;
+    corpusDirectories: string[];
+    corpusFiles: Array<{ name: string; bytes: number; path: string }>;
+    corpusReady: boolean;
+  };
+  neon: {
+    connected: boolean;
+    host?: string;
+    authMode: 'neon_auth_session' | 'static_jwt' | 'unauthenticated';
+    counts: Record<string, number | null>;
+    tablesAccessible: Record<string, boolean>;
+    error?: string;
+  };
+  session?: {
+    authenticated: boolean;
+    user?: { email: string; name?: string };
+  };
+}
+
+export interface SyncDiffField {
+  column: string;
+  classification:
+    | 'unchanged'
+    | 'auto_fill'
+    | 'auto_upgrade'
+    | 'conflict'
+    | 'canonical_kept';
+  canonicalValue: unknown;
+  stagedValue: unknown;
+  recommendedValue: unknown;
+  reason: string;
+  existingConflictNote?: string;
+}
+
+export interface ResearchPreviewPayload {
+  institutionId: string;
+  institutionName: string;
+  modelUsed: string;
+  providerUsed: 'commandcode' | 'gemini';
+  dossierFound: boolean;
+  payload4Root: Record<string, unknown>;
+  ownershipByUrl: Record<string, string>;
+  socialAttemptLog: unknown;
+  flattenedColumns: Record<string, unknown>;
+  sourcesByColumn: Record<string, string[]>;
+  validation: {
+    isValid: boolean;
+    errors: string[];
+    warnings: string[];
+    operatorCount: number;
+    operators: string[];
+    quorumMet: boolean;
+  };
+  diffPreview: {
+    fields: SyncDiffField[];
+    conflictCount: number;
+    autoApplyCount: number;
+    unchangedCount: number;
+  };
+  externalSearchUsed: boolean;
+  externalSearchHits: Array<{ title: string; url: string; snippet: string }>;
+}
+
+export interface DeterministicVerifyPayload {
+  institutionId: string;
+  dossierPresent: boolean;
+  corpusLoaded: boolean;
+  corpusMatchesCount: number;
+  operatorCount: number;
+  operators: string[];
+  quorumOk: boolean;
+  confirmedFields: string[];
+  unverifiedFields: string[];
+  contradictedFields: string[];
+  fieldVerdicts: Record<
+    string,
+    {
+      status: 'confirmed' | 'unverified' | 'contradicted';
+      rationale: string;
+      sourceUrl?: string;
+    }
+  >;
+  recommendedVerificationStatus: 'verified' | 'flagged';
+}
 
 export interface VerifyInstitutionRequest {
   institutionName: string;
@@ -181,7 +292,7 @@ export interface VerifyInstitutionResponse {
   warnings?: string[];
 }
 
-export type DatasetFormat = 'csv' | 'json';
+export type DatasetFormat = 'csv' | 'json' | 'neon';
 
 export interface DatasetMeta {
   fileName: string;
@@ -189,4 +300,6 @@ export interface DatasetMeta {
   columnOrder: string[];
   jsonRootKey: string | null;
   importedAt: string;
+  neonQueue?: NeonQueueName;
 }
+

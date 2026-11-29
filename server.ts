@@ -12,10 +12,18 @@ import type {
   VerifyInstitutionResponse,
 } from "./src/types.ts";
 import {
+  authenticateWithNeonAuth,
+  extractBearerSessionToken,
   fetchInstitutionBundle,
   fetchQueueInstitutions,
   getNeonQueueCounts,
+  getSessionUserInfo,
+  insertResearchRunInNeon,
   inspectPipelineEnvVars,
+  patchInstitutionInNeon,
+  probeNeonAuthCapabilities,
+  revokeNeonSession,
+  upsertStagingInNeon,
   type PipelineQueueName,
 } from "./server/neonClient.ts";
 import {
@@ -23,6 +31,12 @@ import {
   readCachedEvidenceSnippet,
   readInstitutionDossier,
 } from "./server/evidenceStore.ts";
+import {
+  computeStagingDiffAndConflicts,
+  evaluateDeterministicVerification,
+  PROFILE_COLUMNS,
+} from "./server/pipelineEngine.ts";
+import { runStage1Research } from "./server/researchRunner.ts";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -748,15 +762,80 @@ app.get("/api/evidence/file/:id", (req, res) => {
   res.json(file);
 });
 
-app.get("/api/neon/status", async (_req, res) => {
+app.get("/api/neon/auth/probe", async (_req, res) => {
   try {
+    const info = await probeNeonAuthCapabilities();
+    res.json(info);
+  } catch (err) {
+    res.status(500).json({
+      error: err instanceof Error ? err.message : "Probe failed",
+    });
+  }
+});
+
+app.get("/api/neon/auth/session", (req, res) => {
+  const token = extractBearerSessionToken(req.headers.authorization);
+  res.json(getSessionUserInfo(token));
+});
+
+app.post("/api/neon/auth/sign-in", async (req, res) => {
+  try {
+    const { email, password } = (req.body ?? {}) as {
+      email?: string;
+      password?: string;
+    };
+    const result = await authenticateWithNeonAuth({
+      mode: "sign-in",
+      email: email ?? "",
+      password: password ?? "",
+    });
+    res.json(result);
+  } catch (err) {
+    res.status(401).json({
+      error: err instanceof Error ? err.message : "Neon sign-in failed.",
+    });
+  }
+});
+
+app.post("/api/neon/auth/sign-up", async (req, res) => {
+  try {
+    const { email, password, name } = (req.body ?? {}) as {
+      email?: string;
+      password?: string;
+      name?: string;
+    };
+    const result = await authenticateWithNeonAuth({
+      mode: "sign-up",
+      email: email ?? "",
+      password: password ?? "",
+      name,
+    });
+    res.json(result);
+  } catch (err) {
+    res.status(400).json({
+      error: err instanceof Error ? err.message : "Neon sign-up failed.",
+    });
+  }
+});
+
+app.post("/api/neon/auth/sign-out", (req, res) => {
+  const token = extractBearerSessionToken(req.headers.authorization);
+  revokeNeonSession(token);
+  res.json({ success: true });
+});
+
+app.get("/api/neon/status", async (req, res) => {
+  try {
+    const sessionToken = extractBearerSessionToken(req.headers.authorization);
     const envInfo = inspectPipelineEnvVars();
     const evidence = getEvidenceInventory();
-    const neon = await getNeonQueueCounts();
+    const neon = await getNeonQueueCounts(sessionToken);
+    const session = getSessionUserInfo(sessionToken);
     res.json({
       env: envInfo,
       evidence,
       neon,
+      session,
     });
   } catch (err) {
     res.status(500).json({
@@ -767,6 +846,7 @@ app.get("/api/neon/status", async (_req, res) => {
 
 app.get("/api/neon/institutions", async (req, res) => {
   try {
+    const sessionToken = extractBearerSessionToken(req.headers.authorization);
     const queue = String(req.query.queue ?? "all") as PipelineQueueName;
     const limit = Number(req.query.limit ?? 20);
     const offset = Number(req.query.offset ?? 0);
@@ -776,6 +856,7 @@ app.get("/api/neon/institutions", async (req, res) => {
       limit: Number.isFinite(limit) ? limit : 20,
       offset: Number.isFinite(offset) ? offset : 0,
       search,
+      sessionToken,
     });
     res.json(result);
   } catch (err) {
@@ -790,15 +871,21 @@ app.get("/api/neon/institutions", async (req, res) => {
 
 app.get("/api/neon/institution/:id", async (req, res) => {
   try {
-    const bundle = await fetchInstitutionBundle(req.params.id);
+    const sessionToken = extractBearerSessionToken(req.headers.authorization);
+    const bundle = await fetchInstitutionBundle(req.params.id, sessionToken);
     if (!bundle.institution) {
       res.status(404).json({ error: "Institution not found in Neon." });
       return;
     }
     const dossier = readInstitutionDossier(req.params.id);
+    const diff = computeStagingDiffAndConflicts(
+      bundle.institution,
+      bundle.staging
+    );
     res.json({
       ...bundle,
       dossier,
+      diff,
     });
   } catch (err) {
     res.status(500).json({
@@ -806,6 +893,352 @@ app.get("/api/neon/institution/:id", async (req, res) => {
         err instanceof Error
           ? err.message
           : "Failed to fetch institution bundle from Neon",
+    });
+  }
+});
+
+app.post("/api/pipeline/research", async (req, res) => {
+  try {
+    const sessionToken = extractBearerSessionToken(req.headers.authorization);
+    const body = (req.body ?? {}) as {
+      institutionId?: string;
+      institution?: Record<string, unknown>;
+      model?: string;
+      useExternalSearch?: boolean;
+      researcherHint?: string;
+    };
+
+    let inst = body.institution;
+    if (!inst && body.institutionId) {
+      const bundle = await fetchInstitutionBundle(
+        body.institutionId,
+        sessionToken
+      );
+      inst = bundle.institution ?? undefined;
+    }
+    if (!inst) {
+      res.status(400).json({ error: "institution or institutionId is required." });
+      return;
+    }
+
+    const preview = await runStage1Research({
+      institution: inst,
+      model: body.model,
+      useExternalSearch: Boolean(body.useExternalSearch),
+      researcherHint: body.researcherHint,
+    });
+
+    res.json(preview);
+  } catch (err) {
+    res.status(500).json({
+      error: err instanceof Error ? err.message : "Stage 1 research failed.",
+    });
+  }
+});
+
+app.post("/api/pipeline/save-staging", async (req, res) => {
+  try {
+    const sessionToken = extractBearerSessionToken(req.headers.authorization);
+    const body = (req.body ?? {}) as {
+      institutionId: string;
+      modelUsed?: string;
+      payload4Root: Record<string, unknown>;
+      flattenedColumns: Record<string, unknown>;
+      sourcesByColumn?: Record<string, string[]>;
+      validation?: Record<string, unknown>;
+    };
+    if (!body.institutionId || !body.flattenedColumns) {
+      res.status(400).json({
+        error: "institutionId and flattenedColumns are required.",
+      });
+      return;
+    }
+
+    const stagingCols: Record<string, unknown> = {};
+    for (const col of PROFILE_COLUMNS) {
+      if (col in body.flattenedColumns) {
+        stagingCols[col] = body.flattenedColumns[col];
+      }
+    }
+    stagingCols.research_data = body.payload4Root;
+    stagingCols.sources = body.sourcesByColumn ?? {};
+    stagingCols.validation = body.validation ?? {};
+    stagingCols.research_status = "researched";
+    stagingCols.executed_by = "veritashe-researcher";
+
+    const staging = await upsertStagingInNeon(
+      body.institutionId,
+      stagingCols,
+      sessionToken
+    );
+
+    const updatedInst = await patchInstitutionInNeon(
+      body.institutionId,
+      {
+        research_status: "researched",
+        research_data: body.payload4Root,
+        sources: body.sourcesByColumn ?? {},
+        sync_status: "pending",
+        last_writer: "research",
+      },
+      sessionToken
+    );
+
+    await insertResearchRunInNeon(
+      {
+        institution_id: body.institutionId,
+        started_at: new Date().toISOString(),
+        finished_at: new Date().toISOString(),
+        model: body.modelUsed || "stealth/glyph-cluster:free",
+        outcome: "success",
+        executed_by: "veritashe-researcher",
+      },
+      sessionToken
+    ).catch(() => {});
+
+    res.json({ success: true, staging, institution: updatedInst });
+  } catch (err) {
+    res.status(500).json({
+      error:
+        err instanceof Error ? err.message : "Failed to save research staging.",
+    });
+  }
+});
+
+app.post("/api/pipeline/sync-preview", async (req, res) => {
+  try {
+    const sessionToken = extractBearerSessionToken(req.headers.authorization);
+    const body = (req.body ?? {}) as {
+      institutionId?: string;
+      institution?: Record<string, unknown>;
+      staging?: Record<string, unknown> | null;
+    };
+
+    let inst = body.institution;
+    let staging = body.staging ?? null;
+    if (!inst && body.institutionId) {
+      const bundle = await fetchInstitutionBundle(
+        body.institutionId,
+        sessionToken
+      );
+      inst = bundle.institution ?? undefined;
+      if (!staging) staging = bundle.staging;
+    }
+    if (!inst) {
+      res.status(400).json({ error: "institution or institutionId is required." });
+      return;
+    }
+
+    const diff = computeStagingDiffAndConflicts(inst, staging);
+    res.json({ institutionId: inst.id, diff });
+  } catch (err) {
+    res.status(500).json({
+      error:
+        err instanceof Error ? err.message : "Failed to compute sync diff.",
+    });
+  }
+});
+
+app.post("/api/pipeline/sync-apply", async (req, res) => {
+  try {
+    const sessionToken = extractBearerSessionToken(req.headers.authorization);
+    const body = (req.body ?? {}) as {
+      institutionId: string;
+      updates: Record<string, unknown>;
+      remainingConflicts?: Array<Record<string, unknown>>;
+      routeToReResearchFields?: string[];
+      changelogEntry?: Record<string, unknown>;
+    };
+    if (!body.institutionId || !body.updates) {
+      res.status(400).json({ error: "institutionId and updates are required." });
+      return;
+    }
+
+    const bundle = await fetchInstitutionBundle(body.institutionId, sessionToken);
+    if (!bundle.institution) {
+      res.status(404).json({ error: "Institution not found in Neon." });
+      return;
+    }
+
+    const patch: Record<string, unknown> = {};
+    for (const col of PROFILE_COLUMNS) {
+      if (col in body.updates) {
+        patch[col] = body.updates[col];
+      }
+    }
+
+    const remainingConflicts = Array.isArray(body.remainingConflicts)
+      ? body.remainingConflicts
+      : [];
+    const routeFields = Array.isArray(body.routeToReResearchFields)
+      ? body.routeToReResearchFields
+      : [];
+
+    patch.conflict = remainingConflicts;
+    if (routeFields.length > 0) {
+      patch.research_origin = "conflict";
+      patch.research_status = "not_researched";
+      patch.target_fields = routeFields;
+      patch.sync_status = "conflict";
+    } else if (remainingConflicts.length > 0) {
+      patch.sync_status = "conflict";
+    } else {
+      patch.sync_status = "applied";
+      patch.verification_status = "unverified";
+      patch.target_fields = [];
+    }
+    patch.last_writer = "sync";
+
+    const prevLog = Array.isArray(bundle.institution.changelog_jsonb)
+      ? (bundle.institution.changelog_jsonb as Array<Record<string, unknown>>)
+      : [];
+    if (body.changelogEntry) {
+      patch.changelog_jsonb = [
+        ...prevLog.slice(-24),
+        { ...body.changelogEntry, applied_at: new Date().toISOString() },
+      ];
+    }
+
+    const updated = await patchInstitutionInNeon(
+      body.institutionId,
+      patch,
+      sessionToken
+    );
+    res.json({ success: true, institution: updated });
+  } catch (err) {
+    res.status(500).json({
+      error:
+        err instanceof Error ? err.message : "Failed to commit sync to Neon.",
+    });
+  }
+});
+
+app.post("/api/pipeline/verify-deterministic", async (req, res) => {
+  try {
+    const sessionToken = extractBearerSessionToken(req.headers.authorization);
+    const body = (req.body ?? {}) as {
+      institutionId?: string;
+      institution?: Record<string, unknown>;
+      saveToNeon?: boolean;
+    };
+
+    let inst = body.institution;
+    if (!inst && body.institutionId) {
+      const bundle = await fetchInstitutionBundle(
+        body.institutionId,
+        sessionToken
+      );
+      inst = bundle.institution ?? undefined;
+    }
+    if (!inst) {
+      res.status(400).json({ error: "institution or institutionId is required." });
+      return;
+    }
+
+    const verification = evaluateDeterministicVerification(inst);
+
+    let updated: Record<string, unknown> | null = null;
+    if (body.saveToNeon && verification.institutionId) {
+      const flaggedTargets = [
+        ...verification.contradictedFields,
+        ...verification.unverifiedFields,
+      ];
+      updated = await patchInstitutionInNeon(
+        verification.institutionId,
+        {
+          verification_status: verification.recommendedVerificationStatus,
+          verified_fields_jsonb: verification.fieldVerdicts,
+          target_fields:
+            verification.recommendedVerificationStatus === "verified"
+              ? []
+              : flaggedTargets,
+          last_writer: "verify",
+        },
+        sessionToken
+      );
+    }
+
+    res.json({ verification, institution: updated });
+  } catch (err) {
+    res.status(500).json({
+      error:
+        err instanceof Error
+          ? err.message
+          : "Deterministic verification failed.",
+    });
+  }
+});
+
+app.post("/api/neon/commit-verification", async (req, res) => {
+  try {
+    const sessionToken = extractBearerSessionToken(req.headers.authorization);
+    const body = (req.body ?? {}) as {
+      institutionId: string;
+      updates: Record<string, unknown>;
+      verificationStatus: string;
+      verifiedFieldsJsonb?: Record<string, unknown>;
+      validation?: Record<string, unknown>;
+      sources?: Record<string, unknown>;
+      targetFields?: string[];
+      changelogEntry?: Record<string, unknown>;
+    };
+
+    if (!body.institutionId) {
+      res.status(400).json({ error: "institutionId is required." });
+      return;
+    }
+
+    const bundle = await fetchInstitutionBundle(body.institutionId, sessionToken);
+    if (!bundle.institution) {
+      res.status(404).json({ error: "Institution not found in Neon." });
+      return;
+    }
+
+    const patch: Record<string, unknown> = {};
+    for (const col of PROFILE_COLUMNS) {
+      if (col in (body.updates ?? {})) {
+        patch[col] = body.updates[col];
+      }
+    }
+    if (body.verificationStatus) {
+      patch.verification_status = body.verificationStatus;
+    }
+    if (body.verifiedFieldsJsonb) {
+      patch.verified_fields_jsonb = body.verifiedFieldsJsonb;
+    }
+    if (body.validation) {
+      patch.validation = body.validation;
+    }
+    if (body.sources) {
+      patch.sources = body.sources;
+    }
+    if (Array.isArray(body.targetFields)) {
+      patch.target_fields = body.targetFields;
+    }
+    patch.last_writer = "verify";
+
+    if (body.changelogEntry) {
+      const prevLog = Array.isArray(bundle.institution.changelog_jsonb)
+        ? (bundle.institution.changelog_jsonb as Array<Record<string, unknown>>)
+        : [];
+      patch.changelog_jsonb = [
+        ...prevLog.slice(-24),
+        { ...body.changelogEntry, saved_at: new Date().toISOString() },
+      ];
+    }
+
+    const updated = await patchInstitutionInNeon(
+      body.institutionId,
+      patch,
+      sessionToken
+    );
+    res.json({ success: true, institution: updated });
+  } catch (err) {
+    res.status(500).json({
+      error:
+        err instanceof Error
+          ? err.message
+          : "Failed to commit verification to Neon.",
     });
   }
 });

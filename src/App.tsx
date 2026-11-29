@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { TopBar, type WorkspaceTab } from "./components/TopBar";
 import { ImportSchemaView } from "./components/ImportSchemaView";
+import { ConflictsSyncView } from "./components/ConflictsSyncView";
 import {
   QueueSidebar,
   matchesQueueFilter,
@@ -18,6 +19,8 @@ import type {
   FieldVerificationStatus,
   GeminiModelId,
   InstitutionRecord,
+  NeonQueueName,
+  NeonStatusPayload,
   PriorFieldVerdict,
   SavedEvidenceEntry,
   SavedVerificationRecord,
@@ -26,6 +29,7 @@ import type {
   VerifyInstitutionResponse,
 } from "./types";
 import {
+  buildDefaultRulesForNeonQueue,
   buildInstitutionRecords,
   getFieldNeedReason,
   getPriorVerdictForField,
@@ -33,6 +37,7 @@ import {
   isFieldEligibleForReinvestigation,
   parseRawInput,
   stringifyFieldValue,
+  suggestPromptHint,
 } from "./utils/dataParser";
 import {
   clearWorkspaceFromDB,
@@ -94,6 +99,48 @@ export default function App() {
   } | null>(null);
   const [advanceNotice, setAdvanceNotice] = useState<string | null>(null);
 
+  // Neon Auth session token strictly in React memory (never written to IndexedDB/localStorage/sessionStorage)
+  const [neonSessionToken, setNeonSessionToken] = useState<string | null>(null);
+  const [neonStatus, setNeonStatus] = useState<NeonStatusPayload | null>(null);
+  const [neonLoading, setNeonLoading] = useState(false);
+  const [neonError, setNeonError] = useState<string | null>(null);
+
+  const neonAuthHeader = useMemo<Record<string, string>>(() => {
+    const headers: Record<string, string> = {};
+    if (neonSessionToken) {
+      headers.Authorization = `Bearer ${neonSessionToken}`;
+    }
+    return headers;
+  }, [neonSessionToken]);
+
+  const refreshNeonStatus = async (tokenOverride?: string | null) => {
+    const activeTok =
+      tokenOverride !== undefined ? tokenOverride : neonSessionToken;
+    setNeonLoading(true);
+    setNeonError(null);
+    try {
+      const res = await fetch("/api/neon/status", {
+        headers: activeTok ? { Authorization: `Bearer ${activeTok}` } : {},
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data?.error || "Failed to fetch Neon status.");
+      }
+      setNeonStatus(data as NeonStatusPayload);
+    } catch (err) {
+      setNeonError(
+        err instanceof Error ? err.message : "Failed to inspect Neon status."
+      );
+    } finally {
+      setNeonLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    refreshNeonStatus(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Hydrate persisted workspace from IndexedDB on mount and normalize legacy mappings/locations
   useEffect(() => {
     let cancelled = false;
@@ -141,7 +188,6 @@ export default function App() {
             r.triageState === "api_error"
         );
         setSelectedRecordId(firstUnresolved?.id ?? rebuiltRecords[0].id);
-        setActiveTab("triage");
       }
     });
     return () => {
@@ -414,6 +460,233 @@ export default function App() {
     setSelectedRecordId(firstUnresolved?.id ?? built[0]?.id ?? null);
     setSelectedFieldKey(null);
     setQueueFilter(firstUnresolved ? "unresolved" : "all");
+  };
+
+  const handleNeonSignIn = async (email: string, password: string) => {
+    setNeonError(null);
+    const res = await fetch("/api/neon/auth/sign-in", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data?.error || "Neon Auth sign-in failed.");
+    }
+    const tok = String(data.sessionToken || "");
+    setNeonSessionToken(tok);
+    await refreshNeonStatus(tok);
+  };
+
+  const handleNeonSignUp = async (
+    email: string,
+    password: string,
+    name?: string
+  ) => {
+    setNeonError(null);
+    const res = await fetch("/api/neon/auth/sign-up", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password, name }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data?.error || "Neon Auth sign-up failed.");
+    }
+    const tok = String(data.sessionToken || "");
+    setNeonSessionToken(tok);
+    await refreshNeonStatus(tok);
+  };
+
+  const handleNeonSignOut = () => {
+    if (neonSessionToken) {
+      fetch("/api/neon/auth/sign-out", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${neonSessionToken}` },
+      }).catch(() => {});
+    }
+    setNeonSessionToken(null);
+    refreshNeonStatus(null);
+  };
+
+  const handleLoadNeonQueue = async (
+    queue: NeonQueueName,
+    limit: number,
+    search: string
+  ) => {
+    setNeonError(null);
+    const qs = new URLSearchParams({
+      queue,
+      limit: String(limit),
+    });
+    if (search.trim()) qs.set("search", search.trim());
+
+    const res = await fetch(`/api/neon/institutions?${qs.toString()}`, {
+      headers: neonAuthHeader,
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data?.error || "Failed to load institutions from Neon.");
+    }
+
+    const rows = Array.isArray(data.rows)
+      ? (data.rows as Array<Record<string, unknown>>)
+      : [];
+    const stagingById = (data.stagingById ?? {}) as Record<
+      string,
+      Record<string, unknown>
+    >;
+
+    if (rows.length === 0) {
+      throw new Error(`No rows returned for Neon queue "${queue}".`);
+    }
+
+    const colSet = new Set<string>();
+    for (const r of rows) {
+      for (const k of Object.keys(r)) colSet.add(k);
+    }
+    const columnOrder = Array.from(colSet);
+
+    const nextMappings: FieldMapping[] = columnOrder.map((key) => {
+      const role = inferColumnRole(key);
+      const shouldVerify =
+        role !== "ignore" &&
+        role !== "prior_status" &&
+        role !== "prior_note" &&
+        role !== "flagged_fields";
+      return {
+        key,
+        role,
+        verifyEnabled: shouldVerify,
+        promptHint: suggestPromptHint(key, role),
+      };
+    });
+
+    const nextRules = buildDefaultRulesForNeonQueue(queue, columnOrder);
+    const built = buildInstitutionRecords(rows, nextMappings, nextRules).map(
+      (rec) => ({
+        ...rec,
+        stagingRaw: stagingById[String(rec.neonId || rec.id)] ?? null,
+      })
+    );
+
+    setDatasetMeta({
+      fileName: `neon:${queue}`,
+      format: "neon",
+      columnOrder,
+      jsonRootKey: null,
+      importedAt: new Date().toISOString(),
+      neonQueue: queue,
+    });
+    setMappings(nextMappings);
+    setUnresolvedRules(nextRules);
+    setRecords(built);
+    setSelectedRecordId(built[0]?.id ?? null);
+    setSelectedFieldKey(null);
+
+    if (
+      queue === "conflict" ||
+      queue === "sync" ||
+      queue === "research" ||
+      queue === "re_research" ||
+      queue === "verification"
+    ) {
+      setActiveTab("conflicts");
+    } else {
+      const hasUnresolved = built.some((r) => r.triageState === "unresolved");
+      setQueueFilter(hasUnresolved ? "unresolved" : "all");
+      setActiveTab("triage");
+    }
+  };
+
+  const handleNeonRowUpdated = (
+    institutionRow: Record<string, unknown>,
+    stagingRow?: Record<string, unknown> | null
+  ) => {
+    const rowId = String(institutionRow.id ?? "").trim();
+    if (!rowId) return;
+    setRecords((prev) =>
+      prev.map((rec) => {
+        const recInstId = String(rec.neonId || rec.raw.id || rec.id);
+        if (recInstId !== rowId) return rec;
+        const rebuilt = buildInstitutionRecords(
+          [institutionRow],
+          mappings,
+          unresolvedRules,
+          [rec]
+        )[0];
+        if (!rebuilt) return rec;
+        return {
+          ...rebuilt,
+          stagingRaw:
+            stagingRow !== undefined ? stagingRow : rec.stagingRaw ?? null,
+        };
+      })
+    );
+    refreshNeonStatus();
+  };
+
+  const persistVerifiedToNeonIfApplicable = (
+    updatedRecord: InstitutionRecord
+  ) => {
+    if (datasetMeta?.format !== "neon") return;
+    const instId = String(
+      updatedRecord.neonId || updatedRecord.raw.id || updatedRecord.id || ""
+    ).trim();
+    if (!instId) return;
+
+    const updates: Record<string, unknown> = {};
+    for (const m of mappings) {
+      if (m.verifyEnabled && m.key in updatedRecord.raw) {
+        updates[m.key] = updatedRecord.raw[m.key];
+      }
+    }
+
+    const safeJson = (val: unknown): Record<string, unknown> | undefined => {
+      if (!val) return undefined;
+      if (typeof val === "object" && !Array.isArray(val)) {
+        return val as Record<string, unknown>;
+      }
+      if (typeof val === "string") {
+        try {
+          const parsed = JSON.parse(val);
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+            return parsed as Record<string, unknown>;
+          }
+        } catch {
+          return undefined;
+        }
+      }
+      return undefined;
+    };
+
+    fetch("/api/neon/commit-verification", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...neonAuthHeader,
+      },
+      body: JSON.stringify({
+        institutionId: instId,
+        updates,
+        verificationStatus: "verified",
+        verifiedFieldsJsonb: safeJson(updatedRecord.raw.verified_fields_jsonb),
+        validation: safeJson(updatedRecord.raw.validation),
+        sources: safeJson(updatedRecord.raw.sources),
+        targetFields: [],
+        changelogEntry: {
+          actor: "veritashe:gemini_verifier",
+          updated_fields: Object.keys(updates),
+          verified_at: updatedRecord.savedEvidence?.savedAt,
+        },
+      }),
+    })
+      .then((res) => {
+        if (res.ok) {
+          refreshNeonStatus();
+        }
+      })
+      .catch(() => {});
   };
 
   const handleUpdateMappings = (nextMappings: FieldMapping[]) => {
@@ -961,7 +1234,12 @@ export default function App() {
               name: r.displayName,
             };
           }
-          return commitRecordSaveAndVerify(updatedRecord, updatedResults);
+          const committed = commitRecordSaveAndVerify(
+            updatedRecord,
+            updatedResults
+          );
+          persistVerifiedToNeonIfApplicable(committed);
+          return committed;
         }
 
         return updatedRecord;
@@ -1034,7 +1312,12 @@ export default function App() {
               name: r.displayName,
             };
           }
-          return commitRecordSaveAndVerify(updatedRecord, nextResults);
+          const committed = commitRecordSaveAndVerify(
+            updatedRecord,
+            nextResults
+          );
+          persistVerifiedToNeonIfApplicable(committed);
+          return committed;
         }
 
         return updatedRecord;
@@ -1065,9 +1348,37 @@ export default function App() {
             name: r.displayName,
           };
         }
-        return commitRecordSaveAndVerify(r, finalizedResults);
+        const committed = commitRecordSaveAndVerify(r, finalizedResults);
+        persistVerifiedToNeonIfApplicable(committed);
+        return committed;
       })
     );
+  };
+
+  const handleEscalateToGemini = (recordId: string, fieldKey?: string) => {
+    let nextList = records;
+    if (fieldKey) {
+      nextList = records.map((r) => {
+        if (r.id !== recordId) return r;
+        const curr = r.manualFlaggedFields ?? [];
+        const has = curr.some(
+          (f) => f.toLowerCase() === fieldKey.toLowerCase()
+        );
+        return {
+          ...r,
+          manualFlaggedFields: has ? curr : [...curr, fieldKey],
+          triageState: r.triageState === "resolved" ? "needs_review" : r.triageState,
+        };
+      });
+      setRecords(nextList);
+      setSelectedFieldKey(fieldKey);
+    } else {
+      setSelectedFieldKey(null);
+    }
+    setSelectedRecordId(recordId);
+    setQueueFilter("all");
+    setActiveTab("triage");
+    investigateSingleRecord(recordId, "target", nextList);
   };
 
   const filteredQueueRecords = useMemo(
@@ -1112,12 +1423,30 @@ export default function App() {
     (r) => r.triageState === "resolved"
   ).length;
 
+  const loadedConflictCount = records.filter((r) => {
+    const syncSt = String(r.raw.sync_status ?? "").toLowerCase();
+    const origin = String(r.raw.research_origin ?? "").toLowerCase();
+    const c = r.raw.conflict;
+    const hasC = Array.isArray(c)
+      ? c.length > 0
+      : typeof c === "string" && c.trim() !== "" && c.trim() !== "[]";
+    return syncSt === "conflict" || origin === "conflict" || hasC;
+  }).length;
+
+  const badgeConflictCount =
+    records.length > 0
+      ? loadedConflictCount
+      : neonStatus?.neon.counts?.conflict ?? 0;
+
   return (
     <div className="h-screen w-screen overflow-hidden flex flex-col bg-[#0B0F17] text-slate-100">
       <TopBar
         activeTab={activeTab}
         onSelectTab={setActiveTab}
         hasRecords={records.length > 0}
+        conflictCount={badgeConflictCount}
+        neonUserEmail={neonStatus?.session?.user?.email ?? null}
+        onNeonSignOut={handleNeonSignOut}
       />
 
       {activeTab === "import" && (
@@ -1128,6 +1457,14 @@ export default function App() {
           mappings={mappings}
           unresolvedRules={unresolvedRules}
           previewRecords={records}
+          neonStatus={neonStatus}
+          neonLoading={neonLoading}
+          neonError={neonError}
+          onRefreshNeonStatus={() => refreshNeonStatus()}
+          onNeonSignIn={handleNeonSignIn}
+          onNeonSignUp={handleNeonSignUp}
+          onNeonSignOut={handleNeonSignOut}
+          onLoadNeonQueue={handleLoadNeonQueue}
           onImportText={handleImportText}
           onUpdateMappings={handleUpdateMappings}
           onUpdateRules={handleUpdateRules}
@@ -1143,7 +1480,22 @@ export default function App() {
             }
             setActiveTab("triage");
           }}
+          onProceedToConflicts={() => setActiveTab("conflicts")}
           onResetWorkspace={handleResetWorkspace}
+        />
+      )}
+
+      {activeTab === "conflicts" && (
+        <ConflictsSyncView
+          records={records}
+          selectedRecordId={selectedRecordId}
+          neonConnected={Boolean(neonStatus?.neon.connected)}
+          neonAuthHeader={neonAuthHeader}
+          onSelectRecord={setSelectedRecordId}
+          onUpdateHint={handleUpdateHint}
+          onNeonRowUpdated={handleNeonRowUpdated}
+          onEscalateToGemini={handleEscalateToGemini}
+          onGoToNeonImport={() => setActiveTab("import")}
         />
       )}
 
@@ -1153,17 +1505,17 @@ export default function App() {
             <div className="flex-1 flex items-center justify-center p-8">
               <div className="max-w-md text-center space-y-4 p-8 rounded-md border border-slate-800 bg-[#111827]">
                 <h2 className="font-display text-lg font-semibold text-slate-100">
-                  No Institutional Dataset Loaded
+                  No Neon Batch Loaded
                 </h2>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Import your CSV/JSON database export or load the workspace <span className="font-mono text-slate-300">institutions.csv</span> file to start triaging flagged profiles.
+                  Connect to Neon and load a pipeline queue (such as <span className="font-mono text-slate-300">flagged</span> or <span className="font-mono text-slate-300">conflict</span>) from <span className="text-slate-200 font-medium">1. Connect &amp; Queue</span> to start verifying profiles with Gemini.
                 </p>
                 <button
                   type="button"
                   onClick={() => setActiveTab("import")}
                   className="px-4 py-2 text-xs font-semibold text-white bg-sky-600 rounded-md hover:bg-sky-500 transition-colors cursor-pointer"
                 >
-                  Go to Import &amp; Schema
+                  Go to 1. Connect &amp; Queue
                 </button>
               </div>
             </div>
