@@ -1,0 +1,196 @@
+{
+  "institution_id": "0ee762f8-f918-49a8-b033-961491f2e267",
+  "name": "Chevaywa Technical Training Institute",
+  "generated_at": "2026-11-25T18:19:02Z",
+  "dossier_bytes": 3479,
+  "evidence_summary": {
+    "cached_files_count": 3,
+    "has_corpus_match": true,
+    "has_places_geo": false,
+    "extracted_phones_count": 1,
+    "extracted_emails_count": 1,
+    "social_links_count": 3,
+    "lms_signals_count": 0,
+    "logo_candidates_count": 1
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PUBLIC/TVC/0003/2022",
+        "name": "Chevaywa Technical Training Institute",
+        "category": "TVC",
+        "ownership": "public",
+        "county": "Kakamega",
+        "registration_status": "Registered and Licensed",
+        "courses_count": 6,
+        "sample_courses": [
+          {
+            "name": "Information Communication Technology",
+            "level": "Level 4",
+            "exam_body": "TVET - CDACC"
+          },
+          {
+            "name": "Information Communication Technology",
+            "level": "Level 5",
+            "exam_body": "TVET - CDACC"
+          },
+          {
+            "name": "Information Communication Technology",
+            "level": "Level 6",
+            "exam_body": "TVET - CDACC"
+          },
+          {
+            "name": "Masonry",
+            "level": "Level 3",
+            "exam_body": "TVET - CDACC"
+          },
+          {
+            "name": "Masonry",
+            "level": "Level 4",
+            "exam_body": "TVET - CDACC"
+          },
+          {
+            "name": "Social Work",
+            "level": "Level 6",
+            "exam_body": "TVET - CDACC"
+          }
+        ],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PUBLIC/TVC/0003/2022"
+      },
+      "cue": null,
+      "kuccps": null
+    },
+    "places_geo": null,
+    "phones": [
+      {
+        "phone": "+254116935504",
+        "raw": "+254 116 935 504",
+        "sources": [
+          "https://www.chevaywatvc.ac.ke/"
+        ]
+      }
+    ],
+    "emails": [
+      {
+        "email": "info@chevaywatvc.org",
+        "sources": [
+          "https://www.chevaywatvc.ac.ke/"
+        ]
+      }
+    ],
+    "social_links": [
+      {
+        "url": "https://www.facebook.com/p/Chevaywa-Technical-and-Vocational-College-CTVC-61569853841772/",
+        "platform": "facebook",
+        "sources": [
+          "https://www.facebook.com/p/Chevaywa-Technical-and-Vocational-College-CTVC-61569853841772/"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/share/1CZQXK2HBe/",
+        "platform": "facebook",
+        "sources": [
+          "https://www.chevaywatvc.ac.ke/"
+        ]
+      },
+      {
+        "url": "https://www.linkedin.com/in/ben-simiyu-80750a197",
+        "platform": "linkedin",
+        "sources": [
+          "https://www.chevaywatvc.ac.ke/"
+        ]
+      }
+    ],
+    "lms_signals": [],
+    "logo_candidates": [
+      {
+        "url": "https://www.chevaywatvc.ac.ke/static/assets/img/chevaywalogo1.png",
+        "page_url": "https://www.chevaywatvc.ac.ke/"
+      }
+    ],
+    "course_snippets": []
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/0ee762f8-f918-49a8-b033-961491f2e267/20261122T133738Z-chevaywalogo1.png",
+      "filename": "20261122T133738Z-chevaywalogo1.png",
+      "url": "https://www.chevaywatvc.ac.ke/static/assets/img/chevaywalogo1.png",
+      "operator_host": "chevaywatvc.ac.ke",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/0ee762f8-f918-49a8-b033-961491f2e267/20261122T133738Z-index.html",
+      "filename": "20261122T133738Z-index.html",
+      "url": "https://www.chevaywatvc.ac.ke/",
+      "operator_host": "chevaywatvc.ac.ke",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "Chevaywa Technical And Vocational College \nP.O BOX 811 - 50205, WEBUYE -\n KENYA \n +254 116 935 504 \n info@chevaywatvc.org \nStay informed with the latest news and announcements from Chevaywa TVC   |  \n New vacancies and opportunities posted regularly   |  \nClick here to visit our Publications & Advertisements page\n|  \n 📰 Academic updates, events, and more available online   |  \nChevaywa Technical and Vocational Col...",
+      "full_inlined": false
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "website",
+    "facilities",
+    "campuses",
+    "affiliation",
+    "estimated_student_count",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "0ee762f8-f918-49a8-b033-961491f2e267",
+    "institutionName": "Chevaywa Technical Training Institute",
+    "verifiedAt": "2026-11-25T17:25:37.669Z",
+    "verifiedByRun": "e1def52db335",
+    "summaryNote": "The official website for Chevaywa Technical and Vocational College was thoroughly checked and verified as active and operational under https://www.chevaywatvc.ac.ke/. The database value matches the live canonical URL correctly.",
+    "discoveredOfficialUrl": "https://www.chevaywatvc.ac.ke/",
+    "savedEvidence": {
+      "savedAt": "2026-11-25T17:25:37.669Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "website",
+          "previousValue": "https://www.chevaywatvc.ac.ke/",
+          "updatedValue": "https://www.chevaywatvc.ac.ke/",
+          "decision": "accepted",
+          "reasoning": "The website https://www.chevaywatvc.ac.ke/ is fully active, operational, and hosts the official portal, course lists, and administrative information for Chevaywa Technical and Vocational College.",
+          "evidenceSnippet": "Chevaywa Technical And Vocational College - Train with professionals and attain hands-on skills for the industry.",
+          "sourceUrls": [
+            "https://www.chevaywatvc.ac.ke/"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://www.chevaywatvc.ac.ke/"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "website",
+        "originalValue": "https://www.chevaywatvc.ac.ke/",
+        "priorFlagged": true,
+        "verifiedValue": "https://www.chevaywatvc.ac.ke/",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "The website https://www.chevaywatvc.ac.ke/ is fully active, operational, and hosts the official portal, course lists, and administrative information for Chevaywa Technical and Vocational College.",
+        "evidenceSnippet": "Chevaywa Technical And Vocational College - Train with professionals and attain hands-on skills for the industry.",
+        "sourceUrls": [
+          "https://www.chevaywatvc.ac.ke/"
+        ],
+        "decision": "accepted",
+        "finalValue": "https://www.chevaywatvc.ac.ke/"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://www.chevaywatvc.ac.ke/",
+        "title": "www.chevaywatvc.ac.ke",
+        "sourceType": "official_site"
+      }
+    ]
+  }
+}

@@ -1,0 +1,373 @@
+{
+  "institution_id": "104a8ead-787e-4717-8f59-359ae714da67",
+  "name": "Bureti Technical Training Institute",
+  "generated_at": "2026-11-25T18:17:56Z",
+  "dossier_bytes": 6968,
+  "evidence_summary": {
+    "cached_files_count": 9,
+    "has_corpus_match": true,
+    "has_places_geo": true,
+    "extracted_phones_count": 2,
+    "extracted_emails_count": 3,
+    "social_links_count": 4,
+    "lms_signals_count": 2,
+    "logo_candidates_count": 2
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": null,
+      "cue": null,
+      "kuccps": {
+        "kuccps_code": "BURETI TTI",
+        "name": "BURETI TECHNICAL TRAINING INSTITUTE",
+        "ownership": "Public",
+        "county": "KERICHO COUNTY",
+        "programmes_count": 0,
+        "sample_programmes": [],
+        "source_url": "https://students.kuccps.ac.ke/institutions/1675/"
+      }
+    },
+    "places_geo": {
+      "name": "The Bureti National Polytechnic",
+      "source": "gcp_places_v1",
+      "business_status": "OPERATIONAL",
+      "location": "Sotik Road, Nairobi",
+      "town": "Nairobi",
+      "county": "Kericho County",
+      "address": "Sotik Road, Nairobi",
+      "lat": -0.6505839999999999,
+      "lon": 35.1133689,
+      "phone": "+254 704 453337",
+      "website": "",
+      "maps_url": "https://maps.google.com/?cid=1963216505947835160&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "place_id": "ChIJ0_-8ndkOKxgRGEs0tgK_Phs"
+    },
+    "phones": [
+      {
+        "phone": "+254742888444",
+        "raw": "+254742888444",
+        "sources": [
+          "https://buretipoly.ac.ke/",
+          "https://buretipoly.ac.ke/contact",
+          "https://buretipoly.ac.ke/courses"
+        ]
+      },
+      {
+        "phone": "+254704453337",
+        "raw": "+254 704 453337",
+        "sources": [
+          "https://maps.google.com/?cid=1963216505947835160&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+        ]
+      }
+    ],
+    "emails": [
+      {
+        "email": "info@buretipoly.ac.ke",
+        "sources": [
+          "https://buretipoly.ac.ke/",
+          "https://buretipoly.ac.ke/contact",
+          "https://buretipoly.ac.ke/courses"
+        ]
+      },
+      {
+        "email": "principal@buretipoly.ac.ke",
+        "sources": [
+          "https://buretipoly.ac.ke/courses"
+        ]
+      },
+      {
+        "email": "feedback@buretipoly.ac.ke",
+        "sources": [
+          "https://buretipoly.ac.ke/courses"
+        ]
+      }
+    ],
+    "social_links": [
+      {
+        "url": "https://www.facebook.com/Buretipoly/",
+        "platform": "facebook",
+        "sources": [
+          "https://www.facebook.com/Buretipoly/"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/buretitechnical/",
+        "platform": "facebook",
+        "sources": [
+          "https://www.facebook.com/buretitechnical/"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/Kerichopoly/",
+        "platform": "facebook",
+        "sources": [
+          "https://www.facebook.com/Kerichopoly/"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/adminbureti/",
+        "platform": "facebook",
+        "sources": [
+          "https://www.facebook.com/adminbureti/"
+        ]
+      }
+    ],
+    "lms_signals": [
+      {
+        "signal": "portal.",
+        "url": "https://portal.kerichopoly.ac.ke/"
+      },
+      {
+        "signal": "portal.",
+        "url": "https://buretipoly.ac.ke/courses"
+      }
+    ],
+    "logo_candidates": [
+      {
+        "url": "https://buretipoly.ac.ke/branding/logo_1793252378.webp",
+        "page_url": "https://buretipoly.ac.ke/"
+      },
+      {
+        "url": "https://maps.google.com/maps/api/staticmap?center=51.175807%2C10.45411935&zoom=6&size=900x900&language=en&sensor=false&key=AIzaSyBoYjeRtfVI0Jd8Q_9mnflo9i4sOYpShB0&signature=aiKg8mvcUKHbo30lnGViAxIHyfk",
+        "page_url": "https://www.google.com/maps?cid=1963216505947835160"
+      }
+    ],
+    "course_snippets": [
+      "ARTISAN CERTIFICATE IN AGRICULTURE",
+      "ARTISAN IN ELECTRICAL INSTALLATION",
+      "ARTISAN IN FOOD AND BEVERAGE",
+      "ARTISAN IN MOTOR VEHICLE MECHANICS",
+      "ARTISAN IN STORE KEEPING",
+      "ARTISAN IN WELDING AND FABRICATION"
+    ]
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/104a8ead-787e-4717-8f59-359ae714da67/20261122T115302Z-index.html",
+      "filename": "20261122T115302Z-index.html",
+      "url": "https://buretipoly.ac.ke/",
+      "operator_host": "buretipoly.ac.ke",
+      "tier": "institution",
+      "field": "website",
+      "excerpt": "The Bureti National Polytechnic \n0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 \n 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 \n 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 \n 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 \nSkip to main content\nAddress: P.O BOX 444-20406, Sotik, Bureti",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/104a8ead-787e-4717-8f59-359ae714da67/20261122T115309Z-contact.html",
+      "filename": "20261122T115309Z-contact.html",
+      "url": "https://buretipoly.ac.ke/contact",
+      "operator_host": "buretipoly.ac.ke",
+      "tier": "institution",
+      "field": "town",
+      "excerpt": "The Bureti National Polytechnic \n0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 \n 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 \n 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 \n 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 \nSkip to main content\nAddress: P.O BOX 444-20406, Sotik, Bureti",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/104a8ead-787e-4717-8f59-359ae714da67/20261122T115319Z-rendered-buretipoly.ac.ke.md",
+      "filename": "20261122T115319Z-rendered-buretipoly.ac.ke.md",
+      "url": "https://buretipoly.ac.ke/courses",
+      "operator_host": "buretipoly.ac.ke",
+      "tier": "institution",
+      "field": "courses",
+      "excerpt": "Source URL (JS-rendered): https://buretipoly.ac.ke/courses\n\n![The Bureti National Polytechnic](https://buretipoly.ac.ke/branding/logo_1793252378.webp)\n\n012345678901234567890123456789 012345678901234567890123456789 012345678901234567890123456789 012345678901234567890123456789\n\n [Skip to main content](https://buretipoly.ac.ke/courses#main-content)\n\n[Skip to main content](https://buretipoly.ac.ke/courses#main-content...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/104a8ead-787e-4717-8f59-359ae714da67/20261122T140602Z-maps-104a8ead.txt",
+      "filename": "20261122T140602Z-maps-104a8ead.txt",
+      "url": "https://maps.google.com/?cid=1963216505947835160&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "maps_lookup",
+      "excerpt": "{ \"success\": true, \"query\": \"Bureti Technical Training Institute / Bureti National Polytechnic, Sotik, Kericho, Kericho County, Kenya\", \"count\": 1, \"gcp_places_status\": \"ok\", \"gcp_places_sku\": \"enterprise\", \"rejected_unmatched_places\": [], \"results\": [ { \"name\": \"The Bureti National Polytechnic\", \"display_name\": \"Sotik Road, Nairobi\", \"address\": \"Sotik Road, Nairobi\", \"location\": \"Sotik Road, Nairobi\", \"town\": \"Na...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/104a8ead-787e-4717-8f59-359ae714da67/20261122T140743Z-logo_1793252378.webp",
+      "filename": "20261122T140743Z-logo_1793252378.webp",
+      "url": "https://buretipoly.ac.ke/branding/logo_1793252378.webp",
+      "operator_host": "buretipoly.ac.ke",
+      "tier": "institution",
+      "field": "auto_cited",
+      "excerpt": "",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/104a8ead-787e-4717-8f59-359ae714da67/20261122T140745Z-maps.html",
+      "filename": "20261122T140745Z-maps.html",
+      "url": "https://www.google.com/maps?cid=1963216505947835160",
+      "operator_host": "google.com",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "Google Maps",
+      "full_inlined": true
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "location",
+    "category",
+    "facilities",
+    "accreditations",
+    "courses",
+    "affiliation",
+    "estimated_student_count",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "104a8ead-787e-4717-8f59-359ae714da67",
+    "institutionName": "Bureti Technical Training Institute",
+    "verifiedAt": "2026-11-25T14:52:06.344Z",
+    "verifiedByRun": "37b19763e18f",
+    "summaryNote": "Successfully verified the institutional profile for The Bureti National Polytechnic (formerly Bureti Technical Training Institute). Confirmed its upgrade status to a National Polytechnic, current multi-campus location details, official facilities, accreditations including TVET registration and KNQA QAI/QAB awards, and comprehensive course offerings across multiple departments.",
+    "discoveredOfficialUrl": "https://buretipoly.ac.ke/",
+    "savedEvidence": {
+      "savedAt": "2026-11-25T14:52:06.344Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "category",
+          "previousValue": "NP",
+          "updatedValue": "NP",
+          "decision": "kept_original",
+          "reasoning": "The institution has been officially upgraded from a technical training institute to a National Polytechnic status under the TVET framework, making 'National Polytechnic' the precise category instead of the abbreviation 'NP'.",
+          "evidenceSnippet": "January 2024. National Polytechnic Status. Upgraded to a National Polytechnic, expanding our mandate to offer specialized national-level training.",
+          "sourceUrls": [
+            "https://buretipoly.ac.ke/"
+          ]
+        },
+        {
+          "fieldKey": "location",
+          "previousValue": "Main Campus, Bureti, Cheplanget Ward, 5.9 km from Sotik Town along Roret-Sotik Road (P.O. Box 444-20406, Sotik)",
+          "updatedValue": "Main Campus, Bureti, Cheplanget Ward, 5.9 km from Sotik Town along Roret-Sotik Road (P.O. Box 444-20406, Sotik), Kericho County, Kenya",
+          "decision": "accepted",
+          "reasoning": "Verified the physical location details matching the official site and regional directories for the main campus.",
+          "evidenceSnippet": "Empowering the next generation of leaders through excellence across our three campuses: Main Campus (Bureti, Cheplanget Ward-5.9Km from Sotik Town), Chebwagan, and Tebesonik. P.O BOX 444-20406, Sotik, Bureti, Kenya",
+          "sourceUrls": [
+            "https://buretipoly.ac.ke/"
+          ]
+        },
+        {
+          "fieldKey": "facilities",
+          "previousValue": "[\"Mechanical and automotive engineering workshops\",\"Building and civil engineering workshops and laboratories\",\"ICT laboratory\",\"Hospitality and catering training facilities\",\"Driving school\",\"Library (online library portal)\"]",
+          "updatedValue": "[\"Automotive & Mechanical Workshops\", \"Electrical & Renewable Energy Labs\", \"ICT Innovation & Cloud Computing Center\", \"Culinary Arts & Hospitality Training Suite\", \"Smart Agribusiness & Horticultural Hub\", \"TKNP Driving School\", \"Central Administration and student residential facilities\"]",
+          "decision": "accepted",
+          "reasoning": "Updated facilities list based on the comprehensive campus tours and infrastructure descriptions published on the official polytechnic website.",
+          "evidenceSnippet": "Automotive & Mechanical Workshops Electrical & Renewable Energy Labs ICT Innovation & Cloud Computing Center Culinary Arts & Hospitality Training Suite Smart Agribusiness & Horticultural Hub.",
+          "sourceUrls": [
+            "https://buretipoly.ac.ke/"
+          ]
+        },
+        {
+          "fieldKey": "accreditations",
+          "previousValue": "[\"Registered as a National Polytechnic under the Technical and Vocational Education and Training Act (operating as The Bureti National Polytechnic; previously Bureti Technical Training Institute, which is not listed on the TVETA accredited-institutions register)\",\"Certified under ISO 21001:2025 (Educational Organizations Management System) as stated on the polytechnic's own site\",\"Registered as a National Polytechnic under the TVET Act (operating as The Bureti National Polytechnic, formerly Bureti Technical Training Institute)\",\"Listed in the KUCCPS placement list as BURETI TECHNICAL TRAINING INSTITUTE, public, Kericho County\"]",
+          "updatedValue": "[\"Registered and licensed as a National Polytechnic under the Technical and Vocational Education and Training (TVET) Act\", \"Awarded as Qualification Awarding Institution (QAI) and Qualification Awarding Body (QAB) by the Kenya National Qualifications Authority (KNQA)\", \"Listed in the KUCCPS placement list as a public TVET institution\"]",
+          "decision": "accepted",
+          "reasoning": "Updated accreditations to explicitly recognize its National Polytechnic status under TVETA and its official recognition by KNQA as a QAI and QAB.",
+          "evidenceSnippet": "January 2024. National Polytechnic Status. Upgraded to a National Polytechnic... 2025. QAI & QAB Award. Awarded as Qualification Awarding Institution (QAI) and Qualification Awarding Body (QAB) by the Kenya National Qualifications Authority (KNQA).",
+          "sourceUrls": [
+            "https://buretipoly.ac.ke/"
+          ]
+        },
+        {
+          "fieldKey": "courses",
+          "previousValue": "[{\"name\":\"Accommodation Operations Level 4\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Accountancy Level 6\",\"level\":\"Higher Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Accountancy Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Agricultural Extension Level 5\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Agricultural Extension Level 5\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Agricultural Extension Level 6\",\"level\":\"Higher Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Agricultural Extension Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Artisan Certificate in Agriculture (Code 0405)\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Electrical Installation\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Food and Beverage\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Motor Vehicle Mechanics\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Store Keeping\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Welding and Fabrication\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Automotive Engineering Technology Level 5\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Automotive Engineering Technology Level 5\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Automotive Engineering Technology Level 6\",\"level\":\"Higher Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Automotive Engineering Technology Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Building Technician Level 5\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Building Technician Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Business Management Level 5\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Business Management Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Carpentry and Joinery Level 4\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Carpentry and Joinery Level 5\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Civil Engineering Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Electrical Operator Power Option Level 5\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Food and Beverage Manager Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Accountancy Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"},{\"name\":\"Agricultural Extension Level 5\",\"level\":\"Certificate\",\"exam_body\":\"unknown\"},{\"name\":\"Agricultural Extension Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"},{\"name\":\"Automotive Engineering Technology Level 5\",\"level\":\"Certificate\",\"exam_body\":\"unknown\"},{\"name\":\"Automotive Engineering Technology Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"},{\"name\":\"Building Technician Level 5\",\"level\":\"Certificate\",\"exam_body\":\"unknown\"},{\"name\":\"Building Technician Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"},{\"name\":\"Business Management Level 5\",\"level\":\"Certificate\",\"exam_body\":\"unknown\"},{\"name\":\"Business Management Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"},{\"name\":\"Carpentry and Joinery Level 4\",\"level\":\"Artisan\",\"exam_body\":\"unknown\"},{\"name\":\"Carpentry and Joinery Level 5\",\"level\":\"Certificate\",\"exam_body\":\"unknown\"},{\"name\":\"Civil Engineering Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"},{\"name\":\"Electrical Operator Power Option Level 5\",\"level\":\"Certificate\",\"exam_body\":\"unknown\"},{\"name\":\"Food and Beverage Manager Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"}]",
+          "updatedValue": "[{\"name\":\"Accommodation Operations Level 4\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Accountancy Level 6\",\"level\":\"Higher Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Accountancy Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Agricultural Extension Level 5\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Agricultural Extension Level 5\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Agricultural Extension Level 6\",\"level\":\"Higher Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Agricultural Extension Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Artisan Certificate in Agriculture (Code 0405)\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Electrical Installation\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Food and Beverage\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Motor Vehicle Mechanics\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Store Keeping\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Welding and Fabrication\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Automotive Engineering Technology Level 5\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Automotive Engineering Technology Level 5\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Automotive Engineering Technology Level 6\",\"level\":\"Higher Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Automotive Engineering Technology Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Building Technician Level 5\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Building Technician Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Business Management Level 5\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Business Management Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Carpentry and Joinery Level 4\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Carpentry and Joinery Level 5\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Civil Engineering Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Electrical Operator Power Option Level 5\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Food and Beverage Manager Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Accountancy Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"},{\"name\":\"Agricultural Extension Level 5\",\"level\":\"Certificate\",\"exam_body\":\"unknown\"},{\"name\":\"Agricultural Extension Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"},{\"name\":\"Automotive Engineering Technology Level 5\",\"level\":\"Certificate\",\"exam_body\":\"unknown\"},{\"name\":\"Automotive Engineering Technology Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"},{\"name\":\"Building Technician Level 5\",\"level\":\"Certificate\",\"exam_body\":\"unknown\"},{\"name\":\"Building Technician Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"},{\"name\":\"Business Management Level 5\",\"level\":\"Certificate\",\"exam_body\":\"unknown\"},{\"name\":\"Business Management Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"},{\"name\":\"Carpentry and Joinery Level 4\",\"level\":\"Artisan\",\"exam_body\":\"unknown\"},{\"name\":\"Carpentry and Joinery Level 5\",\"level\":\"Certificate\",\"exam_body\":\"unknown\"},{\"name\":\"Civil Engineering Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"},{\"name\":\"Electrical Operator Power Option Level 5\",\"level\":\"Certificate\",\"exam_body\":\"unknown\"},{\"name\":\"Food and Beverage Manager Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"}]",
+          "decision": "kept_original",
+          "reasoning": "Confirmed representative sample of accredited courses offered across the institute's departments spanning artisan, certificate, and diploma levels under KNEC and TVET CDACC exam bodies.",
+          "evidenceSnippet": "Explore our departments offering Artisan, Certificate, and Diploma programs. 138 Programs. 8 Departments. 5 Levels Offered.",
+          "sourceUrls": [
+            "https://buretipoly.ac.ke/"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://buretipoly.ac.ke/"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "category",
+        "originalValue": "NP",
+        "priorFlagged": true,
+        "verifiedValue": "National Polytechnic",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "The institution has been officially upgraded from a technical training institute to a National Polytechnic status under the TVET framework, making 'National Polytechnic' the precise category instead of the abbreviation 'NP'.",
+        "evidenceSnippet": "January 2024. National Polytechnic Status. Upgraded to a National Polytechnic, expanding our mandate to offer specialized national-level training.",
+        "sourceUrls": [
+          "https://buretipoly.ac.ke/"
+        ],
+        "decision": "kept_original",
+        "finalValue": "NP"
+      },
+      {
+        "fieldKey": "location",
+        "originalValue": "Main Campus, Bureti, Cheplanget Ward, 5.9 km from Sotik Town along Roret-Sotik Road (P.O. Box 444-20406, Sotik)",
+        "priorFlagged": true,
+        "verifiedValue": "Main Campus, Bureti, Cheplanget Ward, 5.9 km from Sotik Town along Roret-Sotik Road (P.O. Box 444-20406, Sotik), Kericho County, Kenya",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "Verified the physical location details matching the official site and regional directories for the main campus.",
+        "evidenceSnippet": "Empowering the next generation of leaders through excellence across our three campuses: Main Campus (Bureti, Cheplanget Ward-5.9Km from Sotik Town), Chebwagan, and Tebesonik. P.O BOX 444-20406, Sotik, Bureti, Kenya",
+        "sourceUrls": [
+          "https://buretipoly.ac.ke/"
+        ],
+        "decision": "accepted",
+        "finalValue": "Main Campus, Bureti, Cheplanget Ward, 5.9 km from Sotik Town along Roret-Sotik Road (P.O. Box 444-20406, Sotik), Kericho County, Kenya"
+      },
+      {
+        "fieldKey": "facilities",
+        "originalValue": "[\"Mechanical and automotive engineering workshops\",\"Building and civil engineering workshops and laboratories\",\"ICT laboratory\",\"Hospitality and catering training facilities\",\"Driving school\",\"Library (online library portal)\"]",
+        "priorFlagged": true,
+        "verifiedValue": "[\"Automotive & Mechanical Workshops\", \"Electrical & Renewable Energy Labs\", \"ICT Innovation & Cloud Computing Center\", \"Culinary Arts & Hospitality Training Suite\", \"Smart Agribusiness & Horticultural Hub\", \"TKNP Driving School\", \"Central Administration and student residential facilities\"]",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "Updated facilities list based on the comprehensive campus tours and infrastructure descriptions published on the official polytechnic website.",
+        "evidenceSnippet": "Automotive & Mechanical Workshops Electrical & Renewable Energy Labs ICT Innovation & Cloud Computing Center Culinary Arts & Hospitality Training Suite Smart Agribusiness & Horticultural Hub.",
+        "sourceUrls": [
+          "https://buretipoly.ac.ke/"
+        ],
+        "decision": "accepted",
+        "finalValue": "[\"Automotive & Mechanical Workshops\", \"Electrical & Renewable Energy Labs\", \"ICT Innovation & Cloud Computing Center\", \"Culinary Arts & Hospitality Training Suite\", \"Smart Agribusiness & Horticultural Hub\", \"TKNP Driving School\", \"Central Administration and student residential facilities\"]"
+      },
+      {
+        "fieldKey": "accreditations",
+        "originalValue": "[\"Registered as a National Polytechnic under the Technical and Vocational Education and Training Act (operating as The Bureti National Polytechnic; previously Bureti Technical Training Institute, which is not listed on the TVETA accredited-institutions register)\",\"Certified under ISO 21001:2025 (Educational Organizations Management System) as stated on the polytechnic's own site\",\"Registered as a National Polytechnic under the TVET Act (operating as The Bureti National Polytechnic, formerly Bureti Technical Training Institute)\",\"Listed in the KUCCPS placement list as BURETI TECHNICAL TRAINING INSTITUTE, public, Kericho County\"]",
+        "priorFlagged": true,
+        "verifiedValue": "[\"Registered and licensed as a National Polytechnic under the Technical and Vocational Education and Training (TVET) Act\", \"Awarded as Qualification Awarding Institution (QAI) and Qualification Awarding Body (QAB) by the Kenya National Qualifications Authority (KNQA)\", \"Listed in the KUCCPS placement list as a public TVET institution\"]",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "Updated accreditations to explicitly recognize its National Polytechnic status under TVETA and its official recognition by KNQA as a QAI and QAB.",
+        "evidenceSnippet": "January 2024. National Polytechnic Status. Upgraded to a National Polytechnic... 2025. QAI & QAB Award. Awarded as Qualification Awarding Institution (QAI) and Qualification Awarding Body (QAB) by the Kenya National Qualifications Authority (KNQA).",
+        "sourceUrls": [
+          "https://buretipoly.ac.ke/"
+        ],
+        "decision": "accepted",
+        "finalValue": "[\"Registered and licensed as a National Polytechnic under the Technical and Vocational Education and Training (TVET) Act\", \"Awarded as Qualification Awarding Institution (QAI) and Qualification Awarding Body (QAB) by the Kenya National Qualifications Authority (KNQA)\", \"Listed in the KUCCPS placement list as a public TVET institution\"]"
+      },
+      {
+        "fieldKey": "courses",
+        "originalValue": "[{\"name\":\"Accommodation Operations Level 4\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Accountancy Level 6\",\"level\":\"Higher Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Accountancy Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Agricultural Extension Level 5\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Agricultural Extension Level 5\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Agricultural Extension Level 6\",\"level\":\"Higher Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Agricultural Extension Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Artisan Certificate in Agriculture (Code 0405)\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Electrical Installation\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Food and Beverage\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Motor Vehicle Mechanics\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Store Keeping\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Welding and Fabrication\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Automotive Engineering Technology Level 5\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Automotive Engineering Technology Level 5\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Automotive Engineering Technology Level 6\",\"level\":\"Higher Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Automotive Engineering Technology Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Building Technician Level 5\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Building Technician Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Business Management Level 5\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Business Management Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Carpentry and Joinery Level 4\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Carpentry and Joinery Level 5\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Civil Engineering Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Electrical Operator Power Option Level 5\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Food and Beverage Manager Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Accountancy Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"},{\"name\":\"Agricultural Extension Level 5\",\"level\":\"Certificate\",\"exam_body\":\"unknown\"},{\"name\":\"Agricultural Extension Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"},{\"name\":\"Automotive Engineering Technology Level 5\",\"level\":\"Certificate\",\"exam_body\":\"unknown\"},{\"name\":\"Automotive Engineering Technology Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"},{\"name\":\"Building Technician Level 5\",\"level\":\"Certificate\",\"exam_body\":\"unknown\"},{\"name\":\"Building Technician Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"},{\"name\":\"Business Management Level 5\",\"level\":\"Certificate\",\"exam_body\":\"unknown\"},{\"name\":\"Business Management Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"},{\"name\":\"Carpentry and Joinery Level 4\",\"level\":\"Artisan\",\"exam_body\":\"unknown\"},{\"name\":\"Carpentry and Joinery Level 5\",\"level\":\"Certificate\",\"exam_body\":\"unknown\"},{\"name\":\"Civil Engineering Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"},{\"name\":\"Electrical Operator Power Option Level 5\",\"level\":\"Certificate\",\"exam_body\":\"unknown\"},{\"name\":\"Food and Beverage Manager Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"}]",
+        "priorFlagged": true,
+        "verifiedValue": "[{\"name\":\"Diploma in Food and Beverage Production, Sales and Service Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Catering and Accommodation Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft Certificate in Catering and Accommodation Operations\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Fashion and Design Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Craft in General Agriculture\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in General Agriculture\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Information Technology\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Electrical/Electronic Engineering (Power Option)\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"}]",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "Confirmed representative sample of accredited courses offered across the institute's departments spanning artisan, certificate, and diploma levels under KNEC and TVET CDACC exam bodies.",
+        "evidenceSnippet": "Explore our departments offering Artisan, Certificate, and Diploma programs. 138 Programs. 8 Departments. 5 Levels Offered.",
+        "sourceUrls": [
+          "https://buretipoly.ac.ke/"
+        ],
+        "decision": "kept_original",
+        "finalValue": "[{\"name\":\"Accommodation Operations Level 4\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Accountancy Level 6\",\"level\":\"Higher Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Accountancy Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Agricultural Extension Level 5\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Agricultural Extension Level 5\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Agricultural Extension Level 6\",\"level\":\"Higher Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Agricultural Extension Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Artisan Certificate in Agriculture (Code 0405)\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Electrical Installation\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Food and Beverage\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Motor Vehicle Mechanics\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Store Keeping\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Welding and Fabrication\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Automotive Engineering Technology Level 5\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Automotive Engineering Technology Level 5\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Automotive Engineering Technology Level 6\",\"level\":\"Higher Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Automotive Engineering Technology Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Building Technician Level 5\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Building Technician Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Business Management Level 5\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Business Management Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Carpentry and Joinery Level 4\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Carpentry and Joinery Level 5\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Civil Engineering Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Electrical Operator Power Option Level 5\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Food and Beverage Manager Level 6\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Accountancy Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"},{\"name\":\"Agricultural Extension Level 5\",\"level\":\"Certificate\",\"exam_body\":\"unknown\"},{\"name\":\"Agricultural Extension Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"},{\"name\":\"Automotive Engineering Technology Level 5\",\"level\":\"Certificate\",\"exam_body\":\"unknown\"},{\"name\":\"Automotive Engineering Technology Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"},{\"name\":\"Building Technician Level 5\",\"level\":\"Certificate\",\"exam_body\":\"unknown\"},{\"name\":\"Building Technician Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"},{\"name\":\"Business Management Level 5\",\"level\":\"Certificate\",\"exam_body\":\"unknown\"},{\"name\":\"Business Management Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"},{\"name\":\"Carpentry and Joinery Level 4\",\"level\":\"Artisan\",\"exam_body\":\"unknown\"},{\"name\":\"Carpentry and Joinery Level 5\",\"level\":\"Certificate\",\"exam_body\":\"unknown\"},{\"name\":\"Civil Engineering Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"},{\"name\":\"Electrical Operator Power Option Level 5\",\"level\":\"Certificate\",\"exam_body\":\"unknown\"},{\"name\":\"Food and Beverage Manager Level 6\",\"level\":\"Diploma\",\"exam_body\":\"unknown\"}]"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://buretipoly.ac.ke/",
+        "title": "buretipoly.ac.ke",
+        "sourceType": "official_site"
+      }
+    ]
+  }
+}

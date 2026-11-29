@@ -1,0 +1,328 @@
+{
+  "institution_id": "1eae16e2-9bf0-4e7d-ba74-f77b1f0245c8",
+  "name": "Africa Theological Seminary",
+  "generated_at": "2026-11-25T18:16:43Z",
+  "dossier_bytes": 7392,
+  "evidence_summary": {
+    "cached_files_count": 10,
+    "has_corpus_match": true,
+    "has_places_geo": true,
+    "extracted_phones_count": 6,
+    "extracted_emails_count": 4,
+    "social_links_count": 9,
+    "lms_signals_count": 0,
+    "logo_candidates_count": 5
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PRIVATE/TVC/0165/2016",
+        "name": "AFRICA THEOLOGICAL SEMINARY",
+        "category": "TVC",
+        "ownership": "private",
+        "county": "Trans Nzoia",
+        "registration_status": "Registered and Licensed",
+        "courses_count": 8,
+        "sample_courses": [],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0165/2016"
+      },
+      "cue": null,
+      "kuccps": null
+    },
+    "places_geo": {
+      "name": "Africa Theological Seminary, Kitale Kenya",
+      "source": "gcp_places_v1",
+      "business_status": "OPERATIONAL",
+      "location": "Kitale",
+      "town": "Kitale",
+      "county": "Trans Nzoia County",
+      "address": "Kitale",
+      "lat": 1.0294623,
+      "lon": 35.007323,
+      "phone": "",
+      "website": "",
+      "maps_url": "https://maps.google.com/?cid=10511149753126124044&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "place_id": "ChIJmRQCQU4mghcRDHoEkAIb35E"
+    },
+    "phones": [
+      {
+        "phone": "+254718901429",
+        "raw": "+254718901429",
+        "sources": [
+          "https://www.colleges.co.ke/colleges/view-africa-theological-seminary",
+          "https://www.atseminary.ac.ke",
+          "https://www.atseminary.ac.ke/about.html",
+          "https://www.atseminary.ac.ke/facilities.html",
+          "https://www.atseminary.ac.ke/study.html"
+        ]
+      },
+      {
+        "phone": "+254772351191",
+        "raw": "254772351191",
+        "sources": [
+          "https://www.colleges.co.ke/colleges/view-africa-theological-seminary"
+        ]
+      },
+      {
+        "phone": "+254721442067",
+        "raw": "+254 721 442 067",
+        "sources": [
+          "https://www.atseminary.ac.ke/study.html"
+        ]
+      },
+      {
+        "phone": "+254773710901",
+        "raw": "+254 773 710 901",
+        "sources": [
+          "https://www.atseminary.ac.ke/study.html"
+        ]
+      },
+      {
+        "phone": "+254202392140",
+        "raw": "+254-20 2392140",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0165/2016"
+        ]
+      },
+      {
+        "phone": "+254700015440",
+        "raw": "+254 700 015 440",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0165/2016"
+        ]
+      }
+    ],
+    "emails": [
+      {
+        "email": "info@muhula.com",
+        "sources": [
+          "https://www.muhula.com/institutions/africa-theological-seminary"
+        ]
+      },
+      {
+        "email": "info@atseminary.ac.ke",
+        "sources": [
+          "https://www.colleges.co.ke/colleges/view-africa-theological-seminary",
+          "https://www.atseminary.ac.ke",
+          "https://www.atseminary.ac.ke/about.html",
+          "https://www.atseminary.ac.ke/facilities.html",
+          "https://www.atseminary.ac.ke/study.html"
+        ]
+      },
+      {
+        "email": "info@colleges.co.ke",
+        "sources": [
+          "https://www.colleges.co.ke/colleges/view-africa-theological-seminary"
+        ]
+      },
+      {
+        "email": "info@tveta.go.ke",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0165/2016"
+        ]
+      }
+    ],
+    "social_links": [
+      {
+        "url": "https://twitter.com/colleges254",
+        "platform": "x",
+        "sources": [
+          "https://www.colleges.co.ke/colleges/view-africa-theological-seminary"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/colleges254",
+        "platform": "facebook",
+        "sources": [
+          "https://www.colleges.co.ke/colleges/view-africa-theological-seminary"
+        ]
+      },
+      {
+        "url": "https://www.instagram.com/colleges254/",
+        "platform": "instagram",
+        "sources": [
+          "https://www.colleges.co.ke/colleges/view-africa-theological-seminary"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/TVETAKenya/",
+        "platform": "facebook",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0165/2016"
+        ]
+      }
+    ],
+    "lms_signals": [],
+    "logo_candidates": [],
+    "course_snippets": []
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/1eae16e2-9bf0-4e7d-ba74-f77b1f0245c8/20261119T214429Z-africa-theological-seminary.html",
+      "filename": "20261119T214429Z-africa-theological-seminary.html",
+      "url": "https://www.muhula.com/institutions/africa-theological-seminary",
+      "operator_host": "muhula.com",
+      "tier": "other",
+      "field": "auto_search",
+      "excerpt": "Africa Theological Seminary | Muhula...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1eae16e2-9bf0-4e7d-ba74-f77b1f0245c8/20261119T214429Z-index.html",
+      "filename": "20261119T214429Z-index.html",
+      "url": "https://www.pathseminary.org/",
+      "operator_host": "pathseminary.org",
+      "tier": "other",
+      "field": "auto_search",
+      "excerpt": "Pan - Africa Theological Seminary \nHo...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1eae16e2-9bf0-4e7d-ba74-f77b1f0245c8/20261119T214429Z-view-africa-theological-seminary.html",
+      "filename": "20261119T214429Z-view-africa-theological-seminary.html",
+      "url": "https://www.colleges.co.ke/colleges/view-africa-theological-seminary",
+      "operator_host": "colleges.co.ke",
+      "tier": "other",
+      "field": "auto_search",
+      "excerpt": "Africa Theological Seminary | Courses...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1eae16e2-9bf0-4e7d-ba74-f77b1f0245c8/20261119T214431Z-gcp-places.txt",
+      "filename": "20261119T214431Z-gcp-places.txt",
+      "url": "https://maps.google.com/?cid=10511149753126124044&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "maps_lookup",
+      "excerpt": "Institution: Africa Theological Semin...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1eae16e2-9bf0-4e7d-ba74-f77b1f0245c8/20261121T021227Z-index.html",
+      "filename": "20261121T021227Z-index.html",
+      "url": "https://www.atseminary.ac.ke",
+      "operator_host": "atseminary.ac.ke",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "AFRICA THEOLOGICAL SEMINARY: Training...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1eae16e2-9bf0-4e7d-ba74-f77b1f0245c8/20261121T021228Z-about.html",
+      "filename": "20261121T021228Z-about.html",
+      "url": "https://www.atseminary.ac.ke/about.html",
+      "operator_host": "atseminary.ac.ke",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "AFRICA THEOLOGICAL SEMINARY: Training...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1eae16e2-9bf0-4e7d-ba74-f77b1f0245c8/20261121T021229Z-facilities.html",
+      "filename": "20261121T021229Z-facilities.html",
+      "url": "https://www.atseminary.ac.ke/facilities.html",
+      "operator_host": "atseminary.ac.ke",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "AFRICA THEOLOGICAL SEMINARY::Faciliti...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1eae16e2-9bf0-4e7d-ba74-f77b1f0245c8/20261121T021229Z-goodlogo.gif",
+      "filename": "20261121T021229Z-goodlogo.gif",
+      "url": "https://www.atseminary.ac.ke/images/goodlogo.gif",
+      "operator_host": "atseminary.ac.ke",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/1eae16e2-9bf0-4e7d-ba74-f77b1f0245c8/20261121T021230Z-study.html",
+      "filename": "20261121T021230Z-study.html",
+      "url": "https://www.atseminary.ac.ke/study.html",
+      "operator_host": "atseminary.ac.ke",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "AFRICA THEOLOGICAL SEMINARY::Study Pr...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1eae16e2-9bf0-4e7d-ba74-f77b1f0245c8/20261121T021235Z-institution-details.html",
+      "filename": "20261121T021235Z-institution-details.html",
+      "url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0165/2016",
+      "operator_host": "tveta.go.ke",
+      "tier": "corpus",
+      "field": "auto_cited",
+      "excerpt": "Accredited TVET Institution Details –...",
+      "full_inlined": false
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "facilities",
+    "campuses",
+    "estimated_student_count",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "1eae16e2-9bf0-4e7d-ba74-f77b1f0245c8",
+    "institutionName": "Africa Theological Seminary",
+    "verifiedAt": "2026-11-25T13:35:43.084Z",
+    "verifiedByRun": "65c00d360828",
+    "summaryNote": "The facilities of Africa Theological Seminary were verified using the institution's official 'Facilities' webpage. The listed amenities were confirmed against the institution's documented campus description, confirming the existence of the 20-acre property, library, computer lab, dormitories, and other core infrastructure.",
+    "discoveredOfficialUrl": "https://www.atseminary.ac.ke/",
+    "savedEvidence": {
+      "savedAt": "2026-11-25T13:35:43.084Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "facilities",
+          "previousValue": "[\"20-acre self-owned campus with permanent buildings\",\"Two furnished office blocks with 24-hour internet access\",\"Four lecture rooms\",\"Library with over 30,000 study and research materials\",\"Textbook centre\",\"Computer laboratory with over 10 internet-connected computers\",\"Prayer tower for private prayer and meditation\",\"Dining hall and kitchen\",\"Student dormitories and hostels\",\"Guest houses for visiting faculty, speakers and church leaders\",\"Carpentry workshop producing furniture on order\",\"Canteen and bookstore\",\"Chapel hall for worship and large gatherings\",\"Own water borehole\",\"24-hour automatic standby generator\",\"Football field and volleyball court\"]",
+          "updatedValue": "[\"20-acre self-owned campus with permanent buildings\",\"Two furnished office blocks with 24-hour internet access\",\"Four lecture rooms\",\"Library with over 30,000 study and research materials\",\"Textbook centre\",\"Computer laboratory with over 10 internet-connected computers\",\"Prayer tower for private prayer and meditation\",\"Dining hall and kitchen\",\"Student dormitories and hostels\",\"Guest houses for visiting faculty, speakers and church leaders\",\"Carpentry workshop producing furniture on order\",\"Canteen and bookstore\",\"Chapel hall for worship and large gatherings\",\"Own water borehole\",\"24-hour automatic standby generator\",\"Football field and volleyball court\"]",
+          "decision": "accepted",
+          "reasoning": "The existing database list of facilities is fully supported by the institution's official website, which explicitly details these items including the 20-acre campus, specific library volume counts, computer lab capacity, and various service/amenity buildings.",
+          "evidenceSnippet": "ATS has the following facilities put in place for the benefit of the Seminary staff and student community: Office blocks, Lecture rooms, Library & Text book Centre, Computer Laboratory, Prayer Tower, Dinning Hall and kitchen, Student dormitories and hostels, Guest houses, Chapel hall, Own water borehole, 24-hour automatic standby generator, Football field and volleyball court.",
+          "sourceUrls": [
+            "https://www.atseminary.ac.ke/",
+            "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQCBH1Awh-a-oNb1dT8h0MeSm0wZIGDJVHqhwB6E0Xn1S9IgjRW4gKrAuGy0ykW0QLgZlSQfPm39TXBQKr_RFrwtdhkDQNQl_Gf0YvTbPUbXcn_9dJ-la-tRPapc1qj3jjng=="
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://www.atseminary.ac.ke/",
+        "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQCBH1Awh-a-oNb1dT8h0MeSm0wZIGDJVHqhwB6E0Xn1S9IgjRW4gKrAuGy0ykW0QLgZlSQfPm39TXBQKr_RFrwtdhkDQNQl_Gf0YvTbPUbXcn_9dJ-la-tRPapc1qj3jjng=="
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "facilities",
+        "originalValue": "[\"20-acre self-owned campus with permanent buildings\",\"Two furnished office blocks with 24-hour internet access\",\"Four lecture rooms\",\"Library with over 30,000 study and research materials\",\"Textbook centre\",\"Computer laboratory with over 10 internet-connected computers\",\"Prayer tower for private prayer and meditation\",\"Dining hall and kitchen\",\"Student dormitories and hostels\",\"Guest houses for visiting faculty, speakers and church leaders\",\"Carpentry workshop producing furniture on order\",\"Canteen and bookstore\",\"Chapel hall for worship and large gatherings\",\"Own water borehole\",\"24-hour automatic standby generator\",\"Football field and volleyball court\"]",
+        "priorFlagged": true,
+        "verifiedValue": "[\"20-acre self-owned campus with permanent buildings\",\"Two furnished office blocks with 24-hour internet access\",\"Four lecture rooms\",\"Library with over 30,000 study and research materials\",\"Textbook centre\",\"Computer laboratory with over 10 internet-connected computers\",\"Prayer tower for private prayer and meditation\",\"Dining hall and kitchen\",\"Student dormitories and hostels\",\"Guest houses for visiting faculty, speakers and church leaders\",\"Carpentry workshop producing furniture on order\",\"Canteen and bookstore\",\"Chapel hall for worship and large gatherings\",\"Own water borehole\",\"24-hour automatic standby generator\",\"Football field and volleyball court\"]",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "The existing database list of facilities is fully supported by the institution's official website, which explicitly details these items including the 20-acre campus, specific library volume counts, computer lab capacity, and various service/amenity buildings.",
+        "evidenceSnippet": "ATS has the following facilities put in place for the benefit of the Seminary staff and student community: Office blocks, Lecture rooms, Library & Text book Centre, Computer Laboratory, Prayer Tower, Dinning Hall and kitchen, Student dormitories and hostels, Guest houses, Chapel hall, Own water borehole, 24-hour automatic standby generator, Football field and volleyball court.",
+        "sourceUrls": [
+          "https://www.atseminary.ac.ke/",
+          "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQCBH1Awh-a-oNb1dT8h0MeSm0wZIGDJVHqhwB6E0Xn1S9IgjRW4gKrAuGy0ykW0QLgZlSQfPm39TXBQKr_RFrwtdhkDQNQl_Gf0YvTbPUbXcn_9dJ-la-tRPapc1qj3jjng=="
+        ],
+        "decision": "accepted",
+        "finalValue": "[\"20-acre self-owned campus with permanent buildings\",\"Two furnished office blocks with 24-hour internet access\",\"Four lecture rooms\",\"Library with over 30,000 study and research materials\",\"Textbook centre\",\"Computer laboratory with over 10 internet-connected computers\",\"Prayer tower for private prayer and meditation\",\"Dining hall and kitchen\",\"Student dormitories and hostels\",\"Guest houses for visiting faculty, speakers and church leaders\",\"Carpentry workshop producing furniture on order\",\"Canteen and bookstore\",\"Chapel hall for worship and large gatherings\",\"Own water borehole\",\"24-hour automatic standby generator\",\"Football field and volleyball court\"]"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://www.atseminary.ac.ke/",
+        "title": "www.atseminary.ac.ke",
+        "sourceType": "official_site"
+      },
+      {
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQCBH1Awh-a-oNb1dT8h0MeSm0wZIGDJVHqhwB6E0Xn1S9IgjRW4gKrAuGy0ykW0QLgZlSQfPm39TXBQKr_RFrwtdhkDQNQl_Gf0YvTbPUbXcn_9dJ-la-tRPapc1qj3jjng==",
+        "title": "vertexaisearch.cloud.google.com",
+        "sourceType": "web_search"
+      }
+    ]
+  }
+}

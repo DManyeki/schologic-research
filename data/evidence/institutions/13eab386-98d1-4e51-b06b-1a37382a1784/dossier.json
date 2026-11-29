@@ -1,0 +1,351 @@
+{
+  "institution_id": "13eab386-98d1-4e51-b06b-1a37382a1784",
+  "name": "Buruuj Training Institute",
+  "generated_at": "2026-11-25T18:17:57Z",
+  "dossier_bytes": 7135,
+  "evidence_summary": {
+    "cached_files_count": 8,
+    "has_corpus_match": true,
+    "has_places_geo": false,
+    "extracted_phones_count": 0,
+    "extracted_emails_count": 0,
+    "social_links_count": 5,
+    "lms_signals_count": 6,
+    "logo_candidates_count": 5
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PRIVATE/TVC/0008/2022",
+        "name": "Buruuj Training Institute",
+        "category": "TVC",
+        "ownership": "private",
+        "county": "Kajiado",
+        "registration_status": "Registered and Licensed",
+        "courses_count": 1,
+        "sample_courses": [
+          {
+            "name": "Food and Beverage Production",
+            "level": "Trade Test",
+            "exam_body": "NITA"
+          }
+        ],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0008/2022"
+      },
+      "cue": null,
+      "kuccps": null
+    },
+    "places_geo": null,
+    "phones": [],
+    "emails": [],
+    "social_links": [
+      {
+        "url": "https://www.facebook.com/buruujtraininginstitute/",
+        "platform": "facebook.com",
+        "sources": [
+          "https://www.facebook.com/buruujtraininginstitute/"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/buruujtraininginstitute/videos/384248103678745/",
+        "platform": "facebook.com",
+        "sources": [
+          "https://www.facebook.com/buruujtraininginstitute/videos/384248103678745/"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/thebticollege/",
+        "platform": "facebook.com",
+        "sources": [
+          "https://www.facebook.com/thebticollege/"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/thebticollege/posts/bti-college-relocates-to-kiserianthe-buruuj-training-institute-bti-history-dates/597114479090921/",
+        "platform": "facebook.com",
+        "sources": [
+          "https://www.facebook.com/thebticollege/posts/bti-college-relocates-to-kiserianthe-buruuj-training-institute-bti-history-dates/597114479090921/"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/osd.xml",
+        "platform": "facebook",
+        "sources": [
+          "https://www.facebook.com/buruujtraininginstitute/videos/384248103678745/"
+        ]
+      }
+    ],
+    "lms_signals": [
+      {
+        "signal": "lms.",
+        "url": "https://lms.bticollege.ac.ke/site.webmanifest"
+      },
+      {
+        "signal": "lms.",
+        "url": "https://lms.bticollege.ac.ke/"
+      },
+      {
+        "signal": "lms.",
+        "url": "https://lms.bticollege.ac.ke/login"
+      },
+      {
+        "signal": "lms.",
+        "url": "https://lms.bticollege.ac.ke/privacy"
+      },
+      {
+        "signal": "lms.",
+        "url": "https://lms.bticollege.ac.ke/verify/certificate?p="
+      },
+      {
+        "signal": "lms.",
+        "url": "https://lms.bticollege.ac.ke/forgot-password"
+      }
+    ],
+    "logo_candidates": [
+      {
+        "url": "https://bticollege.vercel.app/favicon.png",
+        "page_url": "https://bti.ac.ke/"
+      },
+      {
+        "url": "https://lms.bticollege.ac.ke/ouk-logo.png",
+        "page_url": "https://lms.bticollege.ac.ke/"
+      },
+      {
+        "url": "http://localhost:8080/ouk-logo.png",
+        "page_url": "https://lms.bticollege.ac.ke/"
+      },
+      {
+        "url": "https://scontent-fra3-1.xx.fbcdn.net/v/t15.5256-10/895575406_1435736828751812_8175878258934578969_n.avif?_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a27664&_nc_ohc=FKKEMRUaMS4Q7kNvwEbp8Oc&_nc_oc=Adrawr-29QkZs21Q7lI1TK9dtwQiZfoZo2hdAXj5SlyWE3jkP5huvdwxxVVrRF5gMwk&_nc_zt=23&_nc_ht=scontent-fra3-1.xx&_nc_gid=sDWwtfqrJFu8mffFMHOuXg&_nc_ss=7b20f&oh=00_AQSn7cFeo6b3RdUyOHGEHeaSaT3tmaVdmm1q_yoreuStXw&oe=6B08B6AC",
+        "page_url": "https://www.facebook.com/buruujtraininginstitute/videos/384248103678745/"
+      }
+    ],
+    "course_snippets": [
+      "Worldwide English",
+      "Public credential checks",
+      "Students, lecturers, admins"
+    ]
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/13eab386-98d1-4e51-b06b-1a37382a1784/20261122T120109Z-index.html",
+      "filename": "20261122T120109Z-index.html",
+      "url": "https://bti.ac.ke/",
+      "operator_host": "bti.ac.ke",
+      "tier": "institution",
+      "field": "website",
+      "excerpt": "BTI College — Learn with Us, Learn with Ease | Accredited Technical Institution Kenya",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/13eab386-98d1-4e51-b06b-1a37382a1784/20261122T120110Z-index.html",
+      "filename": "20261122T120110Z-index.html",
+      "url": "https://lms.bticollege.ac.ke/",
+      "operator_host": "lms.bticollege.ac.ke",
+      "tier": "other",
+      "field": "has_elearning",
+      "excerpt": "Global Online Learning Management System — bti LMS bti LMS\n Learning Portal\nHome Log in Privacy \n Learning management system\n Online learning for students and educators worldwide \n bti LMS is an English-language e-learning portal for higher education. Access courses, virtual classrooms, assignments, grades, timetables and verified certificates from any country — not limited to a single region.\n Log in to the porta...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/13eab386-98d1-4e51-b06b-1a37382a1784/20261122T120118Z-videos.html",
+      "filename": "20261122T120118Z-videos.html",
+      "url": "https://www.facebook.com/buruujtraininginstitute/videos/",
+      "operator_host": "facebook.com",
+      "tier": "social",
+      "field": "auto_search",
+      "excerpt": "Facebook",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/13eab386-98d1-4e51-b06b-1a37382a1784/20261122T120119Z-384248103678745.html",
+      "filename": "20261122T120119Z-384248103678745.html",
+      "url": "https://www.facebook.com/buruujtraininginstitute/videos/384248103678745/",
+      "operator_host": "facebook.com",
+      "tier": "social",
+      "field": "auto_search",
+      "excerpt": "LEARN QUR'AN ONLINE\nOur classes cover both Children and Adults. Female tutors available for sisters. \nWe also offers a Fiqh course for both adults and children. Contact us for more.\nApply now via https://bti.ac.ke/apply-now/admision/ and join BTI. We have also introduced Fiqh Classes \nJoin our Qur'an Queries WhatsApp forum via http://bit.ly/BuruujQuran | BTI College",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/13eab386-98d1-4e51-b06b-1a37382a1784/20261122T120119Z-597114479090921.html",
+      "filename": "20261122T120119Z-597114479090921.html",
+      "url": "https://www.facebook.com/thebticollege/posts/bti-college-relocates-to-kiserianthe-buruuj-training-institute-bti-history-dates/597114479090921/",
+      "operator_host": "facebook.com",
+      "tier": "social",
+      "field": "auto_search",
+      "excerpt": "BTI College - BTI COLLEGE RELOCATES TO KISERIAN\nThe...",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/13eab386-98d1-4e51-b06b-1a37382a1784/20261122T145533Z-bti-college-relocates-to-kiserian.html",
+      "filename": "20261122T145533Z-bti-college-relocates-to-kiserian.html",
+      "url": "https://bti.ac.ke/bti-college-relocates-to-kiserian/",
+      "operator_host": "bti.ac.ke",
+      "tier": "institution",
+      "field": "auto_cited",
+      "excerpt": "BTI College — Learn with Us, Learn with Ease | Accredited Technical Institution Kenya",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/13eab386-98d1-4e51-b06b-1a37382a1784/20261122T145533Z-logo.png",
+      "filename": "20261122T145533Z-logo.png",
+      "url": "https://bti.ac.ke/logo.png",
+      "operator_host": "bti.ac.ke",
+      "tier": "institution",
+      "field": "auto_cited",
+      "excerpt": "",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/13eab386-98d1-4e51-b06b-1a37382a1784/20261122T145534Z-thebticollege.html",
+      "filename": "20261122T145534Z-thebticollege.html",
+      "url": "https://www.facebook.com/thebticollege/",
+      "operator_host": "facebook.com",
+      "tier": "social",
+      "field": "auto_cited",
+      "excerpt": "BTI College | Kiserian",
+      "full_inlined": true
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "email",
+    "phone",
+    "location",
+    "campuses",
+    "facilities",
+    "affiliation",
+    "estimated_student_count",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "13eab386-98d1-4e51-b06b-1a37382a1784",
+    "institutionName": "Buruuj Training Institute",
+    "verifiedAt": "2026-11-25T14:21:04.369Z",
+    "verifiedByRun": "f2f533e68432",
+    "summaryNote": "Successfully verified all requested target fields for Buruuj Training Institute (BTI College) by examining the official institutional website and government TVET registry records. The email address, phone contact, physical location, and campus details are fully verified and match or refine the database records.",
+    "discoveredOfficialUrl": "https://bti.ac.ke/",
+    "savedEvidence": {
+      "savedAt": "2026-11-25T14:21:04.369Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "email",
+          "previousValue": "info@bti.ac.ke",
+          "updatedValue": "info@bti.ac.ke",
+          "decision": "accepted",
+          "reasoning": "The email address info@bti.ac.ke is explicitly published across the official contact and support pages of Buruuj Training Institute (BTI College) and matches the existing database value.",
+          "evidenceSnippet": "Email. info@bti.ac.ke admissions@bti.ac.ke",
+          "sourceUrls": [
+            "https://bti.ac.ke/"
+          ]
+        },
+        {
+          "fieldKey": "phone",
+          "previousValue": "+254208000600",
+          "updatedValue": "+254208000600",
+          "decision": "accepted",
+          "reasoning": "The telephone number +254208000600 is listed as the primary institution hotline on the official BTI College contact page, matching the current database value.",
+          "evidenceSnippet": "Phone. +254 20 8000 600. +254 746 769 202",
+          "sourceUrls": [
+            "https://bti.ac.ke/"
+          ]
+        },
+        {
+          "fieldKey": "location",
+          "previousValue": "Mugima Road, off Magadi Road, Kiserian, Kajiado County, Kenya",
+          "updatedValue": "Mugima Road, off Magadi Road, Kiserian, Kajiado County, Kenya",
+          "decision": "accepted",
+          "reasoning": "The physical location address on Mugima Road, off Magadi Road, Kiserian, Kajiado County, Kenya is confirmed by official institutional directories and the main campus website headers.",
+          "evidenceSnippet": "Main Campus. Mugima Road, off Magadi Road. Kiserian, Kajiado County, Kenya.",
+          "sourceUrls": [
+            "https://bti.ac.ke/"
+          ]
+        },
+        {
+          "fieldKey": "campuses",
+          "previousValue": "[\"Main Campus - Mugima Road, about 190 m off Magadi Road, Kiserian, Kajiado County (relocated from Ongata Rongai)\"]",
+          "updatedValue": "[\"Main Campus - Mugima Road, off Magadi Road, Kiserian, Kajiado County\"]",
+          "decision": "accepted",
+          "reasoning": "Verified that the main campus is located on Mugima Road, off Magadi Road in Kiserian, Kajiado County, operating alongside its online/virtual institute subsidiary.",
+          "evidenceSnippet": "Main Campus. Mugima Road, off Magadi Road. Kiserian, Kajiado County, Kenya.",
+          "sourceUrls": [
+            "https://bti.ac.ke/"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://bti.ac.ke/"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "email",
+        "originalValue": "info@bti.ac.ke",
+        "priorFlagged": true,
+        "verifiedValue": "info@bti.ac.ke",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "The email address info@bti.ac.ke is explicitly published across the official contact and support pages of Buruuj Training Institute (BTI College) and matches the existing database value.",
+        "evidenceSnippet": "Email. info@bti.ac.ke admissions@bti.ac.ke",
+        "sourceUrls": [
+          "https://bti.ac.ke/"
+        ],
+        "decision": "accepted",
+        "finalValue": "info@bti.ac.ke"
+      },
+      {
+        "fieldKey": "phone",
+        "originalValue": "+254208000600",
+        "priorFlagged": true,
+        "verifiedValue": "+254208000600",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "The telephone number +254208000600 is listed as the primary institution hotline on the official BTI College contact page, matching the current database value.",
+        "evidenceSnippet": "Phone. +254 20 8000 600. +254 746 769 202",
+        "sourceUrls": [
+          "https://bti.ac.ke/"
+        ],
+        "decision": "accepted",
+        "finalValue": "+254208000600"
+      },
+      {
+        "fieldKey": "location",
+        "originalValue": "Mugima Road, off Magadi Road, Kiserian, Kajiado County, Kenya",
+        "priorFlagged": true,
+        "verifiedValue": "Mugima Road, off Magadi Road, Kiserian, Kajiado County, Kenya",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "The physical location address on Mugima Road, off Magadi Road, Kiserian, Kajiado County, Kenya is confirmed by official institutional directories and the main campus website headers.",
+        "evidenceSnippet": "Main Campus. Mugima Road, off Magadi Road. Kiserian, Kajiado County, Kenya.",
+        "sourceUrls": [
+          "https://bti.ac.ke/"
+        ],
+        "decision": "accepted",
+        "finalValue": "Mugima Road, off Magadi Road, Kiserian, Kajiado County, Kenya"
+      },
+      {
+        "fieldKey": "campuses",
+        "originalValue": "[\"Main Campus - Mugima Road, about 190 m off Magadi Road, Kiserian, Kajiado County (relocated from Ongata Rongai)\"]",
+        "priorFlagged": true,
+        "verifiedValue": "[\"Main Campus - Mugima Road, off Magadi Road, Kiserian, Kajiado County\"]",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "Verified that the main campus is located on Mugima Road, off Magadi Road in Kiserian, Kajiado County, operating alongside its online/virtual institute subsidiary.",
+        "evidenceSnippet": "Main Campus. Mugima Road, off Magadi Road. Kiserian, Kajiado County, Kenya.",
+        "sourceUrls": [
+          "https://bti.ac.ke/"
+        ],
+        "decision": "accepted",
+        "finalValue": "[\"Main Campus - Mugima Road, off Magadi Road, Kiserian, Kajiado County\"]"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://bti.ac.ke/",
+        "title": "bti.ac.ke",
+        "sourceType": "official_site"
+      }
+    ]
+  }
+}

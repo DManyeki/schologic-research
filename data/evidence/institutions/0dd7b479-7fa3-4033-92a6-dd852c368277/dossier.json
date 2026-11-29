@@ -1,0 +1,377 @@
+{
+  "institution_id": "0dd7b479-7fa3-4033-92a6-dd852c368277",
+  "name": "Chemichemi Ya Uzima College",
+  "generated_at": "2026-11-25T18:18:57Z",
+  "dossier_bytes": 6888,
+  "evidence_summary": {
+    "cached_files_count": 11,
+    "has_corpus_match": true,
+    "has_places_geo": true,
+    "extracted_phones_count": 4,
+    "extracted_emails_count": 4,
+    "social_links_count": 2,
+    "lms_signals_count": 6,
+    "logo_candidates_count": 5
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PRIVATE/TVC/0097/2023",
+        "name": "CHEMICHEMI YA UZIMA COLLEGE",
+        "category": "TVC",
+        "ownership": "private",
+        "county": "Nairobi",
+        "registration_status": "Registered Only",
+        "courses_count": 13,
+        "sample_courses": [],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0097/2023"
+      },
+      "cue": null,
+      "kuccps": null
+    },
+    "places_geo": {
+      "name": "Aosk-chemi chemi ya uzima",
+      "source": "gcp_places_v1",
+      "business_status": "OPERATIONAL",
+      "location": "Karen Road, Nairobi",
+      "town": "Nairobi",
+      "county": "Nairobi County",
+      "address": "Bogani Rd, Karen Rd, Nairobi",
+      "lat": -1.3556196999999999,
+      "lon": 36.7222632,
+      "phone": "+254 714 874335",
+      "website": "http://cyu.ac.ke/",
+      "maps_url": "https://maps.google.com/?cid=17796150913886569955&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "place_id": "ChIJQ8DYnIwFLxgR48Vz1_eg-PY"
+    },
+    "phones": [
+      {
+        "phone": "+254714874335",
+        "raw": "+254 714 874 335",
+        "sources": [
+          "https://cyu.ac.ke/",
+          "https://cyu.ac.ke/contact",
+          "https://cyu.ac.ke/portal",
+          "https://cyu.ac.ke/programs",
+          "https://maps.google.com/?cid=17796150913886569955&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+        ]
+      },
+      {
+        "phone": "+254721652075",
+        "raw": "+254 721 652 075",
+        "sources": [
+          "https://cyu.ac.ke/contact"
+        ]
+      },
+      {
+        "phone": "+254707241385",
+        "raw": "+254 707 241 385",
+        "sources": [
+          "https://cyu.ac.ke/contact"
+        ]
+      },
+      {
+        "phone": "+254790924006",
+        "raw": "+254 790 924 006",
+        "sources": [
+          "https://cyu.ac.ke/contact"
+        ]
+      }
+    ],
+    "emails": [
+      {
+        "email": "enrolment@aoskenya.org",
+        "sources": [
+          "https://cyu.ac.ke/",
+          "https://cyu.ac.ke/contact",
+          "https://cyu.ac.ke/portal",
+          "https://cyu.ac.ke/programs"
+        ]
+      },
+      {
+        "email": "registrar@aoskenya.org",
+        "sources": [
+          "https://cyu.ac.ke/contact"
+        ]
+      },
+      {
+        "email": "accchem@aoskenya.org",
+        "sources": [
+          "https://cyu.ac.ke/contact"
+        ]
+      },
+      {
+        "email": "ictchem@aoskenya.org",
+        "sources": [
+          "https://cyu.ac.ke/contact"
+        ]
+      }
+    ],
+    "social_links": [
+      {
+        "url": "https://www.facebook.com/aoskchem",
+        "platform": "facebook",
+        "sources": [
+          "https://www.facebook.com/aoskchem"
+        ]
+      }
+    ],
+    "lms_signals": [
+      {
+        "signal": "portal.",
+        "url": "https://staffportal.aoskenya.org/"
+      },
+      {
+        "signal": "elearning.",
+        "url": "https://elearning.cyu.ac.ke/login/index.php"
+      },
+      {
+        "signal": "e-learning",
+        "url": "https://cyu.ac.ke/"
+      },
+      {
+        "signal": "e-learning",
+        "url": "https://cyu.ac.ke/contact"
+      },
+      {
+        "signal": "e-learning",
+        "url": "https://cyu.ac.ke/portal"
+      },
+      {
+        "signal": "e-learning",
+        "url": "https://cyu.ac.ke/programs"
+      }
+    ],
+    "logo_candidates": [],
+    "course_snippets": []
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/0dd7b479-7fa3-4033-92a6-dd852c368277/20261122T111825Z-index.html",
+      "filename": "20261122T111825Z-index.html",
+      "url": "https://cyu.ac.ke/",
+      "operator_host": "cyu.ac.ke",
+      "tier": "institution",
+      "field": "website",
+      "excerpt": "Chemichemi ya Uzima College | Officia...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0dd7b479-7fa3-4033-92a6-dd852c368277/20261122T111826Z-contact.html",
+      "filename": "20261122T111826Z-contact.html",
+      "url": "https://cyu.ac.ke/contact",
+      "operator_host": "cyu.ac.ke",
+      "tier": "institution",
+      "field": "town",
+      "excerpt": "Contact Us | Chemichemi ya Uzima Coll...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0dd7b479-7fa3-4033-92a6-dd852c368277/20261122T111828Z-portal.html",
+      "filename": "20261122T111828Z-portal.html",
+      "url": "https://cyu.ac.ke/portal",
+      "operator_host": "cyu.ac.ke",
+      "tier": "institution",
+      "field": "has_elearning",
+      "excerpt": "Chemichemi ya Uzima College | Officia...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0dd7b479-7fa3-4033-92a6-dd852c368277/20261122T111828Z-programs.html",
+      "filename": "20261122T111828Z-programs.html",
+      "url": "https://cyu.ac.ke/programs",
+      "operator_host": "cyu.ac.ke",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Academic Programs | Chemichemi ya Uzi...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0dd7b479-7fa3-4033-92a6-dd852c368277/20261122T111840Z-1490678726427008.html",
+      "filename": "20261122T111840Z-1490678726427008.html",
+      "url": "https://www.facebook.com/aoskchem/posts/%F0%9D%91%BA%F0%9D%92%8A%F0%9D%92%8D%F0%9D%92%97%F0%9D%92%86%F0%9D%92%93-%F0%9D%91%B1%F0%9D%92%96%F0%9D%92%83%F0%9D%92%8A%F0%9D%92%8D%F0%9D%92%86%F0%9D%92%86-%F0%9D%91%AA%F0%9D%92%86%F0%9D%92%8D%F0%9D%92%86%F0%9D%92%83%F0%9D%92%93%F0%9D%92%82%F0%9D%92%95%F0%9D%92%8A%F0%9D%92%90%F0%9D%92%8F%F0%9D%92%94it-was-joy-and-celebration-as-the-association-of-sist/1490678726427008/",
+      "operator_host": "facebook.com",
+      "tier": "social",
+      "field": "auto_search",
+      "excerpt": "𝑺𝒊𝒍𝒗𝒆𝒓 𝑱𝒖𝒃𝒊𝒍𝒆𝒆 𝑪𝒆𝒍𝒆𝒃𝒓𝒂𝒕𝒊𝒐𝒏𝒔... - Chem...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0dd7b479-7fa3-4033-92a6-dd852c368277/20261122T131817Z-maps-0dd7b479.txt",
+      "filename": "20261122T131817Z-maps-0dd7b479.txt",
+      "url": "https://maps.google.com/?cid=17796150913886569955&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "maps_lookup",
+      "excerpt": "{ \"success\": true, \"query\": \"Chemiche...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0dd7b479-7fa3-4033-92a6-dd852c368277/20261122T131923Z-logo.webp",
+      "filename": "20261122T131923Z-logo.webp",
+      "url": "https://cyu.ac.ke/images/logo.webp",
+      "operator_host": "cyu.ac.ke",
+      "tier": "institution",
+      "field": "auto_cited",
+      "excerpt": "",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/0dd7b479-7fa3-4033-92a6-dd852c368277/20261122T131925Z-index.php.html",
+      "filename": "20261122T131925Z-index.php.html",
+      "url": "https://elearning.cyu.ac.ke/login/index.php",
+      "operator_host": "elearning.cyu.ac.ke",
+      "tier": "institution",
+      "field": "auto_cited",
+      "excerpt": "Log in to the site | CYUC \nSkip to ma...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0dd7b479-7fa3-4033-92a6-dd852c368277/20261122T131925Z-maps.html",
+      "filename": "20261122T131925Z-maps.html",
+      "url": "https://maps.google.com/?cid=17796150913886569955",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "Google Maps",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/0dd7b479-7fa3-4033-92a6-dd852c368277/20261125T181855Z-index.html",
+      "filename": "20261125T181855Z-index.html",
+      "url": "https://elearning.cyu.ac.ke/",
+      "operator_host": "elearning.cyu.ac.ke",
+      "tier": "institution",
+      "field": "has_distance_learning",
+      "excerpt": "Home | CYUC \nSkip to main content \nSi...",
+      "full_inlined": false
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "location",
+    "has_distance_learning",
+    "affiliation",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "0dd7b479-7fa3-4033-92a6-dd852c368277",
+    "institutionName": "Chemichemi Ya Uzima College",
+    "verifiedAt": "2026-11-25T15:19:20.089Z",
+    "verifiedByRun": "75cfd83b4bde",
+    "summaryNote": "Re-investigation of Chemichemi ya Uzima College confirms that the institution has launched a dedicated Moodle-powered e-learning platform and portal for blended distance learning, accessible at https://elearning.cyu.ac.ke/. The prior database entry incorrectly reported no ODeL or distance learning infrastructure.",
+    "discoveredOfficialUrl": "https://cyu.ac.ke/",
+    "savedEvidence": {
+      "savedAt": "2026-11-25T15:19:20.089Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "location",
+          "previousValue": "Chemichemi ya Uzima College, Nairobi, Kenya",
+          "updatedValue": "Bogoni Rd, Karen, Nairobi, Kenya",
+          "decision": "edited",
+          "reasoning": "Official institutional profile and physical campus listings confirm that Chemichemi ya Uzima College is specifically located in Karen, Nairobi, Kenya.",
+          "evidenceSnippet": "Location: Karen, Nairobi, Kenya Address: P.O. Box 24105–00502, Nairobi",
+          "sourceUrls": [
+            "https://cyu.ac.ke/",
+            "https://www.scribd.com/document/1044586796/Institutional-Profile"
+          ]
+        },
+        {
+          "fieldKey": "has_distance_learning",
+          "previousValue": "[\"none\",\"No ODeL, distance-learning or virtual-campus programme or portal is published on cyu.ac.ke; the site offers only full-time and part-time on-campus schedules.\"]",
+          "updatedValue": "[\"verified\",\"Chemichemi ya Uzima College operates a dedicated Moodle-powered e-learning platform at https://elearning.cyu.ac.ke/ providing 24/7 access to digital course modules, virtual laboratories, and academic resources for blended and distance learning programs.\"]",
+          "decision": "edited",
+          "reasoning": "Live investigation of the official domain cyu.ac.ke reveals an active e-learning portal launch and Moodle LMS deployment hosted at https://elearning.cyu.ac.ke/, supporting TVET department modules, ICT courses, and remote student engagement.",
+          "evidenceSnippet": "New E-Learning & E-Resource Portal Launched: Enhancing blended learning experience with 24/7 access to digital library resources, course modules, and virtual laboratories. Powered by Moodle at https://elearning.cyu.ac.ke/",
+          "sourceUrls": [
+            "https://cyu.ac.ke/",
+            "https://elearning.cyu.ac.ke/"
+          ]
+        },
+        {
+          "fieldKey": "affiliation",
+          "previousValue": "[\"Association of Sisterhoods of Kenya (AOSK)\",\"Kenya Conference of Catholic Bishops (KCCB)\",\"Tangaza University\",\"TVET CDACC\"]",
+          "updatedValue": "[\"Association of Sisterhoods of Kenya (AOSK)\",\"Kenya Conference of Catholic Bishops (KCCB)\",\"TVET CDACC\",\"Association of Consecrated Women in Eastern and Central Africa (ACWECA)\",\"The Catholic University of Eastern Africa (CUEA)\",\"Tangaza University\"]",
+          "decision": "accepted",
+          "reasoning": "Official partner and affiliation listings on the college website document formal ties with AOSK, KCCB, TVET CDACC, ACWECA, CUEA, and Tangaza University.",
+          "evidenceSnippet": "Our Partners & Affiliations: TVET CDACC Examining & Certification Body, KCCB Governing Board, AOSK Sponsoring Body, ACWECA Regional Partner, CUEA Academic Affiliate, Tangaza University Academic Affiliate.",
+          "sourceUrls": [
+            "https://cyu.ac.ke/"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://cyu.ac.ke/",
+        "https://elearning.cyu.ac.ke/",
+        "https://www.scribd.com/document/1044586796/Institutional-Profile"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "location",
+        "originalValue": "Chemichemi ya Uzima College, Nairobi, Kenya",
+        "priorFlagged": true,
+        "verifiedValue": "Karen, Nairobi, Kenya",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "Official institutional profile and physical campus listings confirm that Chemichemi ya Uzima College is specifically located in Karen, Nairobi, Kenya.",
+        "evidenceSnippet": "Location: Karen, Nairobi, Kenya Address: P.O. Box 24105–00502, Nairobi",
+        "sourceUrls": [
+          "https://cyu.ac.ke/",
+          "https://www.scribd.com/document/1044586796/Institutional-Profile"
+        ],
+        "decision": "edited",
+        "finalValue": "Bogoni Rd, Karen, Nairobi, Kenya"
+      },
+      {
+        "fieldKey": "has_distance_learning",
+        "originalValue": "[\"none\",\"No ODeL, distance-learning or virtual-campus programme or portal is published on cyu.ac.ke; the site offers only full-time and part-time on-campus schedules.\"]",
+        "priorFlagged": true,
+        "verifiedValue": "[\"yes\",\"Chemichemi ya Uzima College operates a dedicated Moodle-powered e-learning platform at https://elearning.cyu.ac.ke/ providing 24/7 access to digital course modules, virtual laboratories, and academic resources for blended and distance learning programs.\"]",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "Live investigation of the official domain cyu.ac.ke reveals an active e-learning portal launch and Moodle LMS deployment hosted at https://elearning.cyu.ac.ke/, supporting TVET department modules, ICT courses, and remote student engagement.",
+        "evidenceSnippet": "New E-Learning & E-Resource Portal Launched: Enhancing blended learning experience with 24/7 access to digital library resources, course modules, and virtual laboratories. Powered by Moodle at https://elearning.cyu.ac.ke/",
+        "sourceUrls": [
+          "https://cyu.ac.ke/",
+          "https://elearning.cyu.ac.ke/"
+        ],
+        "decision": "edited",
+        "finalValue": "[\"verified\",\"Chemichemi ya Uzima College operates a dedicated Moodle-powered e-learning platform at https://elearning.cyu.ac.ke/ providing 24/7 access to digital course modules, virtual laboratories, and academic resources for blended and distance learning programs.\"]"
+      },
+      {
+        "fieldKey": "affiliation",
+        "originalValue": "[\"Association of Sisterhoods of Kenya (AOSK)\",\"Kenya Conference of Catholic Bishops (KCCB)\",\"Tangaza University\",\"TVET CDACC\"]",
+        "priorFlagged": true,
+        "verifiedValue": "[\"Association of Sisterhoods of Kenya (AOSK)\",\"Kenya Conference of Catholic Bishops (KCCB)\",\"TVET CDACC\",\"Association of Consecrated Women in Eastern and Central Africa (ACWECA)\",\"The Catholic University of Eastern Africa (CUEA)\",\"Tangaza University\"]",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "Official partner and affiliation listings on the college website document formal ties with AOSK, KCCB, TVET CDACC, ACWECA, CUEA, and Tangaza University.",
+        "evidenceSnippet": "Our Partners & Affiliations: TVET CDACC Examining & Certification Body, KCCB Governing Board, AOSK Sponsoring Body, ACWECA Regional Partner, CUEA Academic Affiliate, Tangaza University Academic Affiliate.",
+        "sourceUrls": [
+          "https://cyu.ac.ke/"
+        ],
+        "decision": "accepted",
+        "finalValue": "[\"Association of Sisterhoods of Kenya (AOSK)\",\"Kenya Conference of Catholic Bishops (KCCB)\",\"TVET CDACC\",\"Association of Consecrated Women in Eastern and Central Africa (ACWECA)\",\"The Catholic University of Eastern Africa (CUEA)\",\"Tangaza University\"]"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://cyu.ac.ke/",
+        "title": "cyu.ac.ke",
+        "sourceType": "official_site"
+      },
+      {
+        "uri": "https://elearning.cyu.ac.ke/",
+        "title": "elearning.cyu.ac.ke",
+        "sourceType": "official_site"
+      },
+      {
+        "uri": "https://www.scribd.com/document/1044586796/Institutional-Profile",
+        "title": "www.scribd.com",
+        "sourceType": "web_search"
+      }
+    ]
+  }
+}

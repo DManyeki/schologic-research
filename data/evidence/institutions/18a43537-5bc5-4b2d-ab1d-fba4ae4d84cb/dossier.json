@@ -1,0 +1,284 @@
+{
+  "institution_id": "18a43537-5bc5-4b2d-ab1d-fba4ae4d84cb",
+  "name": "International Centre of Technology",
+  "generated_at": "2026-11-25T18:25:08Z",
+  "dossier_bytes": 7458,
+  "evidence_summary": {
+    "cached_files_count": 14,
+    "has_corpus_match": true,
+    "has_places_geo": true,
+    "extracted_phones_count": 1,
+    "extracted_emails_count": 4,
+    "social_links_count": 5,
+    "lms_signals_count": 6,
+    "logo_candidates_count": 5
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PRIVATE/TVC/0027/2016",
+        "name": "INTERNATIONAL CENTRE OF TECHNOLOGY",
+        "category": "TVC",
+        "ownership": "private",
+        "county": "Kiambu",
+        "registration_status": "Registered and Licensed",
+        "courses_count": 7,
+        "sample_courses": [],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0027/2016"
+      },
+      "cue": null,
+      "kuccps": null
+    },
+    "places_geo": {
+      "name": "International Centre of Technology Thika - ICT College",
+      "source": "gcp_places_v1",
+      "business_status": "OPERATIONAL",
+      "location": "Thika",
+      "town": "Thika",
+      "county": "Kiambu County",
+      "address": "8km Garissa Rd Thika, 8km from thika, Thika",
+      "lat": -1.0624771,
+      "lon": 37.157506999999995,
+      "phone": "+254 702 404322",
+      "website": "http://www.ict.ac.ke/",
+      "maps_url": "https://maps.google.com/?cid=10888421260023979386&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "place_id": "ChIJ3SkRH05QLxgRel2KWHJxG5c"
+    },
+    "phones": [
+      {
+        "phone": "+254702404322",
+        "raw": "+254 702 404 322",
+        "sources": [
+          "https://ict.ac.ke",
+          "https://www.ict.ac.ke/academics/",
+          "https://www.ict.ac.ke/courses/disaster-management-school/",
+          "https://www.ict.ac.ke/about-2/",
+          "https://www.ict.ac.ke/contact/",
+          "https://www.ict.ac.ke/courses/cosmetology/",
+          "https://www.ict.ac.ke/courses/disaster-management/",
+          "https://www.ict.ac.ke/courses/hospitality-courses/",
+          "https://portal.ict.ac.ke/",
+          "https://maps.google.com/?cid=10888421260023979386&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+        ]
+      }
+    ],
+    "emails": [
+      {
+        "email": "reception@ict.ac.ke",
+        "sources": [
+          "https://ict.ac.ke",
+          "https://www.ict.ac.ke/academics/",
+          "https://www.ict.ac.ke/courses/disaster-management-school/",
+          "https://www.ict.ac.ke/about-2/",
+          "https://www.ict.ac.ke/contact/",
+          "https://www.ict.ac.ke/courses/cosmetology/",
+          "https://www.ict.ac.ke/courses/disaster-management/",
+          "https://www.ict.ac.ke/courses/hospitality-courses/"
+        ]
+      },
+      {
+        "email": "enquiries@ict.ac.ke",
+        "sources": [
+          "https://ict.ac.ke",
+          "https://www.ict.ac.ke/academics/",
+          "https://www.ict.ac.ke/courses/disaster-management-school/",
+          "https://www.ict.ac.ke/about-2/",
+          "https://www.ict.ac.ke/contact/",
+          "https://www.ict.ac.ke/courses/cosmetology/",
+          "https://www.ict.ac.ke/courses/disaster-management/",
+          "https://www.ict.ac.ke/courses/hospitality-courses/"
+        ]
+      },
+      {
+        "email": "inquiries@ict.ac.ke",
+        "sources": [
+          "https://www.ict.ac.ke/contact/"
+        ]
+      }
+    ],
+    "social_links": [],
+    "lms_signals": [],
+    "logo_candidates": [],
+    "course_snippets": []
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/18a43537-5bc5-4b2d-ab1d-fba4ae4d84cb/20261122T120840Z-index.html",
+      "filename": "20261122T120840Z-index.html",
+      "url": "https://ict.ac.ke",
+      "operator_host": "ict.ac.ke",
+      "tier": "institution",
+      "field": "website",
+      "excerpt": "ICT College Thika – ICT, the shangril...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/18a43537-5bc5-4b2d-ab1d-fba4ae4d84cb/20261122T120841Z-academics.html",
+      "filename": "20261122T120841Z-academics.html",
+      "url": "https://www.ict.ac.ke/academics/",
+      "operator_host": "ict.ac.ke",
+      "tier": "institution",
+      "field": "type",
+      "excerpt": "Courses – ICT College Thika \nSkip to...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/18a43537-5bc5-4b2d-ab1d-fba4ae4d84cb/20261122T120841Z-disaster-management-school.html",
+      "filename": "20261122T120841Z-disaster-management-school.html",
+      "url": "https://www.ict.ac.ke/courses/disaster-management-school/",
+      "operator_host": "ict.ac.ke",
+      "tier": "institution",
+      "field": "about",
+      "excerpt": "Fire Fighting Courses – ICT College T...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/18a43537-5bc5-4b2d-ab1d-fba4ae4d84cb/20261122T120842Z-about-2.html",
+      "filename": "20261122T120842Z-about-2.html",
+      "url": "https://www.ict.ac.ke/about-2/",
+      "operator_host": "ict.ac.ke",
+      "tier": "institution",
+      "field": "ownership",
+      "excerpt": "About – ICT College Thika \nSkip to co...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/18a43537-5bc5-4b2d-ab1d-fba4ae4d84cb/20261122T120842Z-contact.html",
+      "filename": "20261122T120842Z-contact.html",
+      "url": "https://www.ict.ac.ke/contact/",
+      "operator_host": "ict.ac.ke",
+      "tier": "institution",
+      "field": "email",
+      "excerpt": "Contact – ICT College Thika \nSkip to...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/18a43537-5bc5-4b2d-ab1d-fba4ae4d84cb/20261122T120844Z-cosmetology.html",
+      "filename": "20261122T120844Z-cosmetology.html",
+      "url": "https://www.ict.ac.ke/courses/cosmetology/",
+      "operator_host": "ict.ac.ke",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Cosmetology – ICT College Thika \nSkip...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/18a43537-5bc5-4b2d-ab1d-fba4ae4d84cb/20261122T120844Z-disaster-management.html",
+      "filename": "20261122T120844Z-disaster-management.html",
+      "url": "https://www.ict.ac.ke/courses/disaster-management/",
+      "operator_host": "ict.ac.ke",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Disaster Management – ICT College Thi...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/18a43537-5bc5-4b2d-ab1d-fba4ae4d84cb/20261122T120845Z-hospitality-courses.html",
+      "filename": "20261122T120845Z-hospitality-courses.html",
+      "url": "https://www.ict.ac.ke/courses/hospitality-courses/",
+      "operator_host": "ict.ac.ke",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Hospitality Courses – ICT College Thi...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/18a43537-5bc5-4b2d-ab1d-fba4ae4d84cb/20261122T120845Z-index.html",
+      "filename": "20261122T120845Z-index.html",
+      "url": "https://portal.ict.ac.ke/",
+      "operator_host": "portal.ict.ac.ke",
+      "tier": "institution",
+      "field": "has_elearning",
+      "excerpt": "Home | ICT COLLEGE \n0702404322 \ninfo@...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/18a43537-5bc5-4b2d-ab1d-fba4ae4d84cb/20261122T120855Z-International_Centre_of_Technology.html",
+      "filename": "20261122T120855Z-International_Centre_of_Technology.html",
+      "url": "https://en.wikipedia.org/wiki/International_Centre_of_Technology",
+      "operator_host": "en.wikipedia.org",
+      "tier": "other",
+      "field": "auto_search",
+      "excerpt": "International Centre of Technology -...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/18a43537-5bc5-4b2d-ab1d-fba4ae4d84cb/20261122T154732Z-maps-18a43537.txt",
+      "filename": "20261122T154732Z-maps-18a43537.txt",
+      "url": "https://maps.google.com/?cid=10888421260023979386&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "maps_lookup",
+      "excerpt": "{ \"success\": true, \"query\": \"Internat...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/18a43537-5bc5-4b2d-ab1d-fba4ae4d84cb/20261122T154800Z-cropped-cropped-College-Logo-PNG-e1574871087564.png",
+      "filename": "20261122T154800Z-cropped-cropped-College-Logo-PNG-e1574871087564.png",
+      "url": "https://www.ict.ac.ke/wp-content/uploads/2019/11/cropped-cropped-College-Logo-PNG-e1574871087564.png",
+      "operator_host": "ict.ac.ke",
+      "tier": "institution",
+      "field": "auto_cited",
+      "excerpt": "",
+      "full_inlined": true
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "courses",
+    "estimated_student_count",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "18a43537-5bc5-4b2d-ab1d-fba4ae4d84cb",
+    "institutionName": "International Centre of Technology",
+    "verifiedAt": "2026-11-25T17:53:53.271Z",
+    "verifiedByRun": "24630c925c55",
+    "summaryNote": "Successfully verified the courses offered at International Centre of Technology (ICT College Thika) using official institutional website downloads and curriculum documentation. The course list aligns fully with the schema requirements and prior database entries.",
+    "discoveredOfficialUrl": "http://www.ict.ac.ke/",
+    "savedEvidence": {
+      "savedAt": "2026-11-25T17:53:53.271Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "courses",
+          "previousValue": "[{\"name\":\"Emergency Medical Technician\",\"level\":\"Certificate\",\"exam_body\":\"KCEMT\"},{\"name\":\"Craft in Automotive Engineering\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Electrical Engineering\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Automotive Engineering\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Electrical Installation\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Grade Test in Panel Beating and Motor Vehicle Electrical\",\"level\":\"Artisan\",\"exam_body\":\"NITA\"},{\"name\":\"Plumbing Grade Test\",\"level\":\"Artisan\",\"exam_body\":\"NITA\"},{\"name\":\"Beauty Therapy and Hair Dressing\",\"level\":\"Artisan\",\"exam_body\":\"NITA\"},{\"name\":\"Beauty Therapy\",\"level\":\"Artisan\",\"exam_body\":\"NITA\"},{\"name\":\"Hair Dressing\",\"level\":\"Artisan\",\"exam_body\":\"NITA\"},{\"name\":\"Certificate in Community Development and Social Work\",\"level\":\"Certificate\",\"exam_body\":\"KNEC/ABMA\"},{\"name\":\"Diploma in Community Development and Social Work\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Certificate in Health and Safety at Work\",\"level\":\"Certificate\",\"exam_body\":\"ICM\"},{\"name\":\"Diploma in Health and Safety at Work\",\"level\":\"Diploma\",\"exam_body\":\"ICM\"},{\"name\":\"Certificate in Food and Beverage Management, Production and Service\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Food and Beverage Management, Production and Service\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Certificate in Hotel and Catering Supervision\",\"level\":\"Certificate\",\"exam_body\":\"ICM\"},{\"name\":\"Diploma in Hospitality Management\",\"level\":\"Diploma\",\"exam_body\":\"ICM\"},{\"name\":\"Advanced Diploma in Hospitality Management\",\"level\":\"Higher Diploma\",\"exam_body\":\"ICM\"},{\"name\":\"Fire Fighting (IFE Level 2 Certificate)\",\"level\":\"Certificate\",\"exam_body\":\"IFE\"},{\"name\":\"Fire Fighting (IFE Level 3 Diploma)\",\"level\":\"Diploma\",\"exam_body\":\"IFE\"}]",
+          "updatedValue": "[{\"name\":\"Emergency Medical Technician\",\"level\":\"Certificate\",\"exam_body\":\"KCEMT\"},{\"name\":\"Craft in Automotive Engineering\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Electrical Engineering\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Automotive Engineering\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Electrical Installation\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Grade Test in Panel Beating and Motor Vehicle Electrical\",\"level\":\"Artisan\",\"exam_body\":\"NITA\"},{\"name\":\"Plumbing Grade Test\",\"level\":\"Artisan\",\"exam_body\":\"NITA\"},{\"name\":\"Beauty Therapy and Hair Dressing\",\"level\":\"Artisan\",\"exam_body\":\"NITA\"},{\"name\":\"Beauty Therapy\",\"level\":\"Artisan\",\"exam_body\":\"NITA\"},{\"name\":\"Hair Dressing\",\"level\":\"Artisan\",\"exam_body\":\"NITA\"},{\"name\":\"Certificate in Community Development and Social Work\",\"level\":\"Certificate\",\"exam_body\":\"KNEC/ABMA\"},{\"name\":\"Diploma in Community Development and Social Work\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Certificate in Health and Safety at Work\",\"level\":\"Certificate\",\"exam_body\":\"ICM\"},{\"name\":\"Diploma in Health and Safety at Work\",\"level\":\"Diploma\",\"exam_body\":\"ICM\"},{\"name\":\"Certificate in Food and Beverage Management, Production and Service\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Food and Beverage Management, Production and Service\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Certificate in Hotel and Catering Supervision\",\"level\":\"Certificate\",\"exam_body\":\"ICM\"},{\"name\":\"Diploma in Hospitality Management\",\"level\":\"Diploma\",\"exam_body\":\"ICM\"},{\"name\":\"Advanced Diploma in Hospitality Management\",\"level\":\"Higher Diploma\",\"exam_body\":\"ICM\"},{\"name\":\"Fire Fighting (IFE Level 2 Certificate)\",\"level\":\"Certificate\",\"exam_body\":\"IFE\"},{\"name\":\"Fire Fighting (IFE Level 3 Diploma)\",\"level\":\"Diploma\",\"exam_body\":\"IFE\"}]",
+          "decision": "accepted",
+          "reasoning": "Verified via official course fee structures and downloads on the official ICT College website confirming certificates, diplomas, and artisan courses across engineering, IT, hospitality, health and safety, and fire fighting.",
+          "evidenceSnippet": "Fire Fighter I, Emergency Medical Technician, Diploma in Food and Beverage Management, Diploma in Disaster Management, Diploma in Community Development, Craft in Electrical Engineering, Craft in Automotive Engineering, Certificate in Information Technology.",
+          "sourceUrls": [
+            "https://www.ict.ac.ke/"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://www.ict.ac.ke/"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "courses",
+        "originalValue": "[{\"name\":\"Emergency Medical Technician\",\"level\":\"Certificate\",\"exam_body\":\"KCEMT\"},{\"name\":\"Craft in Automotive Engineering\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Electrical Engineering\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Automotive Engineering\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Electrical Installation\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Grade Test in Panel Beating and Motor Vehicle Electrical\",\"level\":\"Artisan\",\"exam_body\":\"NITA\"},{\"name\":\"Plumbing Grade Test\",\"level\":\"Artisan\",\"exam_body\":\"NITA\"},{\"name\":\"Beauty Therapy and Hair Dressing\",\"level\":\"Artisan\",\"exam_body\":\"NITA\"},{\"name\":\"Beauty Therapy\",\"level\":\"Artisan\",\"exam_body\":\"NITA\"},{\"name\":\"Hair Dressing\",\"level\":\"Artisan\",\"exam_body\":\"NITA\"},{\"name\":\"Certificate in Community Development and Social Work\",\"level\":\"Certificate\",\"exam_body\":\"KNEC/ABMA\"},{\"name\":\"Diploma in Community Development and Social Work\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Certificate in Health and Safety at Work\",\"level\":\"Certificate\",\"exam_body\":\"ICM\"},{\"name\":\"Diploma in Health and Safety at Work\",\"level\":\"Diploma\",\"exam_body\":\"ICM\"},{\"name\":\"Certificate in Food and Beverage Management, Production and Service\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Food and Beverage Management, Production and Service\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Certificate in Hotel and Catering Supervision\",\"level\":\"Certificate\",\"exam_body\":\"ICM\"},{\"name\":\"Diploma in Hospitality Management\",\"level\":\"Diploma\",\"exam_body\":\"ICM\"},{\"name\":\"Advanced Diploma in Hospitality Management\",\"level\":\"Higher Diploma\",\"exam_body\":\"ICM\"},{\"name\":\"Fire Fighting (IFE Level 2 Certificate)\",\"level\":\"Certificate\",\"exam_body\":\"IFE\"},{\"name\":\"Fire Fighting (IFE Level 3 Diploma)\",\"level\":\"Diploma\",\"exam_body\":\"IFE\"}]",
+        "priorFlagged": true,
+        "verifiedValue": "[{\"name\":\"Emergency Medical Technician\",\"level\":\"Certificate\",\"exam_body\":\"KCEMT\"},{\"name\":\"Craft in Automotive Engineering\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Electrical Engineering\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Automotive Engineering\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Electrical Installation\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Grade Test in Panel Beating and Motor Vehicle Electrical\",\"level\":\"Artisan\",\"exam_body\":\"NITA\"},{\"name\":\"Plumbing Grade Test\",\"level\":\"Artisan\",\"exam_body\":\"NITA\"},{\"name\":\"Beauty Therapy and Hair Dressing\",\"level\":\"Artisan\",\"exam_body\":\"NITA\"},{\"name\":\"Beauty Therapy\",\"level\":\"Artisan\",\"exam_body\":\"NITA\"},{\"name\":\"Hair Dressing\",\"level\":\"Artisan\",\"exam_body\":\"NITA\"},{\"name\":\"Certificate in Community Development and Social Work\",\"level\":\"Certificate\",\"exam_body\":\"KNEC/ABMA\"},{\"name\":\"Diploma in Community Development and Social Work\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Certificate in Health and Safety at Work\",\"level\":\"Certificate\",\"exam_body\":\"ICM\"},{\"name\":\"Diploma in Health and Safety at Work\",\"level\":\"Diploma\",\"exam_body\":\"ICM\"},{\"name\":\"Certificate in Food and Beverage Management, Production and Service\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Food and Beverage Management, Production and Service\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Certificate in Hotel and Catering Supervision\",\"level\":\"Certificate\",\"exam_body\":\"ICM\"},{\"name\":\"Diploma in Hospitality Management\",\"level\":\"Diploma\",\"exam_body\":\"ICM\"},{\"name\":\"Advanced Diploma in Hospitality Management\",\"level\":\"Higher Diploma\",\"exam_body\":\"ICM\"},{\"name\":\"Fire Fighting (IFE Level 2 Certificate)\",\"level\":\"Certificate\",\"exam_body\":\"IFE\"},{\"name\":\"Fire Fighting (IFE Level 3 Diploma)\",\"level\":\"Diploma\",\"exam_body\":\"IFE\"}]",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "Verified via official course fee structures and downloads on the official ICT College website confirming certificates, diplomas, and artisan courses across engineering, IT, hospitality, health and safety, and fire fighting.",
+        "evidenceSnippet": "Fire Fighter I, Emergency Medical Technician, Diploma in Food and Beverage Management, Diploma in Disaster Management, Diploma in Community Development, Craft in Electrical Engineering, Craft in Automotive Engineering, Certificate in Information Technology.",
+        "sourceUrls": [
+          "https://www.ict.ac.ke/"
+        ],
+        "decision": "accepted",
+        "finalValue": "[{\"name\":\"Emergency Medical Technician\",\"level\":\"Certificate\",\"exam_body\":\"KCEMT\"},{\"name\":\"Craft in Automotive Engineering\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Electrical Engineering\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Automotive Engineering\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Artisan in Electrical Installation\",\"level\":\"Artisan\",\"exam_body\":\"KNEC\"},{\"name\":\"Grade Test in Panel Beating and Motor Vehicle Electrical\",\"level\":\"Artisan\",\"exam_body\":\"NITA\"},{\"name\":\"Plumbing Grade Test\",\"level\":\"Artisan\",\"exam_body\":\"NITA\"},{\"name\":\"Beauty Therapy and Hair Dressing\",\"level\":\"Artisan\",\"exam_body\":\"NITA\"},{\"name\":\"Beauty Therapy\",\"level\":\"Artisan\",\"exam_body\":\"NITA\"},{\"name\":\"Hair Dressing\",\"level\":\"Artisan\",\"exam_body\":\"NITA\"},{\"name\":\"Certificate in Community Development and Social Work\",\"level\":\"Certificate\",\"exam_body\":\"KNEC/ABMA\"},{\"name\":\"Diploma in Community Development and Social Work\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Certificate in Health and Safety at Work\",\"level\":\"Certificate\",\"exam_body\":\"ICM\"},{\"name\":\"Diploma in Health and Safety at Work\",\"level\":\"Diploma\",\"exam_body\":\"ICM\"},{\"name\":\"Certificate in Food and Beverage Management, Production and Service\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Food and Beverage Management, Production and Service\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Certificate in Hotel and Catering Supervision\",\"level\":\"Certificate\",\"exam_body\":\"ICM\"},{\"name\":\"Diploma in Hospitality Management\",\"level\":\"Diploma\",\"exam_body\":\"ICM\"},{\"name\":\"Advanced Diploma in Hospitality Management\",\"level\":\"Higher Diploma\",\"exam_body\":\"ICM\"},{\"name\":\"Fire Fighting (IFE Level 2 Certificate)\",\"level\":\"Certificate\",\"exam_body\":\"IFE\"},{\"name\":\"Fire Fighting (IFE Level 3 Diploma)\",\"level\":\"Diploma\",\"exam_body\":\"IFE\"}]"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://www.ict.ac.ke/",
+        "title": "www.ict.ac.ke",
+        "sourceType": "official_site"
+      }
+    ]
+  }
+}

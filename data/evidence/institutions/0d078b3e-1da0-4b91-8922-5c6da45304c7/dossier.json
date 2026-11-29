@@ -1,0 +1,335 @@
+{
+  "institution_id": "0d078b3e-1da0-4b91-8922-5c6da45304c7",
+  "name": "Heroes Technical and Vocational College",
+  "generated_at": "2026-11-25T18:24:49Z",
+  "dossier_bytes": 7476,
+  "evidence_summary": {
+    "cached_files_count": 9,
+    "has_corpus_match": true,
+    "has_places_geo": true,
+    "extracted_phones_count": 1,
+    "extracted_emails_count": 0,
+    "social_links_count": 23,
+    "lms_signals_count": 6,
+    "logo_candidates_count": 2
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PUBLIC/TVC/0050/2021",
+        "name": "HEROES TECHNICAL AND VOCATIONAL COLLEGE",
+        "category": "TVC",
+        "ownership": "public",
+        "county": "Nakuru",
+        "registration_status": "Registered and Licensed",
+        "courses_count": 23,
+        "sample_courses": [
+          "Fashion Design and Garment Making|Artisan|KNEC",
+          "Plumbing|Artisan|KNEC",
+          "Banking and Finance|Craft|KNEC",
+          "Business Management|Craft|KNEC",
+          "Human Resource Management|Craft|KNEC",
+          "Information Communication Technology|Craft|KNEC",
+          "Plumbing|Craft|KNEC",
+          "Supply Chain Management|Craft|KNEC",
+          "Banking and Finance|Diploma|KNEC"
+        ],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PUBLIC/TVC/0050/2021"
+      },
+      "cue": null,
+      "kuccps": {
+        "kuccps_code": "HEROES TVC",
+        "name": "HEROES TECHNICAL AND VOCATIONAL COLLEGE",
+        "ownership": "Public",
+        "county": "NAKURU COUNTY",
+        "programmes_count": 0,
+        "sample_programmes": [],
+        "source_url": "https://students.kuccps.ac.ke/institutions/4540/"
+      }
+    },
+    "places_geo": {
+      "name": "Heroes Technical and Vocational College",
+      "source": "gcp_places_v1",
+      "business_status": "OPERATIONAL",
+      "location": "",
+      "town": "Nakuru",
+      "county": "Nakuru County",
+      "address": "Nakuru",
+      "lat": -0.24817670000000003,
+      "lon": 36.1489191,
+      "phone": "+254 792 526073",
+      "website": "http://heroestvc.ac.ke/",
+      "maps_url": "https://maps.google.com/?cid=12621960375436238711&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "place_id": "ChIJ2fmwxjGTKRgRd9_uYhY2Kq8"
+    },
+    "phones": [
+      {
+        "phone": "+254792526073",
+        "raw": "+254 792 526073",
+        "sources": [
+          "https://maps.google.com/?cid=12621960375436238711&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+        ]
+      }
+    ],
+    "emails": [],
+    "social_links": [
+      {
+        "url": "https://www.facebook.com/HeroesTVC",
+        "platform": "facebook.com",
+        "sources": [
+          "https://www.facebook.com/HeroesTVC",
+          "https://www.facebook.com/HeroesTVC/"
+        ]
+      },
+      {
+        "url": "https://www.youtube.com/s/desktop/95c3254f/img/favicon.ico",
+        "platform": "youtube",
+        "sources": [
+          "https://www.youtube.com/watch?v=nkTIX0jiMnA"
+        ]
+      },
+      {
+        "url": "https://www.youtube.com/s/desktop/95c3254f/img/favicon_32x32.png",
+        "platform": "youtube",
+        "sources": [
+          "https://www.youtube.com/watch?v=nkTIX0jiMnA"
+        ]
+      },
+      {
+        "url": "https://www.youtube.com/s/desktop/95c3254f/img/favicon_48x48.png",
+        "platform": "youtube",
+        "sources": [
+          "https://www.youtube.com/watch?v=nkTIX0jiMnA"
+        ]
+      },
+      {
+        "url": "https://www.youtube.com/s/desktop/95c3254f/img/favicon_96x96.png",
+        "platform": "youtube",
+        "sources": [
+          "https://www.youtube.com/watch?v=nkTIX0jiMnA"
+        ]
+      },
+      {
+        "url": "https://www.youtube.com/s/desktop/95c3254f/img/favicon_144x144.png",
+        "platform": "youtube",
+        "sources": [
+          "https://www.youtube.com/watch?v=nkTIX0jiMnA"
+        ]
+      }
+    ],
+    "lms_signals": [
+      {
+        "signal": "portal.",
+        "url": "https://portal.heroestvc.ac.ke/TenantCustomization/GetCustomCss?tenantId=1112&v1=639309537022353279"
+      },
+      {
+        "signal": "portal.",
+        "url": "https://portal.heroestvc.ac.ke/TenantCustomization/GetTenantBrandingCss?tenantId=1112"
+      },
+      {
+        "signal": "portal.",
+        "url": "https://portal.heroestvc.ac.ke/"
+      },
+      {
+        "signal": "portal.",
+        "url": "https://portal.heroestvc.ac.ke/Account/ForgotPassword"
+      },
+      {
+        "signal": "portal.",
+        "url": "https://portal.heroestvc.ac.ke/Account/Register?returnUrl=%2FAppAdmin"
+      },
+      {
+        "signal": "portal.",
+        "url": "https://portal.heroestvc.ac.ke/Account/StudentLetterOfOffer?returnUrl=%2FAppAdmin"
+      }
+    ],
+    "logo_candidates": [
+      {
+        "url": "https://portal.heroestvc.ac.ke/TenantCustomization/GetLogo?tenantId=1112&v1=639309537022353279",
+        "page_url": "https://portal.heroestvc.ac.ke/Home/Login?v1=639309537022353279"
+      },
+      {
+        "url": "https://scontent-fra3-1.xx.fbcdn.net/v/t39.30808-1/735981685_1316707040548103_4717365897481931733_n.jpg?stp=dst-jpg_tt6&cstp=mx1084x595&ctp=s1084x595&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=3ab345&_nc_ohc=wppLR-tHpAUQ7kNvwFzu2ne&_nc_oc=AdrkmzuZKev9tXY5jOWZm4A80bwafJgWdzUOeiZg5j9gN_W97tsGEtydd6xZaxu3OLA&_nc_zt=24&_nc_ht=scontent-fra3-1.xx&_nc_gid=QPiEZToTTk3ECOwgXA5aiA&_nc_ss=7b20f&oh=00_AQQwzaTN8UiIUY5wydtz_aC2FXP5zEeiy44w3EIMFvv6YA&oe=6B08A516",
+        "page_url": "https://www.facebook.com/HeroesTVC/"
+      }
+    ],
+    "course_snippets": []
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/0d078b3e-1da0-4b91-8922-5c6da45304c7/20261122T111622Z-index.html",
+      "filename": "20261122T111622Z-index.html",
+      "url": "https://heroestvc.ac.ke/",
+      "operator_host": "heroestvc.ac.ke",
+      "tier": "institution",
+      "field": "website",
+      "excerpt": "Heroes TVC | A centre of excellence i...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0d078b3e-1da0-4b91-8922-5c6da45304c7/20261122T111624Z-contact.html",
+      "filename": "20261122T111624Z-contact.html",
+      "url": "https://heroestvc.ac.ke/contact",
+      "operator_host": "heroestvc.ac.ke",
+      "tier": "institution",
+      "field": "town",
+      "excerpt": "Heroes TVC | A centre of excellence i...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0d078b3e-1da0-4b91-8922-5c6da45304c7/20261122T111630Z-about-us.html",
+      "filename": "20261122T111630Z-about-us.html",
+      "url": "https://heroestvc.ac.ke/about-us",
+      "operator_host": "heroestvc.ac.ke",
+      "tier": "institution",
+      "field": "county",
+      "excerpt": "Heroes TVC | A centre of excellence i...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0d078b3e-1da0-4b91-8922-5c6da45304c7/20261122T111639Z-Login.html",
+      "filename": "20261122T111639Z-Login.html",
+      "url": "https://portal.heroestvc.ac.ke/Home/Login?v1=639309537022353279",
+      "operator_host": "portal.heroestvc.ac.ke",
+      "tier": "institution",
+      "field": "has_elearning",
+      "excerpt": "Heroes Technical and Vocational Colle...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0d078b3e-1da0-4b91-8922-5c6da45304c7/20261122T111645Z-HeroesTVC.html",
+      "filename": "20261122T111645Z-HeroesTVC.html",
+      "url": "https://www.facebook.com/HeroesTVC/",
+      "operator_host": "facebook.com",
+      "tier": "social",
+      "field": "auto_search",
+      "excerpt": "Heroes Technical and Vocational Colle...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0d078b3e-1da0-4b91-8922-5c6da45304c7/20261122T111647Z-watch.html",
+      "filename": "20261122T111647Z-watch.html",
+      "url": "https://www.youtube.com/watch?v=nkTIX0jiMnA",
+      "operator_host": "youtube.com",
+      "tier": "social",
+      "field": "auto_search",
+      "excerpt": "- YouTube \nInfo Presse Urheberrecht K...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0d078b3e-1da0-4b91-8922-5c6da45304c7/20261122T111649Z-gcp-places.txt",
+      "filename": "20261122T111649Z-gcp-places.txt",
+      "url": "https://maps.google.com/?cid=12621960375436238711&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "maps_lookup",
+      "excerpt": "Institution: Heroes Technical and Voc...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0d078b3e-1da0-4b91-8922-5c6da45304c7/20261122T130329Z-GetLogo.jpg",
+      "filename": "20261122T130329Z-GetLogo.jpg",
+      "url": "https://portal.heroestvc.ac.ke/TenantCustomization/GetLogo?tenantId=1112&v1=639309537022353279",
+      "operator_host": "portal.heroestvc.ac.ke",
+      "tier": "institution",
+      "field": "auto_cited",
+      "excerpt": "",
+      "full_inlined": true
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "email",
+    "logo_url",
+    "facilities",
+    "affiliation",
+    "estimated_student_count",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "0d078b3e-1da0-4b91-8922-5c6da45304c7",
+    "institutionName": "Heroes Technical and Vocational College",
+    "verifiedAt": "2026-11-25T17:42:11.578Z",
+    "verifiedByRun": "712723ee4a26",
+    "summaryNote": "Verified the institutional email address directly from the official website footer and contact page of Heroes Technical and Vocational College. Also confirmed the live official logo image URL hosted on the institution's portal domain.",
+    "discoveredOfficialUrl": "https://heroestvc.ac.ke/",
+    "savedEvidence": {
+      "savedAt": "2026-11-25T17:42:11.578Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "email",
+          "previousValue": "info@heroestvc.ac.ke",
+          "updatedValue": "info@heroestvc.ac.ke",
+          "decision": "accepted",
+          "reasoning": "The email address info@heroestvc.ac.ke matches the current database value and is explicitly displayed across the official website's header, footer, and contact section.",
+          "evidenceSnippet": "Call: 0792526073 Email: info@heroestvc.ac.ke 13701-20100.",
+          "sourceUrls": [
+            "https://heroestvc.ac.ke/",
+            "https://heroestvc.ac.ke/contact"
+          ]
+        },
+        {
+          "fieldKey": "logo_url",
+          "previousValue": "https://portal.heroestvc.ac.ke/TenantCustomization/GetLogo?tenantId=1112&v1=639309537022353279",
+          "updatedValue": "https://portal.heroestvc.ac.ke/TenantCustomization/GetLogo?tenantId=1112&v1=639309537022353279",
+          "decision": "accepted",
+          "reasoning": "The current database logo URL points to the verified custom portal tenant logo endpoint used by the institution's official portal system.",
+          "evidenceSnippet": "https://portal.heroestvc.ac.ke/TenantCustomization/GetLogo?tenantId=1112&v1=639309537022353279",
+          "sourceUrls": [
+            "https://heroestvc.ac.ke/"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://heroestvc.ac.ke/",
+        "https://heroestvc.ac.ke/contact"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "email",
+        "originalValue": "info@heroestvc.ac.ke",
+        "priorFlagged": true,
+        "verifiedValue": "info@heroestvc.ac.ke",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "The email address info@heroestvc.ac.ke matches the current database value and is explicitly displayed across the official website's header, footer, and contact section.",
+        "evidenceSnippet": "Call: 0792526073 Email: info@heroestvc.ac.ke 13701-20100.",
+        "sourceUrls": [
+          "https://heroestvc.ac.ke/",
+          "https://heroestvc.ac.ke/contact"
+        ],
+        "decision": "accepted",
+        "finalValue": "info@heroestvc.ac.ke"
+      },
+      {
+        "fieldKey": "logo_url",
+        "originalValue": "https://portal.heroestvc.ac.ke/TenantCustomization/GetLogo?tenantId=1112&v1=639309537022353279",
+        "priorFlagged": true,
+        "verifiedValue": "https://portal.heroestvc.ac.ke/TenantCustomization/GetLogo?tenantId=1112&v1=639309537022353279",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "The current database logo URL points to the verified custom portal tenant logo endpoint used by the institution's official portal system.",
+        "evidenceSnippet": "https://portal.heroestvc.ac.ke/TenantCustomization/GetLogo?tenantId=1112&v1=639309537022353279",
+        "sourceUrls": [
+          "https://heroestvc.ac.ke/"
+        ],
+        "decision": "accepted",
+        "finalValue": "https://portal.heroestvc.ac.ke/TenantCustomization/GetLogo?tenantId=1112&v1=639309537022353279"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://heroestvc.ac.ke/",
+        "title": "heroestvc.ac.ke",
+        "sourceType": "official_site"
+      },
+      {
+        "uri": "https://heroestvc.ac.ke/contact",
+        "title": "heroestvc.ac.ke",
+        "sourceType": "official_site"
+      }
+    ]
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "institution_id": "08b99fd7-dd7f-454c-ac8e-c57f8f2a00b9",
+  "name": "Dermal Training Institute",
+  "generated_at": "2026-11-25T18:19:05Z",
+  "dossier_bytes": 7426,
+  "evidence_summary": {
+    "cached_files_count": 13,
+    "has_corpus_match": true,
+    "has_places_geo": true,
+    "extracted_phones_count": 1,
+    "extracted_emails_count": 1,
+    "social_links_count": 4,
+    "lms_signals_count": 1,
+    "logo_candidates_count": 5
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PRIVATE/TVC/0184/2025",
+        "name": "Dermal Training Institute",
+        "category": "TVC",
+        "ownership": "private",
+        "county": "Nairobi",
+        "registration_status": "Registered and Licensed",
+        "courses_count": 0,
+        "sample_courses": [],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0184/2025"
+      },
+      "cue": null,
+      "kuccps": null
+    },
+    "places_geo": {
+      "name": "Dermal Training Institute",
+      "source": "gcp_places_v1",
+      "business_status": "OPERATIONAL",
+      "location": "Muthithi Road, Nairobi",
+      "town": "Nairobi",
+      "county": "Nairobi County",
+      "address": "Muthithi Rd, Nairobi",
+      "lat": -1.2680865,
+      "lon": 36.8091221,
+      "phone": "+254 759 950087",
+      "website": "",
+      "maps_url": "https://maps.google.com/?cid=8109077990572542798&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "place_id": "ChIJE4eDxv0XLxgRTssD_Hc7iXA"
+    },
+    "phones": [
+      {
+        "phone": "+254759950087",
+        "raw": "+254 759 950 087",
+        "sources": [
+          "https://dermaltraininginstitute.com",
+          "https://dermaltraininginstitute.com/about/",
+          "https://dermaltraininginstitute.com/contact-us/",
+          "https://dermaltraininginstitute.com/dti-programmes/",
+          "https://dermaltraininginstitute.com/quick-start-program-for-new-hires/",
+          "https://dermaltraininginstitute.com/admissions/",
+          "https://maps.google.com/?cid=8109077990572542798&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+          "https://www.vtctskills.org.uk/training-provider/dermal-training-institute/"
+        ]
+      }
+    ],
+    "emails": [
+      {
+        "email": "info@dermalinstitute.com",
+        "sources": [
+          "https://dermaltraininginstitute.com",
+          "https://dermaltraininginstitute.com/about/",
+          "https://dermaltraininginstitute.com/contact-us/",
+          "https://dermaltraininginstitute.com/dti-programmes/",
+          "https://dermaltraininginstitute.com/quick-start-program-for-new-hires/",
+          "https://dermaltraininginstitute.com/admissions/"
+        ]
+      }
+    ],
+    "social_links": [],
+    "lms_signals": [
+      {
+        "signal": "portal.",
+        "url": "https://linx2portal.vtct.org.uk/Linx2Portal.aspx"
+      }
+    ],
+    "logo_candidates": [],
+    "course_snippets": []
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/08b99fd7-dd7f-454c-ac8e-c57f8f2a00b9/20261119T102040Z-index.html",
+      "filename": "20261119T102040Z-index.html",
+      "url": "https://dermaltraininginstitute.com",
+      "operator_host": "dermaltraininginstitute.com",
+      "tier": "institution",
+      "field": "basic_info.website",
+      "excerpt": "Dermal institute – Training Institute...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/08b99fd7-dd7f-454c-ac8e-c57f8f2a00b9/20261119T102043Z-about.html",
+      "filename": "20261119T102043Z-about.html",
+      "url": "https://dermaltraininginstitute.com/about/",
+      "operator_host": "dermaltraininginstitute.com",
+      "tier": "institution",
+      "field": "context.about",
+      "excerpt": "About – Dermal institute \nSearch for....",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/08b99fd7-dd7f-454c-ac8e-c57f8f2a00b9/20261119T102047Z-contact-us.html",
+      "filename": "20261119T102047Z-contact-us.html",
+      "url": "https://dermaltraininginstitute.com/contact-us/",
+      "operator_host": "dermaltraininginstitute.com",
+      "tier": "institution",
+      "field": "basic_info.location",
+      "excerpt": "Contact Us – Dermal institute \nSearch...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/08b99fd7-dd7f-454c-ac8e-c57f8f2a00b9/20261119T102052Z-index.html",
+      "filename": "20261119T102052Z-index.html",
+      "url": "https://www.itecworld.co.uk",
+      "operator_host": "itecworld.co.uk",
+      "tier": "other",
+      "field": "context.accreditations",
+      "excerpt": "Home - iTEC \nSearch \nSearch \nLogin \nA...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/08b99fd7-dd7f-454c-ac8e-c57f8f2a00b9/20261122T111207Z-dti-programmes.html",
+      "filename": "20261122T111207Z-dti-programmes.html",
+      "url": "https://dermaltraininginstitute.com/dti-programmes/",
+      "operator_host": "dermaltraininginstitute.com",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "DTI PROGRAMMES – Dermal institute \nSe...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/08b99fd7-dd7f-454c-ac8e-c57f8f2a00b9/20261122T111210Z-quick-start-program-for-new-hires.html",
+      "filename": "20261122T111210Z-quick-start-program-for-new-hires.html",
+      "url": "https://dermaltraininginstitute.com/quick-start-program-for-new-hires/",
+      "operator_host": "dermaltraininginstitute.com",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Quick-Start Program for New Hires – D...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/08b99fd7-dd7f-454c-ac8e-c57f8f2a00b9/20261122T111213Z-admissions.html",
+      "filename": "20261122T111213Z-admissions.html",
+      "url": "https://dermaltraininginstitute.com/admissions/",
+      "operator_host": "dermaltraininginstitute.com",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Our Services – Dermal institute \nSear...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/08b99fd7-dd7f-454c-ac8e-c57f8f2a00b9/20261122T111221Z-gcp-places.txt",
+      "filename": "20261122T111221Z-gcp-places.txt",
+      "url": "https://maps.google.com/?cid=8109077990572542798&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "maps_lookup",
+      "excerpt": "Institution: Dermal Training Institut...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/08b99fd7-dd7f-454c-ac8e-c57f8f2a00b9/20261122T122419Z-rendered-08b99fd7-dermaltraininginstitute.com.md",
+      "filename": "20261122T122419Z-rendered-08b99fd7-dermaltraininginstitute.com.md",
+      "url": "https://dermaltraininginstitute.com/about/",
+      "operator_host": "dermaltraininginstitute.com",
+      "tier": "other",
+      "field": "scraped_rendered",
+      "excerpt": "Source URL (scraped): https://dermalt...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/08b99fd7-dd7f-454c-ac8e-c57f8f2a00b9/20261122T122430Z-rendered-08b99fd7-www.vtctskills.org.uk.md",
+      "filename": "20261122T122430Z-rendered-08b99fd7-www.vtctskills.org.uk.md",
+      "url": "https://www.vtctskills.org.uk/training-provider/dermal-training-institute/",
+      "operator_host": "vtctskills.org.uk",
+      "tier": "other",
+      "field": "scraped_rendered",
+      "excerpt": "Source URL (scraped): https://www.vtc...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/08b99fd7-dd7f-454c-ac8e-c57f8f2a00b9/20261122T122534Z-cropped-cropped-cropped-Logo-removebg-preview.png",
+      "filename": "20261122T122534Z-cropped-cropped-cropped-Logo-removebg-preview.png",
+      "url": "https://dermaltraininginstitute.com/wp-content/uploads/2026/06/cropped-cropped-cropped-Logo-removebg-preview.png",
+      "operator_host": "dermaltraininginstitute.com",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/08b99fd7-dd7f-454c-ac8e-c57f8f2a00b9/20261122T122536Z-dermal-training-institute.html",
+      "filename": "20261122T122536Z-dermal-training-institute.html",
+      "url": "https://www.vtctskills.org.uk/training-provider/dermal-training-institute/",
+      "operator_host": "vtctskills.org.uk",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "DERMAL TRAINING INSTITUTE | VTCT Skil...",
+      "full_inlined": false
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "has_distance_learning",
+    "facilities",
+    "affiliation",
+    "estimated_student_count",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "08b99fd7-dd7f-454c-ac8e-c57f8f2a00b9",
+    "institutionName": "Dermal Training Institute",
+    "verifiedAt": "2026-11-25T17:26:24.128Z",
+    "verifiedByRun": "fe1301090708",
+    "summaryNote": "The Dermal Training Institute website was checked for e-learning, distance learning, or ODeL offerings. No distance-learning programmes, virtual classes, or learning management system links were found, as the institute provides physical practical hands-on training for beauty and wellness courses.",
+    "discoveredOfficialUrl": "https://dermaltraininginstitute.com/",
+    "savedEvidence": {
+      "savedAt": "2026-11-25T17:26:24.128Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "has_distance_learning",
+          "previousValue": "[\"none\",\"The institution website and application form list only Full-Time, Part-Time and Weekend study modes; no distance-learning programmes are offered.\"]",
+          "updatedValue": "[\"none\",\"The institution website and admissions details show that courses involve practical, hands-on beauty, wellness, and aesthetic training with no distance-learning programmes or online delivery options offered.\"]",
+          "decision": "accepted",
+          "reasoning": "Inspected the official Dermal Training Institute website admissions and program pages and found no evidence of distance learning or e-learning delivery.",
+          "evidenceSnippet": "Practical Hands-On Skills Training and in-person professional development courses are featured, with no provision for distance-learning modes.",
+          "sourceUrls": [
+            "https://dermaltraininginstitute.com/"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://dermaltraininginstitute.com/"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "has_distance_learning",
+        "originalValue": "[\"none\",\"The institution website and application form list only Full-Time, Part-Time and Weekend study modes; no distance-learning programmes are offered.\"]",
+        "priorFlagged": true,
+        "verifiedValue": "[\"none\",\"The institution website and admissions details show that courses involve practical, hands-on beauty, wellness, and aesthetic training with no distance-learning programmes or online delivery options offered.\"]",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "Inspected the official Dermal Training Institute website admissions and program pages and found no evidence of distance learning or e-learning delivery.",
+        "evidenceSnippet": "Practical Hands-On Skills Training and in-person professional development courses are featured, with no provision for distance-learning modes.",
+        "sourceUrls": [
+          "https://dermaltraininginstitute.com/"
+        ],
+        "decision": "accepted",
+        "finalValue": "[\"none\",\"The institution website and admissions details show that courses involve practical, hands-on beauty, wellness, and aesthetic training with no distance-learning programmes or online delivery options offered.\"]"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://dermaltraininginstitute.com/",
+        "title": "dermaltraininginstitute.com",
+        "sourceType": "official_site"
+      }
+    ]
+  }
+}

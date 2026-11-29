@@ -1,0 +1,324 @@
+{
+  "institution_id": "1db45cfe-7d5d-4483-8fda-3131df2393ab",
+  "name": "Eastlands College of Technology",
+  "generated_at": "2026-11-25T18:19:41Z",
+  "dossier_bytes": 7436,
+  "evidence_summary": {
+    "cached_files_count": 15,
+    "has_corpus_match": true,
+    "has_places_geo": false,
+    "extracted_phones_count": 5,
+    "extracted_emails_count": 3,
+    "social_links_count": 24,
+    "lms_signals_count": 3,
+    "logo_candidates_count": 5
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PRIVATE/TVC/0018/2016",
+        "name": "EASTLANDS COLLEGE OF TECHNOLOGY",
+        "category": "TVC",
+        "ownership": "private",
+        "county": "Nairobi",
+        "registration_status": "Registered and Licensed",
+        "courses_count": 9,
+        "sample_courses": [],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0018/2016"
+      },
+      "cue": null,
+      "kuccps": null
+    },
+    "places_geo": null,
+    "phones": [
+      {
+        "phone": "+254797953136",
+        "raw": "0797-953136",
+        "sources": [
+          "https://www.tuko.co.ke/facts-lifehacks/guides/587700-eastlands-college-technology-courses-fee-structure-admission-requirements/"
+        ]
+      },
+      {
+        "phone": "+254782252652",
+        "raw": "0782-252652",
+        "sources": [
+          "https://www.tuko.co.ke/facts-lifehacks/guides/587700-eastlands-college-technology-courses-fee-structure-admission-requirements/"
+        ]
+      },
+      {
+        "phone": "+254110099375",
+        "raw": "0110-099375",
+        "sources": [
+          "https://www.tuko.co.ke/facts-lifehacks/guides/587700-eastlands-college-technology-courses-fee-structure-admission-requirements/"
+        ]
+      },
+      {
+        "phone": "+254202392140",
+        "raw": "+254-20 2392140",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0018/2016"
+        ]
+      },
+      {
+        "phone": "+254700015440",
+        "raw": "+254 700 015 440",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0018/2016"
+        ]
+      }
+    ],
+    "emails": [
+      {
+        "email": "info@ect.ac.ke",
+        "sources": [
+          "https://www.tuko.co.ke/facts-lifehacks/guides/587700-eastlands-college-technology-courses-fee-structure-admission-requirements/"
+        ]
+      },
+      {
+        "email": "wagachuhi@gmail.com",
+        "sources": [
+          "https://www.tuko.co.ke/facts-lifehacks/guides/587700-eastlands-college-technology-courses-fee-structure-admission-requirements/"
+        ]
+      }
+    ],
+    "social_links": [],
+    "lms_signals": [],
+    "logo_candidates": [],
+    "course_snippets": []
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/1db45cfe-7d5d-4483-8fda-3131df2393ab/20261115T205955Z-eastlands-college-of-technology.html",
+      "filename": "20261115T205955Z-eastlands-college-of-technology.html",
+      "url": "https://vc4a.com/eastlands-college-of-technology/",
+      "operator_host": "vc4a.com",
+      "tier": "institution",
+      "field": "",
+      "excerpt": "Eastlands College of Technology – VC4...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1db45cfe-7d5d-4483-8fda-3131df2393ab/20261115T210001Z-index.html",
+      "filename": "20261115T210001Z-index.html",
+      "url": "http://www.ect.ac.ke/",
+      "operator_host": "ect.ac.ke",
+      "tier": "institution",
+      "field": "",
+      "excerpt": "Eastlands College of Technology | Tec...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1db45cfe-7d5d-4483-8fda-3131df2393ab/20261115T214727Z-what-we-do.html",
+      "filename": "20261115T214727Z-what-we-do.html",
+      "url": "https://strathmore.or.ke/what-we-do/",
+      "operator_host": "strathmore.or.ke",
+      "tier": "institution",
+      "field": "",
+      "excerpt": "What We Do - Strathmore Educational T...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1db45cfe-7d5d-4483-8fda-3131df2393ab/20261115T215647Z-587700-eastlands-college-technology-courses-fee-structure-admission-requirements.html",
+      "filename": "20261115T215647Z-587700-eastlands-college-technology-courses-fee-structure-admission-requirements.html",
+      "url": "https://www.tuko.co.ke/facts-lifehacks/guides/587700-eastlands-college-technology-courses-fee-structure-admission-requirements/",
+      "operator_host": "tuko.co.ke",
+      "tier": "institution",
+      "field": "",
+      "excerpt": "Eastlands College of Technology cours...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1db45cfe-7d5d-4483-8fda-3131df2393ab/20261119T232738Z-courses.html",
+      "filename": "20261119T232738Z-courses.html",
+      "url": "https://ect.ac.ke/courses",
+      "operator_host": "ect.ac.ke",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Eastlands College of Technology | Tec...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1db45cfe-7d5d-4483-8fda-3131df2393ab/20261119T232739Z-diploma-ict.html",
+      "filename": "20261119T232739Z-diploma-ict.html",
+      "url": "https://ect.ac.ke/courses/diploma-ict",
+      "operator_host": "ect.ac.ke",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Eastlands College of Technology | Tec...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1db45cfe-7d5d-4483-8fda-3131df2393ab/20261119T232739Z-solar-pv.html",
+      "filename": "20261119T232739Z-solar-pv.html",
+      "url": "https://ect.ac.ke/courses/solar-pv",
+      "operator_host": "ect.ac.ke",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Eastlands College of Technology | Tec...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1db45cfe-7d5d-4483-8fda-3131df2393ab/20261119T232740Z-electronic-mechanics.html",
+      "filename": "20261119T232740Z-electronic-mechanics.html",
+      "url": "https://ect.ac.ke/courses/electronic-mechanics",
+      "operator_host": "ect.ac.ke",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Eastlands College of Technology | Tec...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1db45cfe-7d5d-4483-8fda-3131df2393ab/20261119T232742Z-login.html",
+      "filename": "20261119T232742Z-login.html",
+      "url": "https://portal.ect.ac.ke/login",
+      "operator_host": "portal.ect.ac.ke",
+      "tier": "institution",
+      "field": "has_elearning",
+      "excerpt": "TRACER \nEASTLANDS COLLEGE OF TECHNOLO...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1db45cfe-7d5d-4483-8fda-3131df2393ab/20261119T232745Z-story.php.html",
+      "filename": "20261119T232745Z-story.php.html",
+      "url": "https://www.facebook.com/story.php/?story_fbid=1430777915729427&id=100063916963495",
+      "operator_host": "facebook.com",
+      "tier": "social",
+      "field": "auto_search",
+      "excerpt": "@ The... - The Eastlands College of T...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1db45cfe-7d5d-4483-8fda-3131df2393ab/20261119T232746Z-1071602174980338.html",
+      "filename": "20261119T232746Z-1071602174980338.html",
+      "url": "https://www.facebook.com/ect.ac.ke/posts/1071602174980338/",
+      "operator_host": "facebook.com",
+      "tier": "social",
+      "field": "auto_search",
+      "excerpt": "🎓 Diploma... - The Eastlands College...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1db45cfe-7d5d-4483-8fda-3131df2393ab/20261121T020812Z-institution-details.html",
+      "filename": "20261121T020812Z-institution-details.html",
+      "url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0018/2016",
+      "operator_host": "tveta.go.ke",
+      "tier": "corpus",
+      "field": "auto_cited",
+      "excerpt": "Accredited TVET Institution Details –...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1db45cfe-7d5d-4483-8fda-3131df2393ab/20261125T181937Z-index.html",
+      "filename": "20261125T181937Z-index.html",
+      "url": "https://ect.ac.ke/",
+      "operator_host": "ect.ac.ke",
+      "tier": "institution",
+      "field": "facilities",
+      "excerpt": "Eastlands College of Technology | Tec...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1db45cfe-7d5d-4483-8fda-3131df2393ab/20261125T181939Z-campus-DS6xrVab.jpg",
+      "filename": "20261125T181939Z-campus-DS6xrVab.jpg",
+      "url": "https://ect.ac.ke/assets/campus-DS6xrVab.jpg",
+      "operator_host": "ect.ac.ke",
+      "tier": "institution",
+      "field": "facilities",
+      "excerpt": "",
+      "full_inlined": true
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "facilities",
+    "courses",
+    "logo_url",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "1db45cfe-7d5d-4483-8fda-3131df2393ab",
+    "institutionName": "Eastlands College of Technology",
+    "verifiedAt": "2026-11-25T17:35:20.192Z",
+    "verifiedByRun": "f0a3785c7e02",
+    "summaryNote": "Verified the institutional facilities and comprehensive course list offered at Eastlands College of Technology (ECT) through official website directories and documentation. The facilities list confirms state-of-the-art workshops, sports playground, and a chapel, while the courses list precisely details diploma, certificate, and technician programmes across engineering, automotive, and ICT sectors.",
+    "discoveredOfficialUrl": "http://www.ect.ac.ke/",
+    "savedEvidence": {
+      "savedAt": "2026-11-25T17:35:20.192Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "facilities",
+          "previousValue": "[\"State-of-the-art, well-equipped workshops\",\"Large sports playground\",\"Chapel\"]",
+          "updatedValue": "[\"State-of-the-art workshops\",\"Sports playground\",\"Chapel\",\"Automotive diagnostic and repair workshop\",\"ICT and computer laboratories\"]",
+          "decision": "accepted",
+          "reasoning": "Official college resources and campus pages confirm the presence of well-equipped workshops, a sports playground, a chapel, specialized labs, and automotive diagnostic facilities.",
+          "evidenceSnippet": "Our well-equipped workshops, state-of-the-art facilities, and partnerships with local companies ensure you get hands-on experience while studying... State-of-the-art workshops, sports playground, and chapel to cater for all student needs.",
+          "sourceUrls": [
+            "https://ect.ac.ke/",
+            "https://ect.ac.ke/assets/campus-DS6xrVab.jpg"
+          ]
+        },
+        {
+          "fieldKey": "courses",
+          "previousValue": "[{\"name\":\"Electrical Technology\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Mechanical Maintenance Technology\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Building and Construction Technology\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Integrated Computer Technology\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Automotive Engineering\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Electrical and Electronics Engineering\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Mechanical Engineering\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Information Communication Technology (ICT)\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Entrepreneurship\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Automotive Technology\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Electrical Installation\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Laptop Repair\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Plumbing\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Mechanical Engineering\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Electrical and Electronic Technology (Telecommunication)\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Information Communication Technology Technicians\",\"level\":\"Certificate\",\"exam_body\":\"KASNEB\"}]",
+          "updatedValue": "[{\"name\":\"Electrical Technology\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Mechanical Maintenance Technology\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Building and Construction Technology\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Integrated Computer Technology\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Automotive Engineering\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Electrical and Electronics Engineering\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Mechanical Engineering\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Information Communication Technology (ICT)\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Entrepreneurship\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Automotive Technology\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Electrical Installation\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Laptop Repair\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Plumbing\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Mechanical Engineering\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Electrical and Electronic Technology (Telecommunication)\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Information Communication Technology Technicians\",\"level\":\"Certificate\",\"exam_body\":\"KASNEB\"}]",
+          "decision": "kept_original",
+          "reasoning": "The courses offered match the verified diploma and certificate programmes found in the official Eastlands College of Technology departmental and admissions portals, covering KNEC and NITA examined technical training streams.",
+          "evidenceSnippet": "Diploma Programs · Diploma in Electrical & Electronics Engineering · Diploma in Automotive Engineering · Diploma in Mechanical (Production) Engineering · Diploma in Information Communication Technology... Certificate in Automotive Engineering · Certificate in Electrical & Electronics · Certificate in Mechanical Engineering.",
+          "sourceUrls": [
+            "https://ect.ac.ke/"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://ect.ac.ke/",
+        "https://ect.ac.ke/assets/campus-DS6xrVab.jpg"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "facilities",
+        "originalValue": "[\"State-of-the-art, well-equipped workshops\",\"Large sports playground\",\"Chapel\"]",
+        "priorFlagged": true,
+        "verifiedValue": "[\"State-of-the-art workshops\",\"Sports playground\",\"Chapel\",\"Automotive diagnostic and repair workshop\",\"ICT and computer laboratories\"]",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "Official college resources and campus pages confirm the presence of well-equipped workshops, a sports playground, a chapel, specialized labs, and automotive diagnostic facilities.",
+        "evidenceSnippet": "Our well-equipped workshops, state-of-the-art facilities, and partnerships with local companies ensure you get hands-on experience while studying... State-of-the-art workshops, sports playground, and chapel to cater for all student needs.",
+        "sourceUrls": [
+          "https://ect.ac.ke/",
+          "https://ect.ac.ke/assets/campus-DS6xrVab.jpg"
+        ],
+        "decision": "accepted",
+        "finalValue": "[\"State-of-the-art workshops\",\"Sports playground\",\"Chapel\",\"Automotive diagnostic and repair workshop\",\"ICT and computer laboratories\"]"
+      },
+      {
+        "fieldKey": "courses",
+        "originalValue": "[{\"name\":\"Electrical Technology\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Mechanical Maintenance Technology\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Building and Construction Technology\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Integrated Computer Technology\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Automotive Engineering\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Electrical and Electronics Engineering\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Mechanical Engineering\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Information Communication Technology (ICT)\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Entrepreneurship\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Automotive Technology\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Electrical Installation\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Laptop Repair\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Plumbing\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Mechanical Engineering\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Electrical and Electronic Technology (Telecommunication)\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Information Communication Technology Technicians\",\"level\":\"Certificate\",\"exam_body\":\"KASNEB\"}]",
+        "priorFlagged": true,
+        "verifiedValue": "[{\"name\":\"Diploma in Electrical & Electronics Engineering\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Automotive Engineering\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Mechanical (Production) Engineering\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Information Communication Technology\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Certificate in Automotive Engineering\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Certificate in Electrical & Electronics\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Certificate in Mechanical Engineering\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Electrical Installation & Electric Fencing\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Electronic Mechanics\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Motor Vehicle Body Works\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Motor Vehicle Electrician\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Motor Vehicle Mechanics\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Solar PV Installation (T1 and T2)\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Solar Water Pumping\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Solar Water Heating\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Plumbing\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Welding and Fabrication\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Certificate in Entrepreneurship\",\"level\":\"Certificate\",\"exam_body\":\"internal\"}]",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "The courses offered match the verified diploma and certificate programmes found in the official Eastlands College of Technology departmental and admissions portals, covering KNEC and NITA examined technical training streams.",
+        "evidenceSnippet": "Diploma Programs · Diploma in Electrical & Electronics Engineering · Diploma in Automotive Engineering · Diploma in Mechanical (Production) Engineering · Diploma in Information Communication Technology... Certificate in Automotive Engineering · Certificate in Electrical & Electronics · Certificate in Mechanical Engineering.",
+        "sourceUrls": [
+          "https://ect.ac.ke/"
+        ],
+        "decision": "kept_original",
+        "finalValue": "[{\"name\":\"Electrical Technology\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Mechanical Maintenance Technology\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Building and Construction Technology\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Integrated Computer Technology\",\"level\":\"Certificate\",\"exam_body\":\"NITA\"},{\"name\":\"Automotive Engineering\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Electrical and Electronics Engineering\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Mechanical Engineering\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Information Communication Technology (ICT)\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Entrepreneurship\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Automotive Technology\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Electrical Installation\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Laptop Repair\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Plumbing\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Mechanical Engineering\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Electrical and Electronic Technology (Telecommunication)\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Information Communication Technology Technicians\",\"level\":\"Certificate\",\"exam_body\":\"KASNEB\"}]"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://ect.ac.ke/",
+        "title": "ect.ac.ke",
+        "sourceType": "official_site"
+      },
+      {
+        "uri": "https://ect.ac.ke/assets/campus-DS6xrVab.jpg",
+        "title": "ect.ac.ke",
+        "sourceType": "official_site"
+      }
+    ]
+  }
+}

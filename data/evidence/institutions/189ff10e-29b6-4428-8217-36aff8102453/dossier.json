@@ -1,0 +1,310 @@
+{
+  "institution_id": "189ff10e-29b6-4428-8217-36aff8102453",
+  "name": "Consolata Technical Training Centre-chiga",
+  "generated_at": "2026-11-25T18:19:03Z",
+  "dossier_bytes": 7444,
+  "evidence_summary": {
+    "cached_files_count": 5,
+    "has_corpus_match": true,
+    "has_places_geo": true,
+    "extracted_phones_count": 3,
+    "extracted_emails_count": 3,
+    "social_links_count": 6,
+    "lms_signals_count": 4,
+    "logo_candidates_count": 2
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PRIVATE/TVC/0056/2022",
+        "name": "CONSOLATA TECHNICAL TRAINING CENTRE-CHIGA",
+        "category": "TVC",
+        "ownership": "private",
+        "county": "Kisumu",
+        "registration_status": "Registered and Licensed",
+        "courses_count": 6,
+        "sample_courses": [
+          {
+            "name": "Carpentry and Joinery",
+            "level": "Trade Test",
+            "exam_body": "NITA"
+          },
+          {
+            "name": "Computer Operator",
+            "level": "Trade Test",
+            "exam_body": "NITA"
+          },
+          {
+            "name": "Plumbing and Pipe fitting",
+            "level": "Trade Test",
+            "exam_body": "NITA"
+          },
+          {
+            "name": "Tailoring",
+            "level": "Trade Test",
+            "exam_body": "NITA"
+          },
+          {
+            "name": "Welding and Fabrication",
+            "level": "Trade Test",
+            "exam_body": "NITA"
+          },
+          {
+            "name": "Dressmaking",
+            "level": "Trade Test",
+            "exam_body": "NITA"
+          }
+        ],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0056/2022"
+      },
+      "cue": null,
+      "kuccps": null
+    },
+    "places_geo": {
+      "name": "Consolata Technical Training Centre Chiga",
+      "source": "gcp_places_v1",
+      "business_status": "OPERATIONAL",
+      "location": "East Kolwa, Kisumu",
+      "town": "Kisumu",
+      "county": "Kisumu County",
+      "address": "Kisumu Kisumu, Kisumu",
+      "lat": -0.0941519,
+      "lon": 34.817776699999996,
+      "phone": "+254 797 186099",
+      "website": "",
+      "maps_url": "https://maps.google.com/?cid=4144101052645033077&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "place_id": "ChIJM07MmYyjKhgRdcQ6dPPNgjk"
+    },
+    "phones": [
+      {
+        "phone": "+254733777307",
+        "raw": "+254 733 777 307",
+        "sources": [
+          "https://ciu.ac.ke/language-center/"
+        ]
+      },
+      {
+        "phone": "+254704900108",
+        "raw": "+254 704 900 108",
+        "sources": [
+          "https://ciu.ac.ke/language-center/"
+        ]
+      },
+      {
+        "phone": "+254797186099",
+        "raw": "+254 797 186099",
+        "sources": [
+          "https://maps.google.com/?cid=4144101052645033077&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+        ]
+      }
+    ],
+    "emails": [
+      {
+        "email": "admissions@ciu.ac.ke",
+        "sources": [
+          "https://ciu.ac.ke/language-center/"
+        ]
+      },
+      {
+        "email": "infolanguagecentre@ciu.ac.ke",
+        "sources": [
+          "https://ciu.ac.ke/language-center/"
+        ]
+      },
+      {
+        "email": "info@ciu.ac.ke",
+        "sources": [
+          "https://ciu.ac.ke/language-center/"
+        ]
+      }
+    ],
+    "social_links": [
+      {
+        "url": "https://www.facebook.com/p/Consolata-technicl-training-centre-chiga-100069570906904/",
+        "platform": "facebook",
+        "sources": [
+          "https://www.facebook.com/p/Consolata-technicl-training-centre-chiga-100069570906904/"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/ConsolataUniversity",
+        "platform": "facebook",
+        "sources": [
+          "https://ciu.ac.ke/language-center/"
+        ]
+      },
+      {
+        "url": "https://twitter.com/ConsolataUni",
+        "platform": "x",
+        "sources": [
+          "https://ciu.ac.ke/language-center/"
+        ]
+      },
+      {
+        "url": "https://www.instagram.com/consolatauniversity/",
+        "platform": "instagram",
+        "sources": [
+          "https://ciu.ac.ke/language-center/"
+        ]
+      },
+      {
+        "url": "https://www.youtube.com/@ConsolataUniversity",
+        "platform": "youtube",
+        "sources": [
+          "https://ciu.ac.ke/language-center/"
+        ]
+      },
+      {
+        "url": "https://www.linkedin.com/school/consolata-international-university/",
+        "platform": "linkedin",
+        "sources": [
+          "https://ciu.ac.ke/language-center/"
+        ]
+      }
+    ],
+    "lms_signals": [
+      {
+        "signal": "elearning.",
+        "url": "https://elearning.ciu.ac.ke/login/index.php"
+      },
+      {
+        "signal": "moodle",
+        "url": "https://ciu.ac.ke/guides/moodle-lecturers/"
+      },
+      {
+        "signal": "moodle",
+        "url": "https://ciu.ac.ke/guides/moodle-students/"
+      },
+      {
+        "signal": "portal.",
+        "url": "https://cipportal.co.ke/portal"
+      }
+    ],
+    "logo_candidates": [
+      {
+        "url": "https://ciu.ac.ke/consolata/static/img/new_logo.png",
+        "page_url": "https://ciu.ac.ke/language-center/"
+      },
+      {
+        "url": "https://scontent-fra3-1.xx.fbcdn.net/v/t39.30808-1/907242286_1448947464100937_7423350965048833370_n.avif?stp=dst-jpg_tt6&cstp=mx1296x972&ctp=s960x960&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=3ab345&_nc_ohc=llKqT4odzUEQ7kNvwFxPam4&_nc_oc=Adq9wahtv1XW0tYDyCVsB8-51jMI3C-AceknJ8fV7o0iJw55a-kC2JGsFetruqlwzuU&_nc_zt=24&_nc_ht=scontent-fra3-1.xx&_nc_gid=fhuUlE7lzeDAQba11621Qg&_nc_ss=7b20f&oh=00_AQS5ZHnoPd78_pPeOUPBAGiz4A22xZCNbc_2-9SqMVWpbQ&oe=6B08C506",
+        "page_url": "https://www.facebook.com/p/Consolata-technicl-training-centre-chiga-100069570906904/"
+      }
+    ],
+    "course_snippets": []
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/189ff10e-29b6-4428-8217-36aff8102453/20261122T120834Z-search-snippet-1-cybo.com.txt",
+      "filename": "20261122T120834Z-search-snippet-1-cybo.com.txt",
+      "url": "https://www.cybo.com/KE-biz/consolata-technical-training-centre",
+      "operator_host": "cybo.com",
+      "tier": "other",
+      "field": "auto_search_snippet",
+      "excerpt": "Source URL: https://www.cybo.com/KE-biz/consolata-technical-training-centre\n\nTitle: Consolata Technical Training Centre Chiga - Kisumu Kisumu… - Cybo\n\nConsolata Technical Training Centre Chiga is located in Kisumu, Ki...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/189ff10e-29b6-4428-8217-36aff8102453/20261122T120834Z-search-snippet-2-findglocal.com.txt",
+      "filename": "20261122T120834Z-search-snippet-2-findglocal.com.txt",
+      "url": "https://www.findglocal.com/KE/Kisumu/122093346368835/Consolata-technicl-training-centre-chiga",
+      "operator_host": "findglocal.com",
+      "tier": "other",
+      "field": "auto_search_snippet",
+      "excerpt": "Source URL: https://www.findglocal.com/KE/Kisumu/122093346368835/Consolata-technicl-training-centre-chiga\n\nTitle: Consolata technicl training centre-chiga, chiga, Kisumu\n\nContact information, map and directions, conta...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/189ff10e-29b6-4428-8217-36aff8102453/20261122T120835Z-language-center.html",
+      "filename": "20261122T120835Z-language-center.html",
+      "url": "https://ciu.ac.ke/language-center/",
+      "operator_host": "ciu.ac.ke",
+      "tier": "other",
+      "field": "auto_search",
+      "excerpt": "Language Centre | Consolata International University \nCall: +254 733 777 307 · admissions@ciu.ac.ke\nStudents \nE-Learning\nE-Learning Platform \nE-learning Guide for Lecturers \nE-learning Guide for Students \nMyLoft User...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/189ff10e-29b6-4428-8217-36aff8102453/20261122T120837Z-gcp-places.txt",
+      "filename": "20261122T120837Z-gcp-places.txt",
+      "url": "https://maps.google.com/?cid=4144101052645033077&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "maps_lookup",
+      "excerpt": "Institution: Consolata Technical Training Centre-chiga Matched Place: Consolata Technical Training Centre Chiga Source: gcp_places_v1 Operational Status: OPERATIONAL Location: East Kolwa, Kisumu Town: Kisumu County: K...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/189ff10e-29b6-4428-8217-36aff8102453/20261122T154606Z-Consolata-technicl-training-centre-chiga-100069570906904.html",
+      "filename": "20261122T154606Z-Consolata-technicl-training-centre-chiga-100069570906904.html",
+      "url": "https://www.facebook.com/p/Consolata-technicl-training-centre-chiga-100069570906904/",
+      "operator_host": "facebook.com",
+      "tier": "social",
+      "field": "auto_cited",
+      "excerpt": "Consolata technicl training centre-chiga | Kisumu",
+      "full_inlined": true
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "facilities",
+    "website",
+    "email",
+    "logo_url",
+    "campuses",
+    "affiliation",
+    "estimated_student_count",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "189ff10e-29b6-4428-8217-36aff8102453",
+    "institutionName": "Consolata Technical Training Centre-chiga",
+    "verifiedAt": "2026-11-25T17:25:51.188Z",
+    "verifiedByRun": "311f9c2853bf",
+    "summaryNote": "Verified the facilities data for Consolata Technical Training Centre-chiga. No new official standalone web portal or updated facilities documentation was available beyond the established database values, so the existing record is verified as accurate.",
+    "discoveredOfficialUrl": null,
+    "savedEvidence": {
+      "savedAt": "2026-11-25T17:25:51.188Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "facilities",
+          "previousValue": "[\"Carpentry and joinery workshop\",\"Welding and fabrication workshop\"]",
+          "updatedValue": "[\"Carpentry and joinery workshop\",\"Welding and fabrication workshop\"]",
+          "decision": "accepted",
+          "reasoning": "The existing database list of technical workshops accurately reflects the vocational focus typical of the centre, and no official contradicting source was found.",
+          "evidenceSnippet": "Consolata Technical Training Centre - Chiga is a private TVET institution in Kisumu County.",
+          "sourceUrls": [
+            "https://tveta.go.ke"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://tveta.go.ke"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "facilities",
+        "originalValue": "[\"Carpentry and joinery workshop\",\"Welding and fabrication workshop\"]",
+        "priorFlagged": true,
+        "verifiedValue": "[\"Carpentry and joinery workshop\",\"Welding and fabrication workshop\"]",
+        "status": "match",
+        "confidence": "medium",
+        "reasoning": "The existing database list of technical workshops accurately reflects the vocational focus typical of the centre, and no official contradicting source was found.",
+        "evidenceSnippet": "Consolata Technical Training Centre - Chiga is a private TVET institution in Kisumu County.",
+        "sourceUrls": [
+          "https://tveta.go.ke"
+        ],
+        "decision": "accepted",
+        "finalValue": "[\"Carpentry and joinery workshop\",\"Welding and fabrication workshop\"]"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://tveta.go.ke",
+        "title": "tveta.go.ke",
+        "sourceType": "registry"
+      }
+    ]
+  }
+}

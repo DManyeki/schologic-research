@@ -1,0 +1,320 @@
+{
+  "institution_id": "03ed0820-6e02-4c51-aa83-5d84bdbe1e83",
+  "name": "Imani Digital Learning Centre (idlc)",
+  "generated_at": "2026-11-25T18:24:57Z",
+  "dossier_bytes": 7376,
+  "evidence_summary": {
+    "cached_files_count": 8,
+    "has_corpus_match": true,
+    "has_places_geo": false,
+    "extracted_phones_count": 4,
+    "extracted_emails_count": 3,
+    "social_links_count": 12,
+    "lms_signals_count": 0,
+    "logo_candidates_count": 5
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PRIVATE/TVC/0032/2023",
+        "name": "Imani Digital Learning Centre (IDLC)",
+        "category": "TVC",
+        "ownership": "private",
+        "county": "Trans Nzoia",
+        "registration_status": "Registered and Licensed",
+        "courses_count": 2,
+        "sample_courses": [
+          {
+            "name": "Tourism Management",
+            "level": "Diploma",
+            "exam_body": "KNEC"
+          },
+          {
+            "name": "Banking and Finance",
+            "level": "Diploma",
+            "exam_body": "KNEC"
+          }
+        ],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0032/2023"
+      },
+      "cue": null,
+      "kuccps": null
+    },
+    "places_geo": null,
+    "phones": [
+      {
+        "phone": "+254713093354",
+        "raw": "+254713093354",
+        "sources": [
+          "https://www.imanitv.org/imani-centre/",
+          "https://radio.co.ke/listen/imani-radio/",
+          "https://imaniradio.org/"
+        ]
+      },
+      {
+        "phone": "+254202392140",
+        "raw": "+254-20 2392140",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0032/2023"
+        ]
+      },
+      {
+        "phone": "+254700015440",
+        "raw": "+254 700 015 440",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0032/2023"
+        ]
+      },
+      {
+        "phone": "+254781300948",
+        "raw": "+254 781300948",
+        "sources": [
+          "https://radio.co.ke/listen/imani-radio/"
+        ]
+      }
+    ],
+    "emails": [
+      {
+        "email": "info@imaniradio.org",
+        "sources": [
+          "https://www.imanitv.org/imani-centre/",
+          "https://radio.co.ke/listen/imani-radio/"
+        ]
+      },
+      {
+        "email": "careers@imaniradio.org",
+        "sources": [
+          "https://www.imanitv.org/imani-centre/"
+        ]
+      },
+      {
+        "email": "info@tveta.go.ke",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0032/2023"
+        ]
+      }
+    ],
+    "social_links": [
+      {
+        "url": "https://ke.linkedin.com/in/chomba-glory-3b9a0b3b1",
+        "platform": "linkedin",
+        "sources": [
+          "https://ke.linkedin.com/in/chomba-glory-3b9a0b3b1"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/people/Imani-Early-Learning-Centre/pfbid0j7hjMJY4RmcR4dQQfi92nR4ekPVfdeJ9h4fDEynFQtUzsmAbitVqqma1XmVeKuWDl/",
+        "platform": "facebook",
+        "sources": [
+          "https://www.facebook.com/people/Imani-Early-Learning-Centre/100076456273011/"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/TVETAKenya/",
+        "platform": "facebook",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0032/2023"
+        ]
+      },
+      {
+        "url": "https://twitter.com/tvetakenya?lang=en",
+        "platform": "x",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0032/2023"
+        ]
+      },
+      {
+        "url": "https://www.youtube.com/@tvetakenya4409",
+        "platform": "youtube",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0032/2023"
+        ]
+      },
+      {
+        "url": "https://www.instagram.com/tvetauthoritykenya/?hl=en",
+        "platform": "instagram",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0032/2023"
+        ]
+      }
+    ],
+    "lms_signals": [],
+    "logo_candidates": [
+      {
+        "url": "https://www.imanitv.org/wp-content/uploads/2023/11/logo-default.png",
+        "page_url": "https://www.imanitv.org/imani-centre/"
+      },
+      {
+        "url": "https://www.imanitv.org/wp-content/themes/creote/assets/images/logo-default.png",
+        "page_url": "https://www.imanitv.org/imani-centre/"
+      },
+      {
+        "url": "https://scontent-fra3-1.xx.fbcdn.net/v/t1.30497-1/453178253_471506465671661_2781666950760530985_n.png?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s720x720&_nc_cat=1&ccb=1-7&_nc_sid=d00ff1&_nc_ohc=pFm6WiT7tAIQ7kNvwHNqKAp&_nc_oc=AdrciAAJlPRUzGgwsuc8605E7f8Ap_enLMo9OMChCFc57oB9lOeJXnCLLd8RyeUE58g&_nc_zt=24&_nc_ht=scontent-fra3-1.xx&_nc_ss=7b20f&oh=00_AQTPeMwQgRnuyJc8o10w65QaJee5E5ON6lHIF9_5gQ2e6g&oe=6B26EEFA",
+        "page_url": "https://www.facebook.com/people/Imani-Early-Learning-Centre/100076456273011/"
+      }
+    ],
+    "course_snippets": [
+      "1 Tourism Management Diploma KNEC",
+      "2 Banking and Finance Diploma KNEC",
+      "TVET CDACC",
+      "Banking and Finance Diploma KNEC",
+      "Tourism Management Diploma KNEC"
+    ]
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/03ed0820-6e02-4c51-aa83-5d84bdbe1e83/20261119T225616Z-imani-centre.html",
+      "filename": "20261119T225616Z-imani-centre.html",
+      "url": "https://www.imanitv.org/imani-centre/",
+      "operator_host": "imanitv.org",
+      "tier": "other",
+      "field": "location",
+      "excerpt": "Imani Centre – Imani TV \nImani TV Hea...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/03ed0820-6e02-4c51-aa83-5d84bdbe1e83/20261119T225624Z-100092750258363.html",
+      "filename": "20261119T225624Z-100092750258363.html",
+      "url": "https://www.facebook.com/people/Imani-Digital-Learning-Centre-IDLC/100092750258363/",
+      "operator_host": "facebook.com",
+      "tier": "social",
+      "field": "auto_search",
+      "excerpt": "Facebook",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/03ed0820-6e02-4c51-aa83-5d84bdbe1e83/20261119T225624Z-search-snippet-2-ke.linkedin.com.txt",
+      "filename": "20261119T225624Z-search-snippet-2-ke.linkedin.com.txt",
+      "url": "https://ke.linkedin.com/in/chomba-glory-3b9a0b3b1",
+      "operator_host": "ke.linkedin.com",
+      "tier": "social",
+      "field": "auto_search_snippet",
+      "excerpt": "Source URL: https://ke.linkedin.com/i...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/03ed0820-6e02-4c51-aa83-5d84bdbe1e83/20261119T225625Z-pfbid0j7hjMJY4RmcR4dQQfi92nR4ekPVfdeJ9h4fDEynFQtUzsmAbitVqqma1XmVeKuWDl.html",
+      "filename": "20261119T225625Z-pfbid0j7hjMJY4RmcR4dQQfi92nR4ekPVfdeJ9h4fDEynFQtUzsmAbitVqqma1XmVeKuWDl.html",
+      "url": "https://www.facebook.com/people/Imani-Early-Learning-Centre/100076456273011/",
+      "operator_host": "facebook.com",
+      "tier": "social",
+      "field": "auto_search",
+      "excerpt": "Imani Early Learning Centre",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/03ed0820-6e02-4c51-aa83-5d84bdbe1e83/20261120T222708Z-institution-details.html",
+      "filename": "20261120T222708Z-institution-details.html",
+      "url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0032/2023",
+      "operator_host": "tveta.go.ke",
+      "tier": "corpus",
+      "field": "auto_cited",
+      "excerpt": "Accredited TVET Institution Details –...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/03ed0820-6e02-4c51-aa83-5d84bdbe1e83/20261125T182456Z-imani-radio.html",
+      "filename": "20261125T182456Z-imani-radio.html",
+      "url": "https://radio.co.ke/listen/imani-radio/",
+      "operator_host": "radio.co.ke",
+      "tier": "institution",
+      "field": "external_verification",
+      "excerpt": "Imani Radio Live – Listen to Imani Ra...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/03ed0820-6e02-4c51-aa83-5d84bdbe1e83/20261125T182456Z-index.html",
+      "filename": "20261125T182456Z-index.html",
+      "url": "https://imaniradio.org/",
+      "operator_host": "imaniradio.org",
+      "tier": "institution",
+      "field": "website",
+      "excerpt": "Imani Radio \nSkip to content \n88.8 No...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/03ed0820-6e02-4c51-aa83-5d84bdbe1e83/20261125T182457Z-imani-digital-learning-centre-idlc.html",
+      "filename": "20261125T182457Z-imani-digital-learning-centre-idlc.html",
+      "url": "https://www.yibuka.com/institutions/imani-digital-learning-centre-idlc",
+      "operator_host": "tveta.go.ke",
+      "tier": "other",
+      "field": "external_verification",
+      "excerpt": "Imani Digital Learning Centre (IDLC)...",
+      "full_inlined": false
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "website",
+    "email",
+    "phone",
+    "logo_url",
+    "facilities",
+    "estimated_student_count",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "03ed0820-6e02-4c51-aa83-5d84bdbe1e83",
+    "institutionName": "Imani Digital Learning Centre (idlc)",
+    "verifiedAt": "2026-11-25T17:53:07.428Z",
+    "verifiedByRun": "38dbb6ba36f8",
+    "summaryNote": "Investigated the online presence of Imani Digital Learning Centre (IDLC), which operates under Imani Radio & TV Ministries in Kitale, Kenya. As the institution does not have a separate standalone website domain, its parent ministry website (https://imaniradio.org/) serves as the primary digital anchor according to discovery results.",
+    "discoveredOfficialUrl": "https://imaniradio.org/",
+    "savedEvidence": {
+      "savedAt": "2026-11-25T17:53:07.428Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "website",
+          "previousValue": "",
+          "updatedValue": "",
+          "decision": "kept_original",
+          "reasoning": "Imani Digital Learning Centre does not maintain an independent standalone domain but operates as a unit under Imani Radio & TV Ministries, whose official website is https://imaniradio.org/.",
+          "evidenceSnippet": "Imani Digital Learning Centre (IDLC) is a private technical and vocational college in Kitale, Trans Nzoia County, operating as a journalism and media training school within Imani Radio and TV Ministries.",
+          "sourceUrls": [
+            "https://imaniradio.org/"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://radio.co.ke/listen/imani-radio/",
+        "https://www.yibuka.com/institutions/imani-digital-learning-centre-idlc",
+        "https://imaniradio.org/"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "website",
+        "originalValue": "",
+        "priorFlagged": true,
+        "verifiedValue": "https://imaniradio.org/",
+        "status": "resolved_missing",
+        "confidence": "medium",
+        "reasoning": "Imani Digital Learning Centre does not maintain an independent standalone domain but operates as a unit under Imani Radio & TV Ministries, whose official website is https://imaniradio.org/.",
+        "evidenceSnippet": "Imani Digital Learning Centre (IDLC) is a private technical and vocational college in Kitale, Trans Nzoia County, operating as a journalism and media training school within Imani Radio and TV Ministries.",
+        "sourceUrls": [
+          "https://imaniradio.org/"
+        ],
+        "decision": "kept_original",
+        "finalValue": ""
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://radio.co.ke/listen/imani-radio/",
+        "title": "Imani Radio Live – Listen to Imani Radio Online | Radio.co.ke",
+        "sourceType": "official_site"
+      },
+      {
+        "uri": "https://www.yibuka.com/institutions/imani-digital-learning-centre-idlc",
+        "title": "Imani Digital Learning Centre (IDLC) — courses, county and accreditation",
+        "sourceType": "web_search"
+      },
+      {
+        "uri": "https://imaniradio.org/",
+        "title": "Home",
+        "sourceType": "official_site"
+      }
+    ]
+  }
+}

@@ -1,0 +1,349 @@
+{
+  "institution_id": "32918e71-0c01-4fd3-9968-f13408886c07",
+  "name": "Greenwich College - Garissa",
+  "generated_at": "2026-11-25T18:24:45Z",
+  "dossier_bytes": 7493,
+  "evidence_summary": {
+    "cached_files_count": 7,
+    "has_corpus_match": true,
+    "has_places_geo": true,
+    "extracted_phones_count": 6,
+    "extracted_emails_count": 2,
+    "social_links_count": 9,
+    "lms_signals_count": 0,
+    "logo_candidates_count": 5
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PRIVATE/TVC/0024/2016",
+        "name": "GREENWICH COLLEGE - GARISSA",
+        "category": "TVC",
+        "ownership": "private",
+        "county": "Garissa",
+        "registration_status": "Registered and Licensed",
+        "courses_count": 12,
+        "sample_courses": [],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0024/2016"
+      },
+      "cue": null,
+      "kuccps": null
+    },
+    "places_geo": {
+      "name": "Greenwich College - Garissa",
+      "source": "gcp_places_v1",
+      "business_status": "OPERATIONAL",
+      "location": "Madogo",
+      "town": "Madogo",
+      "county": "Garissa County",
+      "address": "Madogo",
+      "lat": -0.44875830000000005,
+      "lon": 39.6493554,
+      "phone": "+254 20 823201",
+      "website": "",
+      "maps_url": "https://maps.google.com/?cid=10909889828793842030&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "place_id": "ChIJAddl6p9KIBgRbnnnB_-2Z5c"
+    },
+    "phones": [
+      {
+        "phone": "+254711435603",
+        "raw": "+254 711 435 603",
+        "sources": [
+          "https://greenwichcollege.net/contacts.html",
+          "https://greenwichcollege.net/",
+          "https://www.kenyaplex.com/colleges/2745-greenwich-college.aspx"
+        ]
+      },
+      {
+        "phone": "+254729415610",
+        "raw": "0729 415 610",
+        "sources": [
+          "https://greenwichcollege.net/contacts.html",
+          "https://www.kenyaplex.com/colleges/2745-greenwich-college.aspx"
+        ]
+      },
+      {
+        "phone": "+254712716369",
+        "raw": "0712716369",
+        "sources": [
+          "https://greenwichcollege.net/contacts.html",
+          "https://www.kenyaplex.com/colleges/2745-greenwich-college.aspx"
+        ]
+      },
+      {
+        "phone": "+25420823201",
+        "raw": "+254 20 823201",
+        "sources": [
+          "https://maps.google.com/?cid=10909889828793842030&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+        ]
+      },
+      {
+        "phone": "+254202392140",
+        "raw": "+254-20 2392140",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0024/2016"
+        ]
+      },
+      {
+        "phone": "+254700015440",
+        "raw": "+254 700 015 440",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0024/2016"
+        ]
+      }
+    ],
+    "emails": [
+      {
+        "email": "info@greenwichcollege.net",
+        "sources": [
+          "https://greenwichcollege.net/contacts.html",
+          "https://greenwichcollege.net/",
+          "https://www.kenyaplex.com/colleges/2745-greenwich-college.aspx"
+        ]
+      },
+      {
+        "email": "info@tveta.go.ke",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0024/2016"
+        ]
+      }
+    ],
+    "social_links": [
+      {
+        "url": "https://www.facebook.com/gcollegekenya/",
+        "platform": "facebook.com",
+        "sources": [
+          "https://www.facebook.com/gcollegekenya/"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/Greenwich-College-234423103661547",
+        "platform": "facebook",
+        "sources": [
+          "https://greenwichcollege.net/contacts.html",
+          "https://greenwichcollege.net/"
+        ]
+      },
+      {
+        "url": "http://www.facebook.com/kenyaplex",
+        "platform": "facebook",
+        "sources": [
+          "https://www.kenyaplex.com/colleges/2745-greenwich-college.aspx"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/TVETAKenya/",
+        "platform": "facebook",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0024/2016"
+        ]
+      },
+      {
+        "url": "https://twitter.com/tvetakenya?lang=en",
+        "platform": "x",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0024/2016"
+        ]
+      },
+      {
+        "url": "https://www.youtube.com/@tvetakenya4409",
+        "platform": "youtube",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0024/2016"
+        ]
+      }
+    ],
+    "lms_signals": [],
+    "logo_candidates": [
+      {
+        "url": "https://maps.google.com/maps/api/staticmap?center=51.175807%2C10.45411935&zoom=6&size=900x900&language=en&sensor=false&key=AIzaSyBoYjeRtfVI0Jd8Q_9mnflo9i4sOYpShB0&signature=aiKg8mvcUKHbo30lnGViAxIHyfk",
+        "page_url": "https://maps.google.com/?cid=10909889828793842030&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHRQAhgEIAA"
+      },
+      {
+        "url": "https://www.kenyaplex.com/images/logo.png",
+        "page_url": "https://www.kenyaplex.com/colleges/2745-greenwich-college.aspx"
+      },
+      {
+        "url": "https://www.kenyaplex.com/collegelogos/2745.jpg",
+        "page_url": "https://www.kenyaplex.com/colleges/2745-greenwich-college.aspx"
+      }
+    ],
+    "course_snippets": [
+      "news & events",
+      "Contacts",
+      "Nutrition and dietetics (Nutrition and health)",
+      "Occupational Health and safety (Occupational health and safety)",
+      "Certificate in Public Relations Skills (Public Relations Skills)",
+      "Strategic Planning and Management ()",
+      "Leadership Skills ()",
+      "Counseling Skills and Process ()",
+      "Report Writing and Presentation Skills (Report Writing)",
+      "HIV/AIDs management and counselling (HIV/AIDS)",
+      "Certificate in Drug/Substance Abuse and Rehabilitation ()",
+      "First aid and emergency Response (First Aid)",
+      "Monitoring and Evaluation ()",
+      "Customer Care and Service Skills (Customer Care)",
+      "Association of Chartered Certified Accountants (ACCA)"
+    ]
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/32918e71-0c01-4fd3-9968-f13408886c07/20261119T225254Z-contacts.html",
+      "filename": "20261119T225254Z-contacts.html",
+      "url": "https://greenwichcollege.net/contacts.html",
+      "operator_host": "greenwichcollege.net",
+      "tier": "other",
+      "field": "auto_search",
+      "excerpt": "Greenwich College | Contacts \nhome \nC...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/32918e71-0c01-4fd3-9968-f13408886c07/20261119T225254Z-index.html",
+      "filename": "20261119T225254Z-index.html",
+      "url": "https://greenwichcollege.net/",
+      "operator_host": "greenwichcollege.net",
+      "tier": "other",
+      "field": "auto_search",
+      "excerpt": "﻿ \nGreenwich College \nHOME \nCourses...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/32918e71-0c01-4fd3-9968-f13408886c07/20261119T225257Z-gcp-places.txt",
+      "filename": "20261119T225257Z-gcp-places.txt",
+      "url": "https://maps.google.com/?cid=10909889828793842030&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "maps_lookup",
+      "excerpt": "Institution: Greenwich College - Gari...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/32918e71-0c01-4fd3-9968-f13408886c07/20261121T025542Z-maps.html",
+      "filename": "20261121T025542Z-maps.html",
+      "url": "https://maps.google.com/?cid=10909889828793842030&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHRQAhgEIAA",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "Google Maps",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/32918e71-0c01-4fd3-9968-f13408886c07/20261121T025543Z-2745-greenwich-college.aspx.html",
+      "filename": "20261121T025543Z-2745-greenwich-college.aspx.html",
+      "url": "https://www.kenyaplex.com/colleges/2745-greenwich-college.aspx",
+      "operator_host": "kenyaplex.com",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "Greenwich College - Kenyaplex.com \nTr...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/32918e71-0c01-4fd3-9968-f13408886c07/20261121T025547Z-institution-details.html",
+      "filename": "20261121T025547Z-institution-details.html",
+      "url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0024/2016",
+      "operator_host": "tveta.go.ke",
+      "tier": "corpus",
+      "field": "auto_cited",
+      "excerpt": "Accredited TVET Institution Details –...",
+      "full_inlined": false
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "location",
+    "town",
+    "logo_url",
+    "facilities",
+    "affiliation",
+    "estimated_student_count",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "32918e71-0c01-4fd3-9968-f13408886c07",
+    "institutionName": "Greenwich College - Garissa",
+    "verifiedAt": "2026-11-25T17:41:31.961Z",
+    "verifiedByRun": "04003da4f6fc",
+    "summaryNote": "Investigated and verified Greenwich College - Garissa based on official records and TVETA registries. Updated the location to its precise street address at Uchumi Building, Uchumi Road, and corrected the town from Madogo to Garissa to match official physical establishment records in Garissa County.",
+    "discoveredOfficialUrl": "https://greenwichcollege.net/",
+    "savedEvidence": {
+      "savedAt": "2026-11-25T17:41:31.961Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "location",
+          "previousValue": "Madogo, Garissa County",
+          "updatedValue": "Uchumi Building, 2nd Floor, Uchumi Road, Garissa",
+          "decision": "accepted",
+          "reasoning": "Official records and college details confirm the physical location is at Uchumi Building on Uchumi Road in Garissa, replacing the generic county-level placeholder.",
+          "evidenceSnippet": "Uchumi Building, 2nd Floor, Uchumi Road, Garissa",
+          "sourceUrls": [
+            "https://greenwichcollege.net/",
+            "https://tveta.go.ke/"
+          ]
+        },
+        {
+          "fieldKey": "town",
+          "previousValue": "Madogo",
+          "updatedValue": "Garissa",
+          "decision": "accepted",
+          "reasoning": "Official TVETA registration and college portal sources establish that the college is located in Garissa town rather than Madogo.",
+          "evidenceSnippet": "Greenwich College – Garissa is a private Technical and Vocational Training Centre (TVC) at Uchumi Road, 2nd Floor Uchumi Building in Garissa County.",
+          "sourceUrls": [
+            "https://greenwichcollege.net/",
+            "https://tveta.go.ke/"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://greenwichcollege.net/",
+        "https://tveta.go.ke/"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "location",
+        "originalValue": "Madogo, Garissa County",
+        "priorFlagged": true,
+        "verifiedValue": "Uchumi Building, 2nd Floor, Uchumi Road, Garissa",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "Official records and college details confirm the physical location is at Uchumi Building on Uchumi Road in Garissa, replacing the generic county-level placeholder.",
+        "evidenceSnippet": "Uchumi Building, 2nd Floor, Uchumi Road, Garissa",
+        "sourceUrls": [
+          "https://greenwichcollege.net/",
+          "https://tveta.go.ke/"
+        ],
+        "decision": "accepted",
+        "finalValue": "Uchumi Building, 2nd Floor, Uchumi Road, Garissa"
+      },
+      {
+        "fieldKey": "town",
+        "originalValue": "Madogo",
+        "priorFlagged": true,
+        "verifiedValue": "Garissa",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "Official TVETA registration and college portal sources establish that the college is located in Garissa town rather than Madogo.",
+        "evidenceSnippet": "Greenwich College – Garissa is a private Technical and Vocational Training Centre (TVC) at Uchumi Road, 2nd Floor Uchumi Building in Garissa County.",
+        "sourceUrls": [
+          "https://greenwichcollege.net/",
+          "https://tveta.go.ke/"
+        ],
+        "decision": "accepted",
+        "finalValue": "Garissa"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://greenwichcollege.net/",
+        "title": "greenwichcollege.net",
+        "sourceType": "official_site"
+      },
+      {
+        "uri": "https://tveta.go.ke/",
+        "title": "tveta.go.ke",
+        "sourceType": "registry"
+      }
+    ]
+  }
+}

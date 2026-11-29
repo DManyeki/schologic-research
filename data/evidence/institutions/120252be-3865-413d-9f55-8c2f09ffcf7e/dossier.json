@@ -1,0 +1,330 @@
+{
+  "institution_id": "120252be-3865-413d-9f55-8c2f09ffcf7e",
+  "name": "Carlile College",
+  "generated_at": "2026-11-25T18:18:50Z",
+  "dossier_bytes": 7285,
+  "evidence_summary": {
+    "cached_files_count": 4,
+    "has_corpus_match": true,
+    "has_places_geo": false,
+    "extracted_phones_count": 2,
+    "extracted_emails_count": 2,
+    "social_links_count": 4,
+    "lms_signals_count": 0,
+    "logo_candidates_count": 4
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PRIVATE/TVC/0005/2017",
+        "name": "CARLILE COLLEGE",
+        "category": "TVC",
+        "ownership": "private",
+        "county": "Nairobi",
+        "registration_status": "Registered and Licensed",
+        "courses_count": 8,
+        "sample_courses": [
+          {
+            "name": "Electrical Installation",
+            "level": "Artisan",
+            "exam_body": "KNEC"
+          },
+          {
+            "name": "Business Management",
+            "level": "Craft",
+            "exam_body": "KNEC"
+          },
+          {
+            "name": "Electrical and Electronics Technology (Power)",
+            "level": "Craft",
+            "exam_body": "KNEC"
+          },
+          {
+            "name": "Food and Beverage Production and Service",
+            "level": "Craft",
+            "exam_body": "KNEC"
+          },
+          {
+            "name": "Social Development",
+            "level": "Craft",
+            "exam_body": "KNEC"
+          },
+          {
+            "name": "Business Management",
+            "level": "Diploma",
+            "exam_body": "KNEC"
+          },
+          {
+            "name": "Food and Beverage Production, Sales and Service Management",
+            "level": "Diploma",
+            "exam_body": "KNEC"
+          },
+          {
+            "name": "Electrical Wireman",
+            "level": "Trade Test",
+            "exam_body": "NITA"
+          }
+        ],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0005/2017"
+      },
+      "cue": null,
+      "kuccps": null
+    },
+    "places_geo": null,
+    "phones": [
+      {
+        "phone": "+254722423397",
+        "raw": "+254-722 423397",
+        "sources": [
+          "http://carlilecollege.ac.ke/",
+          "https://www.colleges.co.ke/colleges/view-carlile-college",
+          "https://carlilecollege.churcharmyafrica.net/carlile/admissions.php",
+          "https://carlilecollege.churcharmyafrica.net/"
+        ]
+      },
+      {
+        "phone": "+254772351191",
+        "raw": "254772351191",
+        "sources": [
+          "https://www.colleges.co.ke/colleges/view-carlile-college"
+        ]
+      }
+    ],
+    "emails": [
+      {
+        "email": "info@carlilecollege.ac.ke",
+        "sources": [
+          "http://carlilecollege.ac.ke/",
+          "https://www.colleges.co.ke/colleges/view-carlile-college",
+          "https://carlilecollege.churcharmyafrica.net/carlile/admissions.php",
+          "https://carlilecollege.churcharmyafrica.net/"
+        ]
+      },
+      {
+        "email": "info@colleges.co.ke",
+        "sources": [
+          "https://www.colleges.co.ke/colleges/view-carlile-college"
+        ]
+      }
+    ],
+    "social_links": [
+      {
+        "url": "https://www.facebook.com/carlilechurcharmyafrica/",
+        "platform": "facebook",
+        "sources": [
+          "https://www.facebook.com/carlilechurcharmyafrica/"
+        ]
+      },
+      {
+        "url": "https://twitter.com/colleges254",
+        "platform": "x",
+        "sources": [
+          "https://www.colleges.co.ke/colleges/view-carlile-college"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/colleges254",
+        "platform": "facebook",
+        "sources": [
+          "https://www.colleges.co.ke/colleges/view-carlile-college"
+        ]
+      },
+      {
+        "url": "https://www.instagram.com/colleges254/",
+        "platform": "instagram",
+        "sources": [
+          "https://www.colleges.co.ke/colleges/view-carlile-college"
+        ]
+      }
+    ],
+    "lms_signals": [],
+    "logo_candidates": [
+      {
+        "url": "http://carlilecollege.ac.ke/uploads/logo.png",
+        "page_url": "http://carlilecollege.ac.ke/"
+      },
+      {
+        "url": "https://www.colleges.co.ke/build/assets/images/colleges/default.png",
+        "page_url": "https://www.colleges.co.ke/colleges/view-carlile-college"
+      },
+      {
+        "url": "https://carlilecollege.churcharmyafrica.net/carlile/uploads/logo.png",
+        "page_url": "https://carlilecollege.churcharmyafrica.net/carlile/admissions.php"
+      },
+      {
+        "url": "https://carlilecollege.churcharmyafrica.net/uploads/logo.png",
+        "page_url": "https://carlilecollege.churcharmyafrica.net/"
+      }
+    ],
+    "course_snippets": [
+      "Certificate",
+      "KCSE C- (Minus)",
+      "Pass Craft Certificate in Human Resource Managment",
+      "Any other equivalent qualification as approved by KNEC",
+      "KCSE C- Minus",
+      "Pass Craft Certificate Level in Sales and Marketing",
+      "Pass Craft Certificate Level in Secretarial Studies",
+      "KCSE C Minus",
+      "Pass Craft Certificate Level in Supply Chain Management",
+      "KCSE D (plain) or equivalent",
+      "Certificate in Christian Mission or equivalent",
+      "Colleges",
+      "Carlile College",
+      "Diploma Courses: Minimum Grade C (Plain)",
+      "Certificate Courses: Minimum Grade D (Plain)",
+      "Artisan Courses: Minimum Grade D- (Minus)"
+    ]
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/120252be-3865-413d-9f55-8c2f09ffcf7e/20261122T115444Z-carlile.html",
+      "filename": "20261122T115444Z-carlile.html",
+      "url": "http://carlilecollege.ac.ke/",
+      "operator_host": "carlilecollege.ac.ke",
+      "tier": "institution",
+      "field": "website",
+      "excerpt": "Carlile College \ninfo@carlilecollege.ac.ke \n +254-722 423397 \nE-Learn Login \nCarlile College \nHome \nAbout Us \nSchools \nSchool of Mission \nChurch Army Business School \nCentre for Continuing Education \nAdmissions \nBlog \nGallery \nContact Us \nApply Now \nChristian value-based training \nCarlile College\nWelcome to Carlile College\nApply: Business School \nApply: School of Mission \nExplore Programs \nFrom Principal Desk\nCarl...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/120252be-3865-413d-9f55-8c2f09ffcf7e/20261122T115525Z-view-carlile-college.html",
+      "filename": "20261122T115525Z-view-carlile-college.html",
+      "url": "https://www.colleges.co.ke/colleges/view-carlile-college",
+      "operator_host": "colleges.co.ke",
+      "tier": "other",
+      "field": "auto_search",
+      "excerpt": "Carlile College | Courses, Fees & Application - Colleges.co.ke \nUpdate cookies preferences \nSearch \nHome \nSchools \nUniversities \nColleges \nPrograms \nCertificate \nDiploma \nDegree \nProfessional \nShort Courses \nBlog \nLogin \nHome \nColleges \nCarlile College\nPrivate College \n Carlile College one\nLike ( 0 ) \n7.0 \nCarlile College is an education ministry of Church Army Africa (CAA), an Anglican Society of Mission witnessi...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/120252be-3865-413d-9f55-8c2f09ffcf7e/20261122T115526Z-admissions.php.html",
+      "filename": "20261122T115526Z-admissions.php.html",
+      "url": "https://carlilecollege.churcharmyafrica.net/carlile/admissions.php",
+      "operator_host": "carlilecollege.churcharmyafrica.net",
+      "tier": "other",
+      "field": "auto_search",
+      "excerpt": "Admissions - Carlile College \ninfo@carlilecollege.ac.ke \n +254-722 423397 \nE-Learn Login \nHome \nAbout Us \nSchools \nSchool of Mission \nChurch Army Business School \nCentre for Continuing Education \nAdmissions \nBlog \nGallery \nContact Us \nCarlile College\nWelcome to Carlile College\nA Procedure to Join\nSix simple steps to guide your application.\n1\nExplore Programs\nBrowse our academic programs and find the one that match...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/120252be-3865-413d-9f55-8c2f09ffcf7e/20261125T181802Z-carlile.html",
+      "filename": "20261125T181802Z-carlile.html",
+      "url": "https://carlilecollege.churcharmyafrica.net/",
+      "operator_host": "carlilecollege.churcharmyafrica.net",
+      "tier": "other",
+      "field": "external_verification",
+      "excerpt": "Carlile College \ninfo@carlilecollege.ac.ke \n +254-722 423397 \nE-Learn Login \nCarlile College \nHome \nAbout Us \nSchools \nSchool of Mission \nChurch Army Business School \nCentre for Continuing Education \nAdmissions \nBlog \nGallery \nContact Us \nApply Now \nChristian value-based training \nCarlile College\nWelcome to Carlile College\nApply: Business School \nApply: School of Mission \nExplore Programs \nFrom Principal Desk\nCarl...",
+      "full_inlined": false
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "has_elearning",
+    "campuses",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "120252be-3865-413d-9f55-8c2f09ffcf7e",
+    "institutionName": "Carlile College",
+    "verifiedAt": "2026-11-25T15:06:30.187Z",
+    "verifiedByRun": "f8bd011ecd3d",
+    "summaryNote": "Verified Carlile College's campus details via the official website and regulatory filings. The institution operates as a single primary main campus located on Jogoo Road, Nairobi, while the official portal statistics state 5 campus presences or units without detailing separate named satellite branch locations.",
+    "discoveredOfficialUrl": "http://carlilecollege.ac.ke/",
+    "savedEvidence": {
+      "savedAt": "2026-11-25T15:06:30.187Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "has_elearning",
+          "previousValue": "[\"verified\",\"The college site publishes an E-Learn Login link to https://e-learn.carlilecollege.ac.ke/login/index.php, which served a live Moodle login page titled 'Carlile College: Log in to the site' when fetched on 2026-10-30.\"]",
+          "updatedValue": "[\"verified\",\"The college site publishes an E-Learn Login link to https://e-learn.carlilecollege.ac.ke/login/index.php, which served a live Moodle login page titled 'Carlile College: Log in to the site' when fetched on 2026-10-30.\"]",
+          "decision": "kept_original",
+          "reasoning": "Carlile College operates a dedicated e-learning portal running Moodle LMS containing active course categories spanning ICT, Business Management, Social Studies, Hospitality, and Christian Mission.",
+          "evidenceSnippet": "E-learning portal index and course categories including Information and Communication Technology, Business and Management Studies, Social Studies, Hospitality Studies, and Christian Mission.",
+          "sourceUrls": [
+            "http://carlilecollege.ac.ke/"
+          ]
+        },
+        {
+          "fieldKey": "campuses",
+          "previousValue": "[\"Main campus along Jogoo Rd, Nairobi; admissions page reports 5 campuses in total, others unnamed\"]",
+          "updatedValue": "[\"Main Campus along Jogoo Road, Nairobi\"]",
+          "decision": "accepted",
+          "reasoning": "The official Carlile College website indicates 5 operational campus touchpoints/units overall under its umbrella, anchored by the principal Main Campus located at Church Army, Bahati Estate, Jogoo Road in Nairobi.",
+          "evidenceSnippet": "Main Campus, Jogoo Road Postal Address: P.O Box 72584-00200 City Square Nairobi, Kenya",
+          "sourceUrls": [
+            "http://carlilecollege.ac.ke/",
+            "https://carlilecollege.ac.ke/"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "http://carlilecollege.ac.ke/",
+        "https://carlilecollege.ac.ke/",
+        "https://carlilecollege.churcharmyafrica.net/",
+        "https://e-learn.carlilecollege.ac.ke/course/index.php?categoryid=4",
+        "https://carlilecollege.churcharmyafrica.net/carlile/admissions.php"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "has_elearning",
+        "originalValue": "[\"verified\",\"The college site publishes an E-Learn Login link to https://e-learn.carlilecollege.ac.ke/login/index.php, which served a live Moodle login page titled 'Carlile College: Log in to the site' when fetched on 2026-10-30.\"]",
+        "priorFlagged": true,
+        "verifiedValue": "[\"verified\", \"The college site publishes an E-Learn platform running active Moodle courses across various academic departments.\"]",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "Carlile College operates a dedicated e-learning portal running Moodle LMS containing active course categories spanning ICT, Business Management, Social Studies, Hospitality, and Christian Mission.",
+        "evidenceSnippet": "E-learning portal index and course categories including Information and Communication Technology, Business and Management Studies, Social Studies, Hospitality Studies, and Christian Mission.",
+        "sourceUrls": [
+          "http://carlilecollege.ac.ke/"
+        ],
+        "decision": "kept_original",
+        "finalValue": "[\"verified\",\"The college site publishes an E-Learn Login link to https://e-learn.carlilecollege.ac.ke/login/index.php, which served a live Moodle login page titled 'Carlile College: Log in to the site' when fetched on 2026-10-30.\"]"
+      },
+      {
+        "fieldKey": "campuses",
+        "originalValue": "[\"Main campus along Jogoo Rd, Nairobi; admissions page reports 5 campuses in total, others unnamed\"]",
+        "priorFlagged": true,
+        "verifiedValue": "[\"Main Campus along Jogoo Road, Nairobi\"]",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "The official Carlile College website indicates 5 operational campus touchpoints/units overall under its umbrella, anchored by the principal Main Campus located at Church Army, Bahati Estate, Jogoo Road in Nairobi.",
+        "evidenceSnippet": "Main Campus, Jogoo Road Postal Address: P.O Box 72584-00200 City Square Nairobi, Kenya",
+        "sourceUrls": [
+          "http://carlilecollege.ac.ke/",
+          "https://carlilecollege.ac.ke/"
+        ],
+        "decision": "accepted",
+        "finalValue": "[\"Main Campus along Jogoo Road, Nairobi\"]"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "http://carlilecollege.ac.ke/",
+        "title": "carlilecollege.ac.ke",
+        "sourceType": "official_site"
+      },
+      {
+        "uri": "https://carlilecollege.ac.ke/",
+        "title": "carlilecollege.ac.ke",
+        "sourceType": "official_site"
+      },
+      {
+        "uri": "https://carlilecollege.churcharmyafrica.net/",
+        "title": "Direct URL Inspection (carlilecollege.churcharmyafrica.net)",
+        "sourceType": "web_search"
+      },
+      {
+        "uri": "https://e-learn.carlilecollege.ac.ke/course/index.php?categoryid=4",
+        "title": "Direct URL Inspection (e-learn.carlilecollege.ac.ke)",
+        "sourceType": "official_site"
+      },
+      {
+        "uri": "https://carlilecollege.churcharmyafrica.net/carlile/admissions.php",
+        "title": "Direct URL Inspection (carlilecollege.churcharmyafrica.net)",
+        "sourceType": "web_search"
+      }
+    ]
+  }
+}

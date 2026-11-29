@@ -1,0 +1,292 @@
+{
+  "institution_id": "07c4fc9e-8c6e-4393-acfd-936978c2b4d5",
+  "name": "Hola Vocational Training Centre",
+  "generated_at": "2026-11-25T18:24:50Z",
+  "dossier_bytes": 7099,
+  "evidence_summary": {
+    "cached_files_count": 9,
+    "has_corpus_match": true,
+    "has_places_geo": true,
+    "extracted_phones_count": 0,
+    "extracted_emails_count": 4,
+    "social_links_count": 15,
+    "lms_signals_count": 1,
+    "logo_candidates_count": 5
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PUBLIC/VTC/0008/2021",
+        "name": "HOLA VOCATIONAL TRAINING CENTRE",
+        "category": "VTC",
+        "ownership": "public",
+        "county": "Tana River",
+        "registration_status": "Expired License",
+        "courses_count": 0,
+        "sample_courses": [],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PUBLIC/VTC/0008/2021"
+      },
+      "cue": null,
+      "kuccps": null
+    },
+    "places_geo": {
+      "name": "Hola Professional Training Centre",
+      "source": "gcp_places_v1",
+      "business_status": "OPERATIONAL",
+      "location": "bura-hola Road",
+      "town": "Hola",
+      "county": "Tana River County",
+      "address": "bura-hola Rd",
+      "lat": -1.5310309,
+      "lon": 39.9974519,
+      "phone": "",
+      "website": "",
+      "maps_url": "https://maps.google.com/?cid=3392014931093457115&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "place_id": "ChIJJR2KQXN3GBgR24ilsJvbEi8"
+    },
+    "phones": [],
+    "emails": [
+      {
+        "email": "holavtc@gmail.com",
+        "sources": [
+          "https://education.co.ke/hola-vocational-training-centre-courses-offered-contacts-application-procedure/"
+        ]
+      },
+      {
+        "email": "info@tanariver.go.ke",
+        "sources": [
+          "https://tanariver.go.ke/"
+        ]
+      },
+      {
+        "email": "complaints@trcg.go.ke",
+        "sources": [
+          "https://tanariver.go.ke/"
+        ]
+      },
+      {
+        "email": "abuse@hola.org",
+        "sources": [
+          "https://hola.org/"
+        ]
+      }
+    ],
+    "social_links": [
+      {
+        "url": "https://www.facebook.com/holavtc2020/",
+        "platform": "facebook.com",
+        "sources": [
+          "https://www.facebook.com/holavtc2020/"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/kenyanewsagency",
+        "platform": "facebook",
+        "sources": [
+          "https://www.kenyanews.go.ke/utilize-upcoming-innovation-center-tana-river-youth-urged/"
+        ]
+      },
+      {
+        "url": "https://twitter.com/KenyaNewsAgency",
+        "platform": "x",
+        "sources": [
+          "https://www.kenyanews.go.ke/utilize-upcoming-innovation-center-tana-river-youth-urged/"
+        ]
+      },
+      {
+        "url": "https://www.youtube.com/@KenyaNewsAgency",
+        "platform": "youtube",
+        "sources": [
+          "https://www.kenyanews.go.ke/utilize-upcoming-innovation-center-tana-river-youth-urged/"
+        ]
+      },
+      {
+        "url": "https://twitter.com/PressTana",
+        "platform": "x",
+        "sources": [
+          "https://tanariver.go.ke/"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/TRCGpress",
+        "platform": "facebook",
+        "sources": [
+          "https://tanariver.go.ke/"
+        ]
+      }
+    ],
+    "lms_signals": [
+      {
+        "signal": "e-learning",
+        "url": "https://education.co.ke/download-university-free-learning-materials/"
+      }
+    ],
+    "logo_candidates": [
+      {
+        "url": "https://www.kenyanews.go.ke/wp-content/uploads/2020/03/cropped-New-court-of-arms.jpg",
+        "page_url": "https://www.kenyanews.go.ke/utilize-upcoming-innovation-center-tana-river-youth-urged/"
+      },
+      {
+        "url": "http://www.kenyanews.go.ke/wp-content/uploads/2018/04/New-KNA-Logo.jpg",
+        "page_url": "https://www.kenyanews.go.ke/utilize-upcoming-innovation-center-tana-river-youth-urged/"
+      },
+      {
+        "url": "https://tanariver.go.ke/wp-content/uploads/2023/08/CGTR-logo.png.webp",
+        "page_url": "https://tanariver.go.ke/"
+      }
+    ],
+    "course_snippets": [
+      "KNEC Designates Top National Schools as Marking Centres for KJSEA 2026",
+      "KNEC News",
+      "Kenya Devolution Support Program",
+      "Policies & Press",
+      "DMCA Policy",
+      "All the major credit cards (Visa, Master Card, American Express, Discover)"
+    ]
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/07c4fc9e-8c6e-4393-acfd-936978c2b4d5/20261119T100840Z-utilize-upcoming-innovation-center-tana-river-youth-urged.html",
+      "filename": "20261119T100840Z-utilize-upcoming-innovation-center-tana-river-youth-urged.html",
+      "url": "https://www.kenyanews.go.ke/utilize-upcoming-innovation-center-tana-river-youth-urged/",
+      "operator_host": "kenyanews.go.ke",
+      "tier": "other",
+      "field": "context",
+      "excerpt": "Utilize Upcoming Innovation Center, Tana River Youth Urged – Kenya News Agenc...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/07c4fc9e-8c6e-4393-acfd-936978c2b4d5/20261119T100855Z-hola-vocational-training-centre-courses-offered-contacts-application-procedure.html",
+      "filename": "20261119T100855Z-hola-vocational-training-centre-courses-offered-contacts-application-procedure.html",
+      "url": "https://education.co.ke/hola-vocational-training-centre-courses-offered-contacts-application-procedure/",
+      "operator_host": "tveta.go.ke",
+      "tier": "corpus",
+      "field": "courses",
+      "excerpt": "Hola Vocational Training Centre Courses Offered, Contacts and Application Pro...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/07c4fc9e-8c6e-4393-acfd-936978c2b4d5/20261119T100900Z-index.html",
+      "filename": "20261119T100900Z-index.html",
+      "url": "https://tanariver.go.ke/",
+      "operator_host": "tanariver.go.ke",
+      "tier": "other",
+      "field": "institution_profile",
+      "excerpt": "Home - County Government of Tana River \nSkip to content \nTrade House, County...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/07c4fc9e-8c6e-4393-acfd-936978c2b4d5/20261122T111105Z-index.html",
+      "filename": "20261122T111105Z-index.html",
+      "url": "https://www.hola.com/",
+      "operator_host": "hola.com",
+      "tier": "other",
+      "field": "auto_search",
+      "excerpt": "HOLA.com, últimas noticias de famosos, moda, belleza y actualidad\n Ir al cont...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/07c4fc9e-8c6e-4393-acfd-936978c2b4d5/20261122T111106Z-actualidad.html",
+      "filename": "20261122T111106Z-actualidad.html",
+      "url": "https://www.hola.com/actualidad/",
+      "operator_host": "hola.com",
+      "tier": "other",
+      "field": "auto_search",
+      "excerpt": "Seguimiento diario de los principales acontecimientos de sociedad y sus prota...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/07c4fc9e-8c6e-4393-acfd-936978c2b4d5/20261122T111106Z-index.html",
+      "filename": "20261122T111106Z-index.html",
+      "url": "https://hola.org/",
+      "operator_host": "hola.org",
+      "tier": "other",
+      "field": "auto_search",
+      "excerpt": "Hola Free VPN: Download the Free VPN Extension and App \nLog in Get started \nL...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/07c4fc9e-8c6e-4393-acfd-936978c2b4d5/20261122T111108Z-gcp-places.txt",
+      "filename": "20261122T111108Z-gcp-places.txt",
+      "url": "https://maps.google.com/?cid=3392014931093457115&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "maps_lookup",
+      "excerpt": "Institution: Hola Vocational Training Centre Matched Place: Hola Professional...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/07c4fc9e-8c6e-4393-acfd-936978c2b4d5/20261122T121359Z-rendered-07c4fc9e-www.facebook.com.md",
+      "filename": "20261122T121359Z-rendered-07c4fc9e-www.facebook.com.md",
+      "url": "https://www.facebook.com/holavtc2020/",
+      "operator_host": "facebook.com",
+      "tier": "social",
+      "field": "scraped_rendered",
+      "excerpt": "Source URL (scraped): https://www.facebook.com/holavtc2020/\n\nEksploro gjërat...",
+      "full_inlined": false
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "has_distance_learning",
+    "website",
+    "email",
+    "phone",
+    "logo_url",
+    "affiliation",
+    "estimated_student_count",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "07c4fc9e-8c6e-4393-acfd-936978c2b4d5",
+    "institutionName": "Hola Vocational Training Centre",
+    "verifiedAt": "2026-11-25T17:42:20.046Z",
+    "verifiedByRun": "67e8d97f883f",
+    "summaryNote": "Verified the distance learning profile for Hola Vocational Training Centre. As a public vocational training centre offering physical artisan trades like masonry, carpentry, and welding examined via NITA and KNEC, no online learning management system or distance education provision exists.",
+    "discoveredOfficialUrl": null,
+    "savedEvidence": {
+      "savedAt": "2026-11-25T17:42:20.046Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "has_distance_learning",
+          "previousValue": "[\"none\",\"No evidence of distance learning; the centre offers in-person trade courses only.\"]",
+          "updatedValue": "[\"none\",\"No evidence of distance learning or an online e-learning portal was found; Hola Vocational Training Centre provides in-person artisan trade and vocational courses exclusively.\"]",
+          "decision": "accepted",
+          "reasoning": "Checked institutional profile records and TVET directory listings confirming it is a standard community vocational training centre offering hands-on trade testing exclusively via practical in-person attendance.",
+          "evidenceSnippet": "Hola Vocational Training Centre is a registered Public Vocational Training Center... trains youth in welding, tailoring, masonry, carpentry and motor vehicle trades examined by NITA and KNEC.",
+          "sourceUrls": [
+            "https://education.co.ke/hola-vocational-training-centre-courses-offered-contacts-application-procedure/"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://education.co.ke/hola-vocational-training-centre-courses-offered-contacts-application-procedure/"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "has_distance_learning",
+        "originalValue": "[\"none\",\"No evidence of distance learning; the centre offers in-person trade courses only.\"]",
+        "priorFlagged": true,
+        "verifiedValue": "[\"none\",\"No evidence of distance learning or an online e-learning portal was found; Hola Vocational Training Centre provides in-person artisan trade and vocational courses exclusively.\"]",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "Checked institutional profile records and TVET directory listings confirming it is a standard community vocational training centre offering hands-on trade testing exclusively via practical in-person attendance.",
+        "evidenceSnippet": "Hola Vocational Training Centre is a registered Public Vocational Training Center... trains youth in welding, tailoring, masonry, carpentry and motor vehicle trades examined by NITA and KNEC.",
+        "sourceUrls": [
+          "https://education.co.ke/hola-vocational-training-centre-courses-offered-contacts-application-procedure/"
+        ],
+        "decision": "accepted",
+        "finalValue": "[\"none\",\"No evidence of distance learning or an online e-learning portal was found; Hola Vocational Training Centre provides in-person artisan trade and vocational courses exclusively.\"]"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://education.co.ke/hola-vocational-training-centre-courses-offered-contacts-application-procedure/",
+        "title": "education.co.ke",
+        "sourceType": "web_search"
+      }
+    ]
+  }
+}

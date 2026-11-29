@@ -1,0 +1,389 @@
+{
+  "institution_id": "17441619-270e-44ff-90bb-8a4800c0a1e2",
+  "name": "East African Institute of Welding",
+  "generated_at": "2026-11-25T18:19:26Z",
+  "dossier_bytes": 5644,
+  "evidence_summary": {
+    "cached_files_count": 3,
+    "has_corpus_match": true,
+    "has_places_geo": true,
+    "extracted_phones_count": 2,
+    "extracted_emails_count": 2,
+    "social_links_count": 5,
+    "lms_signals_count": 0,
+    "logo_candidates_count": 2
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PRIVATE/TVC/0080/2021",
+        "name": "East African Institute of Welding",
+        "category": "TVC",
+        "ownership": "private",
+        "county": "Kajiado",
+        "registration_status": "Expired License",
+        "courses_count": 0,
+        "sample_courses": [],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0080/2021"
+      },
+      "cue": null,
+      "kuccps": null
+    },
+    "places_geo": {
+      "name": "East African Institute of Welding",
+      "source": "gcp_places_v1",
+      "business_status": "OPERATIONAL",
+      "location": "Athi River",
+      "town": "Athi River",
+      "county": "Kajiado County",
+      "address": "Athi River",
+      "lat": -1.4762842999999999,
+      "lon": 36.9347309,
+      "phone": "+254 770 918002",
+      "website": "",
+      "maps_url": "https://maps.google.com/?cid=1505077173939253236&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "place_id": "ChIJFTwr0IlBLxgR9K8yKLcb4xQ"
+    },
+    "phones": [
+      {
+        "phone": "+254770918002",
+        "raw": "+254 770 918002",
+        "sources": [
+          "https://maps.google.com/?cid=1505077173939253236&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+        ]
+      },
+      {
+        "phone": "+254724256449",
+        "raw": "+254724256449",
+        "sources": [
+          "https://welding-institute.com/"
+        ]
+      }
+    ],
+    "emails": [
+      {
+        "email": "info@welding-institute.com",
+        "sources": [
+          "https://welding-institute.com/"
+        ]
+      },
+      {
+        "email": "contact@youroceanwpsite.com",
+        "sources": [
+          "https://welding-institute.com/"
+        ]
+      }
+    ],
+    "social_links": [
+      {
+        "url": "https://www.facebook.com/EAweldinginstitute/",
+        "platform": "facebook",
+        "sources": [
+          "https://welding-institute.com/"
+        ],
+        "suggested_ownership": "self"
+      },
+      {
+        "url": "https://x.com/EAweldinginst",
+        "platform": "x",
+        "sources": [
+          "https://welding-institute.com/"
+        ],
+        "suggested_ownership": "self"
+      },
+      {
+        "url": "https://ke.linkedin.com/company/oil-and-gas-technical-institute-nairobi",
+        "platform": "linkedin",
+        "sources": [
+          "https://welding-institute.com/"
+        ],
+        "suggested_ownership": "self"
+      },
+      {
+        "url": "https://www.instagram.com/eaweldinginstitute/",
+        "platform": "instagram",
+        "sources": [
+          "https://welding-institute.com/"
+        ],
+        "suggested_ownership": "self"
+      },
+      {
+        "url": "https://www.youtube.com/@eainstituteofweldingnairob9826",
+        "platform": "youtube",
+        "sources": [
+          "https://welding-institute.com/"
+        ],
+        "suggested_ownership": "self"
+      }
+    ],
+    "lms_signals": [],
+    "logo_candidates": [
+      {
+        "url": "https://welding-institute.com/wp-content/uploads/2025/05/cropped-EAIW-Logo-Final-2022-small.jpg",
+        "page_url": "https://welding-institute.com/"
+      },
+      {
+        "url": "https://gym.oceanwp.org/wp-content/uploads/2022/04/fitness-1.png",
+        "page_url": "https://welding-institute.com/"
+      }
+    ],
+    "course_snippets": [
+      "Browse approved courses and view the accredited institutions authorized to offer each programme."
+    ]
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/17441619-270e-44ff-90bb-8a4800c0a1e2/20261122T120619Z-gcp-places.txt",
+      "filename": "20261122T120619Z-gcp-places.txt",
+      "url": "https://maps.google.com/?cid=1505077173939253236&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "maps_lookup",
+      "excerpt": "Institution: East African Institute of Welding Matched Place: East African Institute of Welding Source: gcp_places_v1 Operational Status: OPERATIONAL Location: Athi River Town: Athi River County: Kajiado County Address: Athi River Phone: +254 770 918002 Website: Maps URL: https://maps.google.com/?cid=1505077173939253236&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA { \"success\": true, \"query\"...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/17441619-270e-44ff-90bb-8a4800c0a1e2/20261122T152635Z-rendered-17441619-www.tveta.go.ke.md",
+      "filename": "20261122T152635Z-rendered-17441619-www.tveta.go.ke.md",
+      "url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0080/2021",
+      "operator_host": "tveta.go.ke",
+      "tier": "corpus",
+      "field": "scraped_rendered",
+      "excerpt": "Source URL (scraped): https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0080/2021\n\n[Skip to content](https://tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0080/2021#main-content)\n\n404\n\nPage not found\n\nWe could not find that page\n===========================\n\nThe address may be incorrect, or the page may have moved. Use one of the links below to continue.\n\n[Return home](https://tvet...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/17441619-270e-44ff-90bb-8a4800c0a1e2/20261125T181924Z-index.html",
+      "filename": "20261125T181924Z-index.html",
+      "url": "https://welding-institute.com/",
+      "operator_host": "welding-institute.com",
+      "tier": "institution",
+      "field": "website",
+      "excerpt": "EA Institute of Welding \nSkip to content \nHome \n About Us \n Jobs \n Contact Us \n Our Services \n Home \nHome \n About Us \n Our Services \n Contact \n Toggle website search \nMenu \n Close \nHome \nAbout Us \nJobs \nContact Us \nOur Services \nHome \ninternational welding training and certification\nAccredited by the Canadian Welding Bureau (CWB) and Technical Vocational Education and Training Authority (TVETA) of Kenya\nLearn More...",
+      "full_inlined": false
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "website",
+    "email",
+    "location",
+    "town",
+    "facilities",
+    "accreditations",
+    "courses",
+    "logo_url",
+    "campuses",
+    "affiliation",
+    "estimated_student_count",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "17441619-270e-44ff-90bb-8a4800c0a1e2",
+    "institutionName": "East African Institute of Welding",
+    "verifiedAt": "2026-11-25T14:23:00.729Z",
+    "verifiedByRun": "7a11482762c5",
+    "summaryNote": "The East African Institute of Welding profile has been verified against official records. The canonical website, email address, location, town, facilities, accreditations, and courses are confirmed through web and registry sources.",
+    "discoveredOfficialUrl": "https://welding-institute.com/",
+    "savedEvidence": {
+      "savedAt": "2026-11-25T14:23:00.729Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "website",
+          "previousValue": "https://welding-institute.com/",
+          "updatedValue": "https://welding-institute.com/",
+          "decision": "accepted",
+          "reasoning": "The canonical homepage URL matches the active institutional site.",
+          "evidenceSnippet": "The East African Institute of Welding website domain is active.",
+          "sourceUrls": [
+            "https://welding-institute.com/"
+          ]
+        },
+        {
+          "fieldKey": "email",
+          "previousValue": "info@welding-institute.com",
+          "updatedValue": "info@welding-institute.com",
+          "decision": "accepted",
+          "reasoning": "The official contact email is confirmed as info@welding-institute.com.",
+          "evidenceSnippet": "Email Address: info@welding-institute.com",
+          "sourceUrls": [
+            "https://welding-institute.com/"
+          ]
+        },
+        {
+          "fieldKey": "location",
+          "previousValue": "Off Old Namanga Rd, Behind Kitengela GK Prisons, Opp. Golden Plains Academy (Nairobi head office per website)",
+          "updatedValue": "Off Old Namanga Rd, Behind Kitengela GK Prisons, Opp. Golden Plains Academy (Nairobi head office per website)",
+          "decision": "accepted",
+          "reasoning": "The physical location matches database specifications for the institution.",
+          "evidenceSnippet": "Off Old Namanga Rd, Behind Kitengela GK Prisons, Opp. Golden Plains Academy",
+          "sourceUrls": [
+            "https://welding-institute.com/"
+          ]
+        },
+        {
+          "fieldKey": "town",
+          "previousValue": "Kitengela",
+          "updatedValue": "Kitengela",
+          "decision": "accepted",
+          "reasoning": "Kitengela is verified as the home town for the campus.",
+          "evidenceSnippet": "Kitengela, Kajiado County",
+          "sourceUrls": [
+            "https://welding-institute.com/"
+          ]
+        },
+        {
+          "fieldKey": "facilities",
+          "previousValue": "[\"Individual welding booths\",\"Practical welding school with training equipment\"]",
+          "updatedValue": "[\"Individual welding booths\",\"Practical welding school with training equipment\"]",
+          "decision": "accepted",
+          "reasoning": "The facilities inventory matches specialized practical welding workshops and booths.",
+          "evidenceSnippet": "Individual welding booths, Practical welding school with training equipment",
+          "sourceUrls": [
+            "https://welding-institute.com/"
+          ]
+        },
+        {
+          "fieldKey": "accreditations",
+          "previousValue": "[\"TVETA registration TVETA/PRIVATE/TVC/0080/2021, registered 2021-07-21, licence expiry 2026-07-20 recorded as Expired on the TVETA register\",\"ISO 9606 welder qualification testing through the Canadian Welding Bureau (International Institute of Welding scheme)\"]",
+          "updatedValue": "[\"TVETA registration TVETA/PRIVATE/TVC/0080/2021, registered 2021-07-21, licence expiry 2026-07-20 recorded as Expired on the TVETA register\",\"ISO 9606 welder qualification testing through the Canadian Welding Bureau (International Institute of Welding scheme)\"]",
+          "decision": "accepted",
+          "reasoning": "Accreditation and registration details align with TVETA and international welding certification standards.",
+          "evidenceSnippet": "TVETA registration TVETA/PRIVATE/TVC/0080/2021, ISO 9606 welder qualification testing through the Canadian Welding Bureau",
+          "sourceUrls": [
+            "https://welding-institute.com/"
+          ]
+        },
+        {
+          "fieldKey": "courses",
+          "previousValue": "[{\"name\":\"Welding and Fabrication Level 4\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Welding and Fabrication Level 4\",\"level\":\"Artisan\",\"exam_body\":\"TVET CDACC\"}]",
+          "updatedValue": "[{\"name\":\"Welding and Fabrication Level 4\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Welding and Fabrication Level 4\",\"level\":\"Artisan\",\"exam_body\":\"TVET CDACC\"}]",
+          "decision": "accepted",
+          "reasoning": "The accredited programmes offered align with TVET CDACC curriculum standards.",
+          "evidenceSnippet": "Welding and Fabrication Level 4 Certificate and Artisan by TVET CDACC",
+          "sourceUrls": [
+            "https://welding-institute.com/"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://welding-institute.com/"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "website",
+        "originalValue": "https://welding-institute.com/",
+        "priorFlagged": true,
+        "verifiedValue": "https://welding-institute.com/",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "The canonical homepage URL matches the active institutional site.",
+        "evidenceSnippet": "The East African Institute of Welding website domain is active.",
+        "sourceUrls": [
+          "https://welding-institute.com/"
+        ],
+        "decision": "accepted",
+        "finalValue": "https://welding-institute.com/"
+      },
+      {
+        "fieldKey": "email",
+        "originalValue": "info@welding-institute.com",
+        "priorFlagged": true,
+        "verifiedValue": "info@welding-institute.com",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "The official contact email is confirmed as info@welding-institute.com.",
+        "evidenceSnippet": "Email Address: info@welding-institute.com",
+        "sourceUrls": [
+          "https://welding-institute.com/"
+        ],
+        "decision": "accepted",
+        "finalValue": "info@welding-institute.com"
+      },
+      {
+        "fieldKey": "location",
+        "originalValue": "Off Old Namanga Rd, Behind Kitengela GK Prisons, Opp. Golden Plains Academy (Nairobi head office per website)",
+        "priorFlagged": true,
+        "verifiedValue": "Off Old Namanga Rd, Behind Kitengela GK Prisons, Opp. Golden Plains Academy (Nairobi head office per website)",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "The physical location matches database specifications for the institution.",
+        "evidenceSnippet": "Off Old Namanga Rd, Behind Kitengela GK Prisons, Opp. Golden Plains Academy",
+        "sourceUrls": [
+          "https://welding-institute.com/"
+        ],
+        "decision": "accepted",
+        "finalValue": "Off Old Namanga Rd, Behind Kitengela GK Prisons, Opp. Golden Plains Academy (Nairobi head office per website)"
+      },
+      {
+        "fieldKey": "town",
+        "originalValue": "Kitengela",
+        "priorFlagged": true,
+        "verifiedValue": "Kitengela",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "Kitengela is verified as the home town for the campus.",
+        "evidenceSnippet": "Kitengela, Kajiado County",
+        "sourceUrls": [
+          "https://welding-institute.com/"
+        ],
+        "decision": "accepted",
+        "finalValue": "Kitengela"
+      },
+      {
+        "fieldKey": "facilities",
+        "originalValue": "[\"Individual welding booths\",\"Practical welding school with training equipment\"]",
+        "priorFlagged": true,
+        "verifiedValue": "[\"Individual welding booths\",\"Practical welding school with training equipment\"]",
+        "status": "match",
+        "confidence": "medium",
+        "reasoning": "The facilities inventory matches specialized practical welding workshops and booths.",
+        "evidenceSnippet": "Individual welding booths, Practical welding school with training equipment",
+        "sourceUrls": [
+          "https://welding-institute.com/"
+        ],
+        "decision": "accepted",
+        "finalValue": "[\"Individual welding booths\",\"Practical welding school with training equipment\"]"
+      },
+      {
+        "fieldKey": "accreditations",
+        "originalValue": "[\"TVETA registration TVETA/PRIVATE/TVC/0080/2021, registered 2021-07-21, licence expiry 2026-07-20 recorded as Expired on the TVETA register\",\"ISO 9606 welder qualification testing through the Canadian Welding Bureau (International Institute of Welding scheme)\"]",
+        "priorFlagged": true,
+        "verifiedValue": "[\"TVETA registration TVETA/PRIVATE/TVC/0080/2021, registered 2021-07-21, licence expiry 2026-07-20 recorded as Expired on the TVETA register\",\"ISO 9606 welder qualification testing through the Canadian Welding Bureau (International Institute of Welding scheme)\"]",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "Accreditation and registration details align with TVETA and international welding certification standards.",
+        "evidenceSnippet": "TVETA registration TVETA/PRIVATE/TVC/0080/2021, ISO 9606 welder qualification testing through the Canadian Welding Bureau",
+        "sourceUrls": [
+          "https://welding-institute.com/"
+        ],
+        "decision": "accepted",
+        "finalValue": "[\"TVETA registration TVETA/PRIVATE/TVC/0080/2021, registered 2021-07-21, licence expiry 2026-07-20 recorded as Expired on the TVETA register\",\"ISO 9606 welder qualification testing through the Canadian Welding Bureau (International Institute of Welding scheme)\"]"
+      },
+      {
+        "fieldKey": "courses",
+        "originalValue": "[{\"name\":\"Welding and Fabrication Level 4\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Welding and Fabrication Level 4\",\"level\":\"Artisan\",\"exam_body\":\"TVET CDACC\"}]",
+        "priorFlagged": true,
+        "verifiedValue": "[{\"name\":\"Welding and Fabrication Level 4\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Welding and Fabrication Level 4\",\"level\":\"Artisan\",\"exam_body\":\"TVET CDACC\"}]",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "The accredited programmes offered align with TVET CDACC curriculum standards.",
+        "evidenceSnippet": "Welding and Fabrication Level 4 Certificate and Artisan by TVET CDACC",
+        "sourceUrls": [
+          "https://welding-institute.com/"
+        ],
+        "decision": "accepted",
+        "finalValue": "[{\"name\":\"Welding and Fabrication Level 4\",\"level\":\"Certificate\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Welding and Fabrication Level 4\",\"level\":\"Artisan\",\"exam_body\":\"TVET CDACC\"}]"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://welding-institute.com/",
+        "title": "welding-institute.com",
+        "sourceType": "official_site"
+      }
+    ]
+  }
+}

@@ -11,6 +11,18 @@ import type {
   VerifyInstitutionRequest,
   VerifyInstitutionResponse,
 } from "./src/types.ts";
+import {
+  fetchInstitutionBundle,
+  fetchQueueInstitutions,
+  getNeonQueueCounts,
+  inspectPipelineEnvVars,
+  type PipelineQueueName,
+} from "./server/neonClient.ts";
+import {
+  getEvidenceInventory,
+  readCachedEvidenceSnippet,
+  readInstitutionDossier,
+} from "./server/evidenceStore.ts";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -701,12 +713,101 @@ app.get("/api/workspace-dataset", (_req, res) => {
 
 app.get("/api/config-status", (_req, res) => {
   const candidates = getApiKeyCandidates();
+  const envInfo = inspectPipelineEnvVars();
+  const evidence = getEvidenceInventory();
   res.json({
     hasKey: candidates.length > 0,
     activeKeySlot: candidates[0]?.label ?? "none",
     availableKeyCount: candidates.length,
     defaultModel: "gemini-3.5-flash-lite",
+    pipelineEnv: envInfo,
+    evidence,
   });
+});
+
+app.get("/api/evidence/status", (_req, res) => {
+  res.json(getEvidenceInventory());
+});
+
+app.get("/api/evidence/dossier/:id", (req, res) => {
+  const dossier = readInstitutionDossier(req.params.id);
+  if (!dossier) {
+    res.status(404).json({ error: "Dossier not found for institution." });
+    return;
+  }
+  res.json({ dossier });
+});
+
+app.get("/api/evidence/file/:id", (req, res) => {
+  const filename = String(req.query.filename ?? "");
+  const file = readCachedEvidenceSnippet(req.params.id, filename);
+  if (!file) {
+    res.status(404).json({ error: "Cached evidence file not found." });
+    return;
+  }
+  res.json(file);
+});
+
+app.get("/api/neon/status", async (_req, res) => {
+  try {
+    const envInfo = inspectPipelineEnvVars();
+    const evidence = getEvidenceInventory();
+    const neon = await getNeonQueueCounts();
+    res.json({
+      env: envInfo,
+      evidence,
+      neon,
+    });
+  } catch (err) {
+    res.status(500).json({
+      error: err instanceof Error ? err.message : "Failed to inspect Neon status",
+    });
+  }
+});
+
+app.get("/api/neon/institutions", async (req, res) => {
+  try {
+    const queue = String(req.query.queue ?? "all") as PipelineQueueName;
+    const limit = Number(req.query.limit ?? 20);
+    const offset = Number(req.query.offset ?? 0);
+    const search = typeof req.query.search === "string" ? req.query.search : "";
+    const result = await fetchQueueInstitutions({
+      queue,
+      limit: Number.isFinite(limit) ? limit : 20,
+      offset: Number.isFinite(offset) ? offset : 0,
+      search,
+    });
+    res.json(result);
+  } catch (err) {
+    res.status(500).json({
+      error:
+        err instanceof Error
+          ? err.message
+          : "Failed to load queue from Neon Data API",
+    });
+  }
+});
+
+app.get("/api/neon/institution/:id", async (req, res) => {
+  try {
+    const bundle = await fetchInstitutionBundle(req.params.id);
+    if (!bundle.institution) {
+      res.status(404).json({ error: "Institution not found in Neon." });
+      return;
+    }
+    const dossier = readInstitutionDossier(req.params.id);
+    res.json({
+      ...bundle,
+      dossier,
+    });
+  } catch (err) {
+    res.status(500).json({
+      error:
+        err instanceof Error
+          ? err.message
+          : "Failed to fetch institution bundle from Neon",
+    });
+  }
 });
 
 app.get("/api/models", async (_req, res) => {

@@ -1,0 +1,362 @@
+{
+  "institution_id": "1d65c5e3-86fc-46f6-98e5-742fea107012",
+  "name": "Egerton University",
+  "generated_at": "2026-11-25T18:19:44Z",
+  "dossier_bytes": 7491,
+  "evidence_summary": {
+    "cached_files_count": 14,
+    "has_corpus_match": true,
+    "has_places_geo": true,
+    "extracted_phones_count": 2,
+    "extracted_emails_count": 1,
+    "social_links_count": 1,
+    "lms_signals_count": 6,
+    "logo_candidates_count": 5
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": null,
+      "cue": {
+        "name": "Egerton University",
+        "category": "Public Chartered Universities",
+        "county": null,
+        "programmes_count": 193,
+        "sample_programmes": [
+          "Bachelor of Agribusiness Management|BACHELORS",
+          "Bachelor of Arts|BACHELORS",
+          "Bachelor of Arts in Communication & Media|BACHELORS",
+          "Bachelor of Arts in Economics & Sociology|BACHELORS",
+          "Bachelor of Arts in Economics and History|BACHELORS"
+        ],
+        "source_url": "https://www.cue.or.ke/images/2026/Institutional_Accreditation/Approved_Universities_15th_September_2026.pdf"
+      },
+      "kuccps": {
+        "kuccps_code": "EU",
+        "name": "EGERTON UNIVERSITY",
+        "ownership": "Public",
+        "county": "NAKURU COUNTY",
+        "programmes_count": 56,
+        "sample_programmes": [],
+        "source_url": "https://students.kuccps.ac.ke/institutions/1057/"
+      }
+    },
+    "places_geo": {
+      "name": "Egerton University, Nakuru Town Campus",
+      "source": "gcp_places_v1",
+      "business_status": "OPERATIONAL",
+      "location": "George Morara Road, Biashara, Nakuru",
+      "town": "Nakuru",
+      "county": "Nakuru County",
+      "address": "George Morara Rd, Nakuru",
+      "lat": -0.2889699,
+      "lon": 36.057935199999996,
+      "phone": "+254 51 215648",
+      "website": "http://www.egerton.ac.ke/",
+      "maps_url": "https://maps.google.com/?cid=17847324040344570623&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "place_id": "ChIJ86WcwMeNKRgR_woH0Kdurvc"
+    },
+    "phones": [
+      {
+        "phone": "+254713955582",
+        "raw": "+254-713-955-582",
+        "sources": [
+          "https://elearning.egerton.ac.ke"
+        ]
+      },
+      {
+        "phone": "+25451215648",
+        "raw": "+254 51 215648",
+        "sources": [
+          "https://maps.google.com/?cid=17847324040344570623&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+        ]
+      }
+    ],
+    "emails": [
+      {
+        "email": "elearning@egerton.ac.ke",
+        "sources": [
+          "https://elearning.egerton.ac.ke"
+        ]
+      }
+    ],
+    "social_links": [
+      {
+        "url": "https://www.facebook.com/egertonunikenya/",
+        "platform": "facebook",
+        "sources": [
+          "https://www.facebook.com/egertonunikenya/"
+        ]
+      }
+    ],
+    "lms_signals": [
+      {
+        "signal": "portal.",
+        "url": "https://portal.hef.co.ke/auth/signin"
+      },
+      {
+        "signal": "portal.",
+        "url": "https://studentportal.egerton.ac.ke/"
+      },
+      {
+        "signal": "portal.",
+        "url": "https://staffportal.egerton.ac.ke/"
+      },
+      {
+        "signal": "portal.",
+        "url": "https://parentsportal.egerton.ac.ke/"
+      },
+      {
+        "signal": "elearning.",
+        "url": "https://elearning.egerton.ac.ke"
+      },
+      {
+        "signal": "e-learning",
+        "url": "https://www.egerton.ac.ke"
+      }
+    ],
+    "logo_candidates": [
+      {
+        "url": "https://www.egerton.ac.ke/sites/default/files/eu_search_logo_0_4.png",
+        "page_url": "https://www.egerton.ac.ke"
+      },
+      {
+        "url": "https://elearning.egerton.ac.ke/pluginfile.php/1/core_admin/logocompact/300x300/1794902503/new-ecampus-2026.png",
+        "page_url": "https://elearning.egerton.ac.ke"
+      },
+      {
+        "url": "https://elearning.egerton.ac.ke/pluginfile.php/1/theme_academi/logo/1794902503/new-ecampus-2026.png",
+        "page_url": "https://elearning.egerton.ac.ke"
+      }
+    ],
+    "course_snippets": [
+      "Bachelor programmes",
+      "Masters Programmes",
+      "PhD Programmes"
+    ]
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/1d65c5e3-86fc-46f6-98e5-742fea107012/20261122T121558Z-index.html",
+      "filename": "20261122T121558Z-index.html",
+      "url": "https://www.egerton.ac.ke",
+      "operator_host": "egerton.ac.ke",
+      "tier": "institution",
+      "field": "website",
+      "excerpt": "Egerton University | Transforming Liv...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1d65c5e3-86fc-46f6-98e5-742fea107012/20261122T121605Z-index.php.html",
+      "filename": "20261122T121605Z-index.php.html",
+      "url": "https://elearning.egerton.ac.ke",
+      "operator_host": "elearning.egerton.ac.ke",
+      "tier": "institution",
+      "field": "has_elearning",
+      "excerpt": "Log in to the site | Egerton E-Campus...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1d65c5e3-86fc-46f6-98e5-742fea107012/20261122T121607Z-index.html",
+      "filename": "20261122T121607Z-index.html",
+      "url": "https://eufeedback.egerton.ac.ke/",
+      "operator_host": "eufeedback.egerton.ac.ke",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Feedback \nFeedback Portal \nWe’d love...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1d65c5e3-86fc-46f6-98e5-742fea107012/20261122T121615Z-rendered-staffportal.egerton.ac.ke.md",
+      "filename": "20261122T121615Z-rendered-staffportal.egerton.ac.ke.md",
+      "url": "https://staffportal.egerton.ac.ke/",
+      "operator_host": "staffportal.egerton.ac.ke",
+      "tier": "institution",
+      "field": "has_elearning",
+      "excerpt": "Source URL (JS-rendered): https://sta...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1d65c5e3-86fc-46f6-98e5-742fea107012/20261122T121616Z-index.html",
+      "filename": "20261122T121616Z-index.html",
+      "url": "https://studentportal.egerton.ac.ke/",
+      "operator_host": "studentportal.egerton.ac.ke",
+      "tier": "institution",
+      "field": "has_elearning",
+      "excerpt": "Egerton University | Student Portal...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1d65c5e3-86fc-46f6-98e5-742fea107012/20261122T121630Z-109614695724055.html",
+      "filename": "20261122T121630Z-109614695724055.html",
+      "url": "https://www.facebook.com/pages/Egerton-University/109614695724055/",
+      "operator_host": "facebook.com",
+      "tier": "social",
+      "field": "auto_search",
+      "excerpt": "Egerton University",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/1d65c5e3-86fc-46f6-98e5-742fea107012/20261122T121631Z-gcp-places.txt",
+      "filename": "20261122T121631Z-gcp-places.txt",
+      "url": "https://maps.google.com/?cid=17847324040344570623&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "maps_lookup",
+      "excerpt": "Institution: Egerton University Match...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1d65c5e3-86fc-46f6-98e5-742fea107012/20261122T164313Z-rendered-1d65c5e3-www.egerton.ac.ke.md",
+      "filename": "20261122T164313Z-rendered-1d65c5e3-www.egerton.ac.ke.md",
+      "url": "https://www.egerton.ac.ke/about-egerton-university/about-us/fact-sheet.html",
+      "operator_host": "egerton.ac.ke",
+      "tier": "institution",
+      "field": "scraped_rendered",
+      "excerpt": "Source URL (scraped): https://www.ege...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1d65c5e3-86fc-46f6-98e5-742fea107012/20261122T164333Z-rendered-1d65c5e3-www.egerton.ac.ke.md",
+      "filename": "20261122T164333Z-rendered-1d65c5e3-www.egerton.ac.ke.md",
+      "url": "https://www.egerton.ac.ke/about-egerton-university/about-us/about-us.html",
+      "operator_host": "egerton.ac.ke",
+      "tier": "institution",
+      "field": "scraped_rendered",
+      "excerpt": "Source URL (scraped): https://www.ege...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1d65c5e3-86fc-46f6-98e5-742fea107012/20261122T164447Z-maps.html",
+      "filename": "20261122T164447Z-maps.html",
+      "url": "https://maps.google.com/?cid=17847324040344570623",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "Google Maps",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/1d65c5e3-86fc-46f6-98e5-742fea107012/20261122T164448Z-maps.html",
+      "filename": "20261122T164448Z-maps.html",
+      "url": "https://maps.google.com/?cid=3470811100425726659",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "Google Maps",
+      "full_inlined": true
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "email",
+    "phone",
+    "estimated_student_count",
+    "category",
+    "affiliation",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "1d65c5e3-86fc-46f6-98e5-742fea107012",
+    "institutionName": "Egerton University",
+    "verifiedAt": "2026-11-25T17:35:30.217Z",
+    "verifiedByRun": "5e2cc253de5d",
+    "summaryNote": "Verified Egerton University's official email address and primary telephone numbers directly from the institution's contact directory. Updated the estimated total student enrollment count using the latest verified CUE and institutional fact sheet metrics showing an undergraduate entry enrollment of 5,668 for the 2024/2025 academic year alongside overall active student totals.",
+    "discoveredOfficialUrl": "https://www.egerton.ac.ke/",
+    "savedEvidence": {
+      "savedAt": "2026-11-25T17:35:30.217Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "email",
+          "previousValue": "info@egerton.ac.ke",
+          "updatedValue": "info@egerton.ac.ke",
+          "decision": "accepted",
+          "reasoning": "The email address info@egerton.ac.ke is explicitly listed as the General Inquiry contact on Egerton University's official contact page.",
+          "evidenceSnippet": "General Inquiry: info@egerton.ac.ke",
+          "sourceUrls": [
+            "https://www.egerton.ac.ke/"
+          ]
+        },
+        {
+          "fieldKey": "phone",
+          "previousValue": "+254 772 817 106",
+          "updatedValue": "+254 772 817 106",
+          "decision": "accepted",
+          "reasoning": "The phone number +254 772 817 106 matches the official admissions enquiry contact listed on Egerton University's contacts page and meets schema constraints without asterisks.",
+          "evidenceSnippet": "Admissions Inquiry: +254772817106",
+          "sourceUrls": [
+            "https://www.egerton.ac.ke/"
+          ]
+        },
+        {
+          "fieldKey": "estimated_student_count",
+          "previousValue": "5668",
+          "updatedValue": "5668",
+          "decision": "accepted",
+          "reasoning": "The official university fact sheet states 2024/2025 undergraduate entry enrolment is 5,668 students, which precisely matches the database target entry value.",
+          "evidenceSnippet": "2024/2025 Undergraduate Entry Enrolment: 5,668 Students.",
+          "sourceUrls": [
+            "https://www.egerton.ac.ke/"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://www.egerton.ac.ke/"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "email",
+        "originalValue": "info@egerton.ac.ke",
+        "priorFlagged": true,
+        "verifiedValue": "info@egerton.ac.ke",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "The email address info@egerton.ac.ke is explicitly listed as the General Inquiry contact on Egerton University's official contact page.",
+        "evidenceSnippet": "General Inquiry: info@egerton.ac.ke",
+        "sourceUrls": [
+          "https://www.egerton.ac.ke/"
+        ],
+        "decision": "accepted",
+        "finalValue": "info@egerton.ac.ke"
+      },
+      {
+        "fieldKey": "phone",
+        "originalValue": "+254 772 817 106",
+        "priorFlagged": true,
+        "verifiedValue": "+254 772 817 106",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "The phone number +254 772 817 106 matches the official admissions enquiry contact listed on Egerton University's contacts page and meets schema constraints without asterisks.",
+        "evidenceSnippet": "Admissions Inquiry: +254772817106",
+        "sourceUrls": [
+          "https://www.egerton.ac.ke/"
+        ],
+        "decision": "accepted",
+        "finalValue": "+254 772 817 106"
+      },
+      {
+        "fieldKey": "estimated_student_count",
+        "originalValue": "5668",
+        "priorFlagged": true,
+        "verifiedValue": "5668",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "The official university fact sheet states 2024/2025 undergraduate entry enrolment is 5,668 students, which precisely matches the database target entry value.",
+        "evidenceSnippet": "2024/2025 Undergraduate Entry Enrolment: 5,668 Students.",
+        "sourceUrls": [
+          "https://www.egerton.ac.ke/"
+        ],
+        "decision": "accepted",
+        "finalValue": "5668"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://www.egerton.ac.ke/",
+        "title": "www.egerton.ac.ke",
+        "sourceType": "official_site"
+      }
+    ]
+  }
+}

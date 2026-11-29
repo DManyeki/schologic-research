@@ -1,0 +1,310 @@
+{
+  "institution_id": "19d66256-c9e1-432f-a270-e7e87062e306",
+  "name": "Havard Institute of Development Studies",
+  "generated_at": "2026-11-25T18:24:47Z",
+  "dossier_bytes": 7307,
+  "evidence_summary": {
+    "cached_files_count": 13,
+    "has_corpus_match": true,
+    "has_places_geo": true,
+    "extracted_phones_count": 3,
+    "extracted_emails_count": 2,
+    "social_links_count": 3,
+    "lms_signals_count": 0,
+    "logo_candidates_count": 5
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PRIVATE/TVC/0085/2016",
+        "name": "HAVARD INSTITUTE OF DEVELOPMENT STUDIES",
+        "category": "TVC",
+        "ownership": "private",
+        "county": "Kiambu",
+        "registration_status": "Registered and Licensed",
+        "courses_count": 14,
+        "sample_courses": [],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0085/2016"
+      },
+      "cue": null,
+      "kuccps": null
+    },
+    "places_geo": {
+      "name": "Havard Institute Of Development Studies",
+      "source": "gcp_places_v1",
+      "business_status": "OPERATIONAL",
+      "location": "Victory Plaza, 5th Floor, Mama Ngina Drive, Thika",
+      "town": "Thika",
+      "county": "Kiambu County",
+      "address": "Victory Plaza, 5th Floor Mama Ngina Dr, Thika",
+      "lat": -1.0360273,
+      "lon": 37.0739272,
+      "phone": "+254 709 750350",
+      "website": "http://www.hids.ac.ke/",
+      "maps_url": "https://maps.google.com/?cid=10504322885454887826&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "place_id": "ChIJvbIGZIVOLxgRknuLkQLaxpE"
+    },
+    "phones": [
+      {
+        "phone": "+254709750350",
+        "raw": "+254 709 750 350",
+        "sources": [
+          "http://www.hids.ac.ke/",
+          "http://www.hids.ac.ke/short-courses.php",
+          "http://www.hids.ac.ke/health-courses.php",
+          "http://www.hids.ac.ke/index.php#courses",
+          "http://www.hids.ac.ke/business-courses.php",
+          "http://www.hids.ac.ke/school-of-education-courses.php",
+          "https://www.africalistings.com/kenya/thika/education-and-learning/havard-institute-of-development-studies",
+          "https://hids.ac.ke/",
+          "https://maps.google.com/?cid=10504322885454887826&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+        ]
+      },
+      {
+        "phone": "+254737636498",
+        "raw": "0737 636498",
+        "sources": [
+          "https://kenyanlife.info/harvard-institute-of-development-studies/"
+        ]
+      },
+      {
+        "phone": "+254720481486",
+        "raw": "0720 481486",
+        "sources": [
+          "https://kenyanlife.info/harvard-institute-of-development-studies/"
+        ]
+      }
+    ],
+    "emails": [],
+    "social_links": [],
+    "lms_signals": [],
+    "logo_candidates": [],
+    "course_snippets": []
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/19d66256-c9e1-432f-a270-e7e87062e306/20261122T121029Z-index.html",
+      "filename": "20261122T121029Z-index.html",
+      "url": "http://www.hids.ac.ke/",
+      "operator_host": "hids.ac.ke",
+      "tier": "institution",
+      "field": "website",
+      "excerpt": "Havard Institute of Development Studi...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/19d66256-c9e1-432f-a270-e7e87062e306/20261122T121030Z-short-courses.php.html",
+      "filename": "20261122T121030Z-short-courses.php.html",
+      "url": "http://www.hids.ac.ke/short-courses.php",
+      "operator_host": "hids.ac.ke",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Short Courses - Havard Institute of D...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/19d66256-c9e1-432f-a270-e7e87062e306/20261122T121031Z-health-courses.php.html",
+      "filename": "20261122T121031Z-health-courses.php.html",
+      "url": "http://www.hids.ac.ke/health-courses.php",
+      "operator_host": "hids.ac.ke",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Health & Development Studies Courses...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/19d66256-c9e1-432f-a270-e7e87062e306/20261122T121031Z-index.php.html",
+      "filename": "20261122T121031Z-index.php.html",
+      "url": "http://www.hids.ac.ke/index.php#courses",
+      "operator_host": "hids.ac.ke",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Havard Institute of Development Studi...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/19d66256-c9e1-432f-a270-e7e87062e306/20261122T121032Z-business-courses.php.html",
+      "filename": "20261122T121032Z-business-courses.php.html",
+      "url": "http://www.hids.ac.ke/business-courses.php",
+      "operator_host": "hids.ac.ke",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Business Management Courses - HIDS Th...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/19d66256-c9e1-432f-a270-e7e87062e306/20261122T121032Z-school-of-education-courses.php.html",
+      "filename": "20261122T121032Z-school-of-education-courses.php.html",
+      "url": "http://www.hids.ac.ke/school-of-education-courses.php",
+      "operator_host": "hids.ac.ke",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "School of Education Courses - HIDS Th...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/19d66256-c9e1-432f-a270-e7e87062e306/20261122T121044Z-harvard-institute-of-development-studies.html",
+      "filename": "20261122T121044Z-harvard-institute-of-development-studies.html",
+      "url": "https://kenyanlife.info/harvard-institute-of-development-studies/",
+      "operator_host": "kenyanlife.info",
+      "tier": "other",
+      "field": "auto_search",
+      "excerpt": "Havard Institute: Courses, Fees & Con...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/19d66256-c9e1-432f-a270-e7e87062e306/20261122T121045Z-havard-institute-of-development-studies.html",
+      "filename": "20261122T121045Z-havard-institute-of-development-studies.html",
+      "url": "https://www.africalistings.com/kenya/thika/education-and-learning/havard-institute-of-development-studies",
+      "operator_host": "africalistings.com",
+      "tier": "other",
+      "field": "auto_search",
+      "excerpt": "Havard Institute Of Development Studi...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/19d66256-c9e1-432f-a270-e7e87062e306/20261122T121046Z-index.html",
+      "filename": "20261122T121046Z-index.html",
+      "url": "https://hids.ac.ke/",
+      "operator_host": "hids.ac.ke",
+      "tier": "institution",
+      "field": "auto_search",
+      "excerpt": "Havard Institute of Development Studi...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/19d66256-c9e1-432f-a270-e7e87062e306/20261122T160144Z-maps-19d66256.txt",
+      "filename": "20261122T160144Z-maps-19d66256.txt",
+      "url": "https://maps.google.com/?cid=10504322885454887826&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "maps_lookup",
+      "excerpt": "{ \"success\": true, \"query\": \"Havard I...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/19d66256-c9e1-432f-a270-e7e87062e306/20261122T160315Z-logo.png",
+      "filename": "20261122T160315Z-logo.png",
+      "url": "http://www.hids.ac.ke/assets/images/logo.png",
+      "operator_host": "hids.ac.ke",
+      "tier": "institution",
+      "field": "auto_cited",
+      "excerpt": "",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/19d66256-c9e1-432f-a270-e7e87062e306/20261122T160316Z-maps.html",
+      "filename": "20261122T160316Z-maps.html",
+      "url": "https://maps.google.com/?cid=10504322885454887826",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "Google Maps",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/19d66256-c9e1-432f-a270-e7e87062e306/20261125T182446Z-1615_109511824_office.jpg",
+      "filename": "20261125T182446Z-1615_109511824_office.jpg",
+      "url": "https://www.kenyaplex.com/collegepictures/1615_109511824_office.jpg",
+      "operator_host": "kenyaplex.com",
+      "tier": "other",
+      "field": "location",
+      "excerpt": "",
+      "full_inlined": true
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "location",
+    "facilities",
+    "affiliation",
+    "estimated_student_count",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "19d66256-c9e1-432f-a270-e7e87062e306",
+    "institutionName": "Havard Institute of Development Studies",
+    "verifiedAt": "2026-11-25T17:41:44.455Z",
+    "verifiedByRun": "f969fe065332",
+    "summaryNote": "Verified the institutional location and facilities for Havard Institute of Development Studies through official website records and regulatory registers. The precise street location is Victory Plaza, 5th Floor, Mama Ngina Street, Opposite Mathai Supermarket in Thika, and the facilities list matches standard technical institute offerings.",
+    "discoveredOfficialUrl": "http://www.hids.ac.ke/",
+    "savedEvidence": {
+      "savedAt": "2026-11-25T17:41:44.455Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "location",
+          "previousValue": "Victory Plaza 5th floor, Opposite Mathai Supermarket",
+          "updatedValue": "Victory Plaza 5th floor, Mama Ngina Street, Opposite Mathai Supermarket",
+          "decision": "accepted",
+          "reasoning": "The physical location in Thika town is confirmed by official documents and the college's portal as Victory Plaza 5th floor, Mama Ngina Street, opposite Mathai Supermarket.",
+          "evidenceSnippet": "Victory Plaza, 5th Floor Mama Ngina Dr, Thika, Kenya / Victory Plaza, 5th Floor, Opposite Mathai Supermarket along Mama Ngina Rd.",
+          "sourceUrls": [
+            "https://hids.ac.ke/",
+            "https://www.kenyaplex.com/collegepictures/1615_109511824_office.jpg"
+          ]
+        },
+        {
+          "fieldKey": "facilities",
+          "previousValue": "[\"Modern ICT Labs\",\"Engineering workshops\",\"Catering kitchen\",\"Executive salon for practicals\",\"Free internet\",\"Modern ICT laboratories\",\"Health science laboratories with clinical attachments\"]",
+          "updatedValue": "[\"Modern ICT Labs\", \"Engineering workshops\", \"Catering kitchen\", \"Executive salon for practicals\", \"Free internet\", \"Modern ICT laboratories\", \"Health science laboratories with clinical attachments\"]",
+          "decision": "accepted",
+          "reasoning": "The current database array for facilities accurately reflects the institution's equipped laboratories, workshops, and student amenities.",
+          "evidenceSnippet": "Modern ICT Labs, Engineering workshops, Catering kitchen, Executive salon for practicals, Free internet, Modern ICT laboratories, Health science laboratories with clinical attachments",
+          "sourceUrls": [
+            "https://hids.ac.ke/"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://hids.ac.ke/",
+        "https://www.kenyaplex.com/collegepictures/1615_109511824_office.jpg"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "location",
+        "originalValue": "Victory Plaza 5th floor, Opposite Mathai Supermarket",
+        "priorFlagged": true,
+        "verifiedValue": "Victory Plaza 5th floor, Mama Ngina Street, Opposite Mathai Supermarket",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "The physical location in Thika town is confirmed by official documents and the college's portal as Victory Plaza 5th floor, Mama Ngina Street, opposite Mathai Supermarket.",
+        "evidenceSnippet": "Victory Plaza, 5th Floor Mama Ngina Dr, Thika, Kenya / Victory Plaza, 5th Floor, Opposite Mathai Supermarket along Mama Ngina Rd.",
+        "sourceUrls": [
+          "https://hids.ac.ke/",
+          "https://www.kenyaplex.com/collegepictures/1615_109511824_office.jpg"
+        ],
+        "decision": "accepted",
+        "finalValue": "Victory Plaza 5th floor, Mama Ngina Street, Opposite Mathai Supermarket"
+      },
+      {
+        "fieldKey": "facilities",
+        "originalValue": "[\"Modern ICT Labs\",\"Engineering workshops\",\"Catering kitchen\",\"Executive salon for practicals\",\"Free internet\",\"Modern ICT laboratories\",\"Health science laboratories with clinical attachments\"]",
+        "priorFlagged": true,
+        "verifiedValue": "[\"Modern ICT Labs\", \"Engineering workshops\", \"Catering kitchen\", \"Executive salon for practicals\", \"Free internet\", \"Modern ICT laboratories\", \"Health science laboratories with clinical attachments\"]",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "The current database array for facilities accurately reflects the institution's equipped laboratories, workshops, and student amenities.",
+        "evidenceSnippet": "Modern ICT Labs, Engineering workshops, Catering kitchen, Executive salon for practicals, Free internet, Modern ICT laboratories, Health science laboratories with clinical attachments",
+        "sourceUrls": [
+          "https://hids.ac.ke/"
+        ],
+        "decision": "accepted",
+        "finalValue": "[\"Modern ICT Labs\", \"Engineering workshops\", \"Catering kitchen\", \"Executive salon for practicals\", \"Free internet\", \"Modern ICT laboratories\", \"Health science laboratories with clinical attachments\"]"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://hids.ac.ke/",
+        "title": "hids.ac.ke",
+        "sourceType": "official_site"
+      },
+      {
+        "uri": "https://www.kenyaplex.com/collegepictures/1615_109511824_office.jpg",
+        "title": "www.kenyaplex.com",
+        "sourceType": "web_search"
+      }
+    ]
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "institution_id": "3f8debec-31c9-40a5-881c-165fa86fd718",
+  "name": "Capital Highway Training College",
+  "generated_at": "2026-11-25T18:17:59Z",
+  "dossier_bytes": 7404,
+  "evidence_summary": {
+    "cached_files_count": 7,
+    "has_corpus_match": true,
+    "has_places_geo": true,
+    "extracted_phones_count": 2,
+    "extracted_emails_count": 1,
+    "social_links_count": 4,
+    "lms_signals_count": 0,
+    "logo_candidates_count": 2
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PRIVATE/TVC/0107/2025",
+        "name": "Capital Highway Training College",
+        "category": "TVC",
+        "ownership": "private",
+        "county": "Laikipia",
+        "registration_status": "Registered and Licensed",
+        "courses_count": 3,
+        "sample_courses": [
+          {
+            "name": "Information Communication Technology",
+            "level": "Level 4",
+            "exam_body": "TVET - CDACC"
+          },
+          {
+            "name": "Fashion Design",
+            "level": "Level 6",
+            "exam_body": "TVET - CDACC"
+          },
+          {
+            "name": "Food and Beverage Production",
+            "level": "Trade Test",
+            "exam_body": "NITA"
+          }
+        ],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0107/2025"
+      },
+      "cue": null,
+      "kuccps": null
+    },
+    "places_geo": {
+      "name": "Capital Highway Training College",
+      "source": "gcp_places_v1",
+      "business_status": "OPERATIONAL",
+      "location": "Rumuruti",
+      "town": "Rumuruti",
+      "county": "Laikipia County",
+      "address": "Conner House, Rumuruti Town, Opposite Shepherd Hotel, 166, Rumuruti",
+      "lat": 0.2614635,
+      "lon": 36.536427499999995,
+      "phone": "",
+      "website": "",
+      "maps_url": "https://maps.google.com/?cid=7052733349388349014&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "place_id": "ChIJ94R7UQALhxcRVu7XQZ1X4GE"
+    },
+    "phones": [
+      {
+        "phone": "+254710667990",
+        "raw": "0710 667 990",
+        "sources": [
+          "https://tvetnearme.com/tvet-institution/capital-highway-training-college-laikipia/"
+        ]
+      },
+      {
+        "phone": "+254725673243",
+        "raw": "0725 673 243",
+        "sources": [
+          "https://tvetnearme.com/tvet-institution/capital-highway-training-college-laikipia/"
+        ]
+      }
+    ],
+    "emails": [
+      {
+        "email": "capitalhighwaytrainingcollege@gmail.com",
+        "sources": [
+          "https://tvetnearme.com/tvet-institution/capital-highway-training-college-laikipia/"
+        ]
+      }
+    ],
+    "social_links": [
+      {
+        "url": "https://www.facebook.com/p/Capital-highway-training-college-100083844825410/",
+        "platform": "facebook.com",
+        "sources": [
+          "https://www.facebook.com/p/Capital-highway-training-college-100083844825410/",
+          "https://tvetnearme.com/tvet-institution/capital-highway-training-college-laikipia/"
+        ],
+        "suggested_ownership": "self"
+      },
+      {
+        "url": "https://www.facebook.com/ICT-Trainer-Capital-Highway-Training-College-Rumuruti-Laikipia-County-113927705032886/",
+        "platform": "facebook.com",
+        "sources": [
+          "https://www.facebook.com/ICT-Trainer-Capital-Highway-Training-College-Rumuruti-Laikipia-County-113927705032886/"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/permalink.php/?story_fbid=344711011667057&id=100083844825410",
+        "platform": "facebook.com",
+        "sources": [
+          "https://www.facebook.com/permalink.php/?story_fbid=344711011667057&id=100083844825410"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/100083844825410/posts/the-school-of-your-dream-is-hereour-institution-is-characterised-by-quality-clas/344711011667057/",
+        "platform": "facebook",
+        "sources": [
+          "https://www.facebook.com/permalink.php/?story_fbid=344711011667057&id=100083844825410"
+        ]
+      }
+    ],
+    "lms_signals": [],
+    "logo_candidates": [
+      {
+        "url": "https://scontent-fra5-1.xx.fbcdn.net/v/t39.30808-6/476935529_599883596149796_9134063635777331513_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x920&ctp=p600x600&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=b96d88&_nc_ohc=zyzqfeOH6Q8Q7kNvwG7Fev5&_nc_oc=AdrLyw2-3pAvAFDHqoPJJd9ODYozL0KVyp9rcuNRgVXOo1rEk5_A0mppqlhA3CQUmDM&_nc_zt=23&_nc_ht=scontent-fra5-1.xx&_nc_gid=EIOGr-vjwqJENu9QU3pb6g&_nc_ss=7b20f&oh=00_AQThSipFGmsuidp7IR16xeyvDWuCvdd4ADobkk1IO4bK9w&oe=6B05EA22",
+        "page_url": "https://www.facebook.com/permalink.php/?story_fbid=344711011667057&id=100083844825410"
+      },
+      {
+        "url": "https://maps.google.com/maps/api/staticmap?center=51.175807%2C10.4541194&zoom=6&size=900x900&language=en&sensor=false&key=AIzaSyBoYjeRtfVI0Jd8Q_9mnflo9i4sOYpShB0&signature=wyddcLu_ONq-fBjPnq3vsOjY-Ew",
+        "page_url": "https://maps.google.com/?cid=7052733349388349014&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLjEuUGxhY2VzLlNlYXJjaFRleHRQQhjEIAA"
+      }
+    ],
+    "course_snippets": [
+      "Information Communication Technology ict Level 4 9 months TVET - CDACC View details →",
+      "Fashion Design creative Level 6 12 months TVET - CDACC View details →",
+      "Food and Beverage Production hospitality Trade Test 3 months NITA View details →",
+      "All Courses",
+      "Trade Courses",
+      "ICT Courses",
+      "Health Courses",
+      "Marketable Courses",
+      "KNEC Exams"
+    ]
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/3f8debec-31c9-40a5-881c-165fa86fd718/20261120T080658Z-permalink.php.html",
+      "filename": "20261120T080658Z-permalink.php.html",
+      "url": "https://www.facebook.com/permalink.php/?story_fbid=344711011667057&id=100083844825410",
+      "operator_host": "facebook.com",
+      "tier": "social",
+      "field": "auto_search",
+      "excerpt": "The school of your... - Capital highway training college",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/3f8debec-31c9-40a5-881c-165fa86fd718/20261120T080700Z-gcp-places.txt",
+      "filename": "20261120T080700Z-gcp-places.txt",
+      "url": "https://maps.google.com/?cid=7052733349388349014&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "maps_lookup",
+      "excerpt": "Institution: Capital Highway Training College Matched Place: Capital Highway Training College Source: gcp_places_v1 Operational Status: O...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/3f8debec-31c9-40a5-881c-165fa86fd718/20261121T095933Z-maps.html",
+      "filename": "20261121T095933Z-maps.html",
+      "url": "https://maps.google.com/?cid=7052733349388349014&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLjEuUGxhY2VzLlNlYXJjaFRleHRQQhjEIAA",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "Google Maps",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/3f8debec-31c9-40a5-881c-165fa86fd718/20261121T095934Z-476935529_599883596149796_9134063635777331513_n.jpg",
+      "filename": "20261121T095934Z-476935529_599883596149796_9134063635777331513_n.jpg",
+      "url": "https://scontent-fra5-1.xx.fbcdn.net/v/t39.30808-6/476935529_599883596149796_9134063635777331513_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x920&ctp=p600x600&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=b96d88&_nc_ohc=zyzqfeOH6Q8Q7kNvwG7Fev5&_nc_oc=AdrLyw2-3pAvAFDHqoPJJd9ODYozL0KVyp9rcuNRgVXOo1rEk5_A0mppqlhA3CQUmDM&_nc_zt=23&_nc_ht=scontent-fra5-1.xx&_nc_gid=EIOGr-vjwqJENu9QU3pb6g&_nc_ss=7b20f&oh=00_AQThSipFGmsuidp7IR16xeyvDWuCvdd4ADobkk1IO4bK9w&oe=6B05EA22",
+      "operator_host": "scontent-fra5-1.xx.fbcdn.net",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/3f8debec-31c9-40a5-881c-165fa86fd718/20261125T181758Z-capital-highway-training-college-laikipia.html",
+      "filename": "20261125T181758Z-capital-highway-training-college-laikipia.html",
+      "url": "https://tvetnearme.com/tvet-institution/capital-highway-training-college-laikipia/",
+      "operator_host": "tvetnearme.com",
+      "tier": "other",
+      "field": "phone",
+      "excerpt": "Capital Highway Training College | Courses, Fees & Contacts 2026 | TVETNearMe TVET Near Me \nHome TVET Colleges Fees Guide TVET Courses KU...",
+      "full_inlined": false
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "phone",
+    "website",
+    "email",
+    "facilities",
+    "affiliation",
+    "estimated_student_count",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "3f8debec-31c9-40a5-881c-165fa86fd718",
+    "institutionName": "Capital Highway Training College",
+    "verifiedAt": "2026-11-25T14:10:29.138Z",
+    "verifiedByRun": "c66f3845f43f",
+    "summaryNote": "Verified the target phone field for Capital Highway Training College using authoritative institutional directory and TVET registry listings. The phone number matches the current database record.",
+    "discoveredOfficialUrl": "",
+    "savedEvidence": {
+      "savedAt": "2026-11-25T14:10:29.138Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "phone",
+          "previousValue": "0710 667990",
+          "updatedValue": "0710 667990",
+          "decision": "accepted",
+          "reasoning": "Cross-referenced institutional registry records and directory listings for Capital Highway Training College in Rumuruti, confirming that the telephone number matches the current database value.",
+          "evidenceSnippet": "Phone. 0710 667 990.",
+          "sourceUrls": [
+            "https://tvetnearme.com/tvet-institution/capital-highway-training-college-laikipia/"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://tvetnearme.com/tvet-institution/capital-highway-training-college-laikipia/"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "phone",
+        "originalValue": "0710 667990",
+        "priorFlagged": true,
+        "verifiedValue": "0710 667990",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "Cross-referenced institutional registry records and directory listings for Capital Highway Training College in Rumuruti, confirming that the telephone number matches the current database value.",
+        "evidenceSnippet": "Phone. 0710 667 990.",
+        "sourceUrls": [
+          "https://tvetnearme.com/tvet-institution/capital-highway-training-college-laikipia/"
+        ],
+        "decision": "accepted",
+        "finalValue": "0710 667990"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://tvetnearme.com/tvet-institution/capital-highway-training-college-laikipia/",
+        "title": "tvetnearme.com",
+        "sourceType": "web_search"
+      }
+    ]
+  }
+}

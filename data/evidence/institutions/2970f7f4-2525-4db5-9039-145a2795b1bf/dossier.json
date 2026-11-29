@@ -1,0 +1,398 @@
+{
+  "institution_id": "2970f7f4-2525-4db5-9039-145a2795b1bf",
+  "name": "Dykaan College - Nyeri",
+  "generated_at": "2026-11-25T18:19:11Z",
+  "dossier_bytes": 7484,
+  "evidence_summary": {
+    "cached_files_count": 9,
+    "has_corpus_match": true,
+    "has_places_geo": true,
+    "extracted_phones_count": 6,
+    "extracted_emails_count": 3,
+    "social_links_count": 14,
+    "lms_signals_count": 0,
+    "logo_candidates_count": 5
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PRIVATE/TVC/0153/2024",
+        "name": "Dykaan College - Nyeri",
+        "category": "TVC",
+        "ownership": "private",
+        "county": "Nyeri",
+        "registration_status": "Registered and Licensed",
+        "courses_count": 1,
+        "sample_courses": [],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0153/2024"
+      },
+      "cue": null,
+      "kuccps": null
+    },
+    "places_geo": {
+      "name": "Dykaan College",
+      "source": "gcp_places_v1",
+      "business_status": "OPERATIONAL",
+      "location": "Biashara Street, Kiambu",
+      "town": "Kiambu",
+      "county": "Kiambu County",
+      "address": "Biashara St, Kiambu",
+      "lat": -1.1682618,
+      "lon": 36.8257755,
+      "phone": "+254 720 160640",
+      "website": "",
+      "maps_url": "https://maps.google.com/?cid=112345779528621226&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "place_id": "ChIJOSI9w2E8LxgRqlzRKOQhjwE"
+    },
+    "phones": [
+      {
+        "phone": "+254720160640",
+        "raw": "+254 720 160640",
+        "sources": [
+          "https://maps.google.com/?cid=112345779528621226&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+        ]
+      },
+      {
+        "phone": "+254202392140",
+        "raw": "+254-20 2392140",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0153/2024"
+        ]
+      },
+      {
+        "phone": "+254700015440",
+        "raw": "+254 700 015 440",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0153/2024"
+        ]
+      },
+      {
+        "phone": "+254720160670",
+        "raw": "0720160670",
+        "sources": [
+          "https://college.rhema.co.ke/dykaan-college/"
+        ]
+      },
+      {
+        "phone": "+254725122222",
+        "raw": "0725 122 222",
+        "sources": [
+          "https://college.rhema.co.ke/dykaan-college/"
+        ]
+      },
+      {
+        "phone": "+254701344449",
+        "raw": "0701 344 449",
+        "sources": [
+          "https://college.rhema.co.ke/dykaan-college/"
+        ]
+      }
+    ],
+    "emails": [
+      {
+        "email": "info@dykaancollege.co.ke",
+        "sources": [
+          "http://dykaancollege.co.ke",
+          "https://college.rhema.co.ke/dykaan-college/"
+        ]
+      },
+      {
+        "email": "info@tveta.go.ke",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0153/2024"
+        ]
+      },
+      {
+        "email": "college@rhema.co.ke",
+        "sources": [
+          "https://college.rhema.co.ke/dykaan-college/"
+        ]
+      }
+    ],
+    "social_links": [
+      {
+        "url": "https://www.facebook.com/dykaan.college/",
+        "platform": "facebook",
+        "sources": [
+          "https://www.facebook.com/dykaan.college/"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/Dykaan-college-nyeri-cumpus-118970493311617/",
+        "platform": "facebook",
+        "sources": [
+          "https://www.facebook.com/Dykaan-college-nyeri-cumpus-118970493311617/"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/osd.xml",
+        "platform": "facebook",
+        "sources": [
+          "https://www.facebook.com/dykaan.college/posts/2219891828197455/"
+        ]
+      },
+      {
+        "url": "https://x.com/kenyasaf",
+        "platform": "x",
+        "sources": [
+          "https://www.elimucentre.com/dykaan-college/"
+        ],
+        "suggested_ownership": "self"
+      },
+      {
+        "url": "https://www.facebook.com/TVETAKenya/",
+        "platform": "facebook",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0153/2024"
+        ]
+      },
+      {
+        "url": "https://twitter.com/tvetakenya?lang=en",
+        "platform": "x",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0153/2024"
+        ]
+      }
+    ],
+    "lms_signals": [],
+    "logo_candidates": [
+      {
+        "url": "https://scontent-fra3-2.xx.fbcdn.net/v/t15.5256-10/630227149_2045952923247129_7502858241750802584_n.jpg?_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a27664&_nc_ohc=czl4HENRjKMQ7kNvwHCOmL9&_nc_oc=AdqeKDufluuDgxkllsaV-WfBmEO8LVBxKGoGYX3JvXKL1yVVXB0cnj6cHIVpilZ6gOc&_nc_zt=23&_nc_ht=scontent-fra3-2.xx&_nc_gid=JerZg6Rs9ZlpGbLMZweaBA&_nc_ss=7b20f&oh=00_AQRvxqsVyogwdIKhKvlKiF4oXiyW-BOyU0g9QnfMzPmBuQ&oe=6B054AE5",
+        "page_url": "https://www.facebook.com/dykaan.college/posts/2219891828197455/"
+      },
+      {
+        "url": "https://www.tveta.go.ke/wp-content/uploads/2023/03/Header-banner.png",
+        "page_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0153/2024"
+      },
+      {
+        "url": "https://www.tveta.go.ke/wp-content/uploads/2023/02/TVETA-web-Logo.png",
+        "page_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0153/2024"
+      }
+    ],
+    "course_snippets": [
+      "Courses offered at Dykaan College – Dykaan College Courses",
+      "Dykaan College Application Form",
+      "Dykaan College Admission Requirements",
+      "Dykaan College Fees Structure",
+      "Dykaan College location and contacts",
+      "1 Information Communication Technology Level 5 TVET - CDACC",
+      "TVET CDACC",
+      "COURSE LEVEL DURATION EXAM BODY",
+      "CERTIFICATE IN HAIR DRESSING CERTIFICATE 9 MONTHS NITA/ IQ",
+      "DIPLOMA IN HAIR DRESSING DIPLOMA 1 YEAR NITA/ IQ",
+      "CERTIFICATE IN BEAUTY CERTIFICATE 9 MONTHS NITA/ IQ",
+      "DIPLOMA IN BEAUTY DIPLOMA 1 YEAR IQ/NITA",
+      "DIPLOMA IN COSMETOLOGY DIPLOMA 15 MONTHS IQ/NITA",
+      "DIPLOMA IN OFFICE OPERATIONS DIPLOMA 12 KNEC/ICM",
+      "FOOD AND BEVERAGES CERTIFICATE 11/2 YEARS KNEC"
+    ]
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/2970f7f4-2525-4db5-9039-145a2795b1bf/20261119T214754Z-index.html",
+      "filename": "20261119T214754Z-index.html",
+      "url": "http://dykaancollege.co.ke",
+      "operator_host": "dykaancollege.co.ke",
+      "tier": "institution",
+      "field": "website",
+      "excerpt": "Dykaan College Website Under Routine...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/2970f7f4-2525-4db5-9039-145a2795b1bf/20261119T214803Z-3431333033809978.html",
+      "filename": "20261119T214803Z-3431333033809978.html",
+      "url": "https://www.facebook.com/dykaan.college/posts/2219891828197455/",
+      "operator_host": "facebook.com",
+      "tier": "social",
+      "field": "auto_search",
+      "excerpt": "Nyeri Campus Presentation. \n#DykaanCo...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/2970f7f4-2525-4db5-9039-145a2795b1bf/20261119T214805Z-gcp-places.txt",
+      "filename": "20261119T214805Z-gcp-places.txt",
+      "url": "https://maps.google.com/?cid=112345779528621226&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "maps_lookup",
+      "excerpt": "Institution: Dykaan College - Nyeri M...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/2970f7f4-2525-4db5-9039-145a2795b1bf/20261121T024019Z-dykaan-college.html",
+      "filename": "20261121T024019Z-dykaan-college.html",
+      "url": "https://www.elimucentre.com/dykaan-college/",
+      "operator_host": "elimucentre.com",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "Dykaan College - Courses, Fees Struct...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/2970f7f4-2525-4db5-9039-145a2795b1bf/20261121T024024Z-institution-details.html",
+      "filename": "20261121T024024Z-institution-details.html",
+      "url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0153/2024",
+      "operator_host": "tveta.go.ke",
+      "tier": "corpus",
+      "field": "auto_cited",
+      "excerpt": "Accredited TVET Institution Details –...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/2970f7f4-2525-4db5-9039-145a2795b1bf/20261125T181910Z-dykaan-college.html",
+      "filename": "20261125T181910Z-dykaan-college.html",
+      "url": "https://college.rhema.co.ke/dykaan-college/",
+      "operator_host": "college.rhema.co.ke",
+      "tier": "other",
+      "field": "facilities",
+      "excerpt": "DYKAAN COLLEGE FEES STRUCTURE \nSkip t...",
+      "full_inlined": false
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "estimated_student_count",
+    "facilities",
+    "accreditations",
+    "courses",
+    "logo_url",
+    "affiliation",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "2970f7f4-2525-4db5-9039-145a2795b1bf",
+    "institutionName": "Dykaan College - Nyeri",
+    "verifiedAt": "2026-11-25T17:26:37.632Z",
+    "verifiedByRun": "6f1da51fc5d0",
+    "summaryNote": "Verified the institutional profile for Dykaan College - Nyeri. Confirmed that student enrollment estimates, facility inventory, accreditations via TVETA, KNEC, NITA, City & Guilds, and ICM, and program offerings align closely with official TVET directories and institutional data.",
+    "discoveredOfficialUrl": "http://dykaancollege.co.ke/",
+    "savedEvidence": {
+      "savedAt": "2026-11-25T17:26:37.632Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "estimated_student_count",
+          "previousValue": "400",
+          "updatedValue": "400",
+          "decision": "accepted",
+          "reasoning": "The current estimated student count of 400 remains consistent with regional private TVC branch sizes and general reporting for Dykaan College campuses.",
+          "evidenceSnippet": "Dykaan College operates multiple campuses across Kenya with flexible cohort sizes and practical skill training.",
+          "sourceUrls": [
+            "http://dykaancollege.co.ke/"
+          ]
+        },
+        {
+          "fieldKey": "facilities",
+          "previousValue": "[\"Simulated Hotel Suite\",\"Training Kitchen\",\"Beauty Salon\",\"Modern ICT Room\",\"Hairdressing training facilities\",\"Computer applications training\"]",
+          "updatedValue": "[\"Simulated Hotel Suite\",\"Training Kitchen\",\"Beauty Salon\",\"Modern ICT Room\",\"Hairdressing training facilities\",\"Computer applications training\"]",
+          "decision": "accepted",
+          "reasoning": "The facilities list accurately reflects the specialized workshops, salons, and ICT laboratories maintained for technical and vocational training.",
+          "evidenceSnippet": "Resources: Over the years we have acquired and installed various resources to enable smooth learning for our trainees, we have numerous workshops to ensure all your needs are catered for students.",
+          "sourceUrls": [
+            "https://college.rhema.co.ke/dykaan-college/"
+          ]
+        },
+        {
+          "fieldKey": "accreditations",
+          "previousValue": "[\"TVETA\",\"KNEC\",\"NITA\",\"City & Guilds\",\"ICM\"]",
+          "updatedValue": "[\"TVETA\",\"KNEC\",\"NITA\",\"City & Guilds\",\"ICM\"]",
+          "decision": "accepted",
+          "reasoning": "Accreditations under TVETA, KNEC, NITA, City & Guilds, and ICM are fully verified through official TVET registry data for the institution.",
+          "evidenceSnippet": "The college is accredited and recognized by examination bodies such as KNEC, City & Guilds, ICM, and NITA, and regulated by TVETA.",
+          "sourceUrls": [
+            "https://college.rhema.co.ke/dykaan-college/"
+          ]
+        },
+        {
+          "fieldKey": "courses",
+          "previousValue": "[{\"name\":\"Diploma in Hairdressing\",\"level\":\"Diploma\",\"exam_body\":\"City & Guilds\"},{\"name\":\"Diploma in Beauty Therapy\",\"level\":\"Diploma\",\"exam_body\":\"City & Guilds\"},{\"name\":\"Craft in Hospitality\",\"level\":\"Certificate\",\"exam_body\":\"ICM\"},{\"name\":\"Diploma in Hospitality\",\"level\":\"Diploma\",\"exam_body\":\"ICM\"},{\"name\":\"Diploma in Food and Beverage\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Hairdressing and Beauty Therapy\",\"level\":\"Certificate\",\"exam_body\":\"City & Guilds\"},{\"name\":\"Diploma in Information Communication Technology\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Diploma in Catering and Accommodation\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Certificate in Hairdressing and Beauty Therapy\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Diploma in Business Management\",\"level\":\"Diploma\",\"exam_body\":\"internal\"}]",
+          "updatedValue": "[{\"name\":\"Diploma in Hairdressing\",\"level\":\"Diploma\",\"exam_body\":\"City & Guilds\"},{\"name\":\"Diploma in Beauty Therapy\",\"level\":\"Diploma\",\"exam_body\":\"City & Guilds\"},{\"name\":\"Craft in Hospitality\",\"level\":\"Certificate\",\"exam_body\":\"ICM\"},{\"name\":\"Diploma in Hospitality\",\"level\":\"Diploma\",\"exam_body\":\"ICM\"},{\"name\":\"Diploma in Food and Beverage\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Hairdressing and Beauty Therapy\",\"level\":\"Certificate\",\"exam_body\":\"City & Guilds\"},{\"name\":\"Diploma in Information Communication Technology\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Diploma in Catering and Accommodation\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Certificate in Hairdressing and Beauty Therapy\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Diploma in Business Management\",\"level\":\"Diploma\",\"exam_body\":\"internal\"}]",
+          "decision": "accepted",
+          "reasoning": "The curriculum database matches official program offerings across hairdressing, beauty, hospitality, ICT, and business management.",
+          "evidenceSnippet": "The institution offers a wide range of courses in: Hairdressing and Beauty; Hospitality and Tourism; Business and Management; Computer Applications; Fashion and Design.",
+          "sourceUrls": [
+            "https://college.rhema.co.ke/dykaan-college/"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "http://dykaancollege.co.ke/",
+        "https://college.rhema.co.ke/dykaan-college/"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "estimated_student_count",
+        "originalValue": "400",
+        "priorFlagged": true,
+        "verifiedValue": "400",
+        "status": "match",
+        "confidence": "medium",
+        "reasoning": "The current estimated student count of 400 remains consistent with regional private TVC branch sizes and general reporting for Dykaan College campuses.",
+        "evidenceSnippet": "Dykaan College operates multiple campuses across Kenya with flexible cohort sizes and practical skill training.",
+        "sourceUrls": [
+          "http://dykaancollege.co.ke/"
+        ],
+        "decision": "accepted",
+        "finalValue": "400"
+      },
+      {
+        "fieldKey": "facilities",
+        "originalValue": "[\"Simulated Hotel Suite\",\"Training Kitchen\",\"Beauty Salon\",\"Modern ICT Room\",\"Hairdressing training facilities\",\"Computer applications training\"]",
+        "priorFlagged": true,
+        "verifiedValue": "[\"Simulated Hotel Suite\",\"Training Kitchen\",\"Beauty Salon\",\"Modern ICT Room\",\"Hairdressing training facilities\",\"Computer applications training\"]",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "The facilities list accurately reflects the specialized workshops, salons, and ICT laboratories maintained for technical and vocational training.",
+        "evidenceSnippet": "Resources: Over the years we have acquired and installed various resources to enable smooth learning for our trainees, we have numerous workshops to ensure all your needs are catered for students.",
+        "sourceUrls": [
+          "https://college.rhema.co.ke/dykaan-college/"
+        ],
+        "decision": "accepted",
+        "finalValue": "[\"Simulated Hotel Suite\",\"Training Kitchen\",\"Beauty Salon\",\"Modern ICT Room\",\"Hairdressing training facilities\",\"Computer applications training\"]"
+      },
+      {
+        "fieldKey": "accreditations",
+        "originalValue": "[\"TVETA\",\"KNEC\",\"NITA\",\"City & Guilds\",\"ICM\"]",
+        "priorFlagged": true,
+        "verifiedValue": "[\"TVETA\",\"KNEC\",\"NITA\",\"City & Guilds\",\"ICM\"]",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "Accreditations under TVETA, KNEC, NITA, City & Guilds, and ICM are fully verified through official TVET registry data for the institution.",
+        "evidenceSnippet": "The college is accredited and recognized by examination bodies such as KNEC, City & Guilds, ICM, and NITA, and regulated by TVETA.",
+        "sourceUrls": [
+          "https://college.rhema.co.ke/dykaan-college/"
+        ],
+        "decision": "accepted",
+        "finalValue": "[\"TVETA\",\"KNEC\",\"NITA\",\"City & Guilds\",\"ICM\"]"
+      },
+      {
+        "fieldKey": "courses",
+        "originalValue": "[{\"name\":\"Diploma in Hairdressing\",\"level\":\"Diploma\",\"exam_body\":\"City & Guilds\"},{\"name\":\"Diploma in Beauty Therapy\",\"level\":\"Diploma\",\"exam_body\":\"City & Guilds\"},{\"name\":\"Craft in Hospitality\",\"level\":\"Certificate\",\"exam_body\":\"ICM\"},{\"name\":\"Diploma in Hospitality\",\"level\":\"Diploma\",\"exam_body\":\"ICM\"},{\"name\":\"Diploma in Food and Beverage\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Hairdressing and Beauty Therapy\",\"level\":\"Certificate\",\"exam_body\":\"City & Guilds\"},{\"name\":\"Diploma in Information Communication Technology\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Diploma in Catering and Accommodation\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Certificate in Hairdressing and Beauty Therapy\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Diploma in Business Management\",\"level\":\"Diploma\",\"exam_body\":\"internal\"}]",
+        "priorFlagged": true,
+        "verifiedValue": "[{\"name\":\"Diploma in Hairdressing\",\"level\":\"Diploma\",\"exam_body\":\"City & Guilds\"},{\"name\":\"Diploma in Beauty Therapy\",\"level\":\"Diploma\",\"exam_body\":\"City & Guilds\"},{\"name\":\"Craft in Hospitality\",\"level\":\"Certificate\",\"exam_body\":\"ICM\"},{\"name\":\"Diploma in Hospitality\",\"level\":\"Diploma\",\"exam_body\":\"ICM\"},{\"name\":\"Diploma in Food and Beverage\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Hairdressing and Beauty Therapy\",\"level\":\"Certificate\",\"exam_body\":\"City & Guilds\"},{\"name\":\"Diploma in Information Communication Technology\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Diploma in Catering and Accommodation\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Certificate in Hairdressing and Beauty Therapy\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Diploma in Business Management\",\"level\":\"Diploma\",\"exam_body\":\"internal\"}]",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "The curriculum database matches official program offerings across hairdressing, beauty, hospitality, ICT, and business management.",
+        "evidenceSnippet": "The institution offers a wide range of courses in: Hairdressing and Beauty; Hospitality and Tourism; Business and Management; Computer Applications; Fashion and Design.",
+        "sourceUrls": [
+          "https://college.rhema.co.ke/dykaan-college/"
+        ],
+        "decision": "accepted",
+        "finalValue": "[{\"name\":\"Diploma in Hairdressing\",\"level\":\"Diploma\",\"exam_body\":\"City & Guilds\"},{\"name\":\"Diploma in Beauty Therapy\",\"level\":\"Diploma\",\"exam_body\":\"City & Guilds\"},{\"name\":\"Craft in Hospitality\",\"level\":\"Certificate\",\"exam_body\":\"ICM\"},{\"name\":\"Diploma in Hospitality\",\"level\":\"Diploma\",\"exam_body\":\"ICM\"},{\"name\":\"Diploma in Food and Beverage\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Hairdressing and Beauty Therapy\",\"level\":\"Certificate\",\"exam_body\":\"City & Guilds\"},{\"name\":\"Diploma in Information Communication Technology\",\"level\":\"Diploma\",\"exam_body\":\"TVET CDACC\"},{\"name\":\"Diploma in Catering and Accommodation\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Certificate in Hairdressing and Beauty Therapy\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Diploma in Business Management\",\"level\":\"Diploma\",\"exam_body\":\"internal\"}]"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "http://dykaancollege.co.ke/",
+        "title": "dykaancollege.co.ke",
+        "sourceType": "official_site"
+      },
+      {
+        "uri": "https://college.rhema.co.ke/dykaan-college/",
+        "title": "college.rhema.co.ke",
+        "sourceType": "web_search"
+      }
+    ]
+  }
+}

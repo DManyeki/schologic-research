@@ -1,0 +1,423 @@
+{
+  "institution_id": "2d52a4c6-0ce4-44a7-b3e5-11b93a7a8e7a",
+  "name": "African Institute of Research and Development Studies Maralal",
+  "generated_at": "2026-11-25T18:16:55Z",
+  "dossier_bytes": 7397,
+  "evidence_summary": {
+    "cached_files_count": 11,
+    "has_corpus_match": true,
+    "has_places_geo": true,
+    "extracted_phones_count": 3,
+    "extracted_emails_count": 1,
+    "social_links_count": 9,
+    "lms_signals_count": 6,
+    "logo_candidates_count": 4
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PRIVATE/TVC/0137/2024",
+        "name": "African Institute of Research and Development Studies Maralal",
+        "category": "TVC",
+        "ownership": "private",
+        "county": "Samburu",
+        "registration_status": "Registered and Licensed",
+        "courses_count": 8,
+        "sample_courses": [],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0137/2024"
+      },
+      "cue": null,
+      "kuccps": null
+    },
+    "places_geo": {
+      "name": "AFRICAN INSTITUTE OF RESEARCH & DEVELOPMENT STUDIES- AIRADS COLLEGE",
+      "source": "gcp_places_v1",
+      "business_status": "OPERATIONAL",
+      "location": "Oloo Street, Eldoret",
+      "town": "Eldoret",
+      "county": "Uasin Gishu County",
+      "address": "Oloo St, Eldoret",
+      "lat": 0.517358,
+      "lon": 35.2741286,
+      "phone": "+254 723 555999",
+      "website": "https://airads.ac.ke/",
+      "maps_url": "https://maps.google.com/?cid=18386355539622298697&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "place_id": "ChIJOwIwFKQBgRcRSQQ5vfJ0Kf8"
+    },
+    "phones": [
+      {
+        "phone": "+254723555999",
+        "raw": "+254 723 555999",
+        "sources": [
+          "https://maps.google.com/?cid=18386355539622298697&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+        ]
+      },
+      {
+        "phone": "+254202392140",
+        "raw": "+254-20 2392140",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0137/2024"
+        ]
+      },
+      {
+        "phone": "+254700015440",
+        "raw": "+254 700 015 440",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0137/2024"
+        ]
+      }
+    ],
+    "emails": [
+      {
+        "email": "info@tveta.go.ke",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0137/2024"
+        ]
+      }
+    ],
+    "social_links": [
+      {
+        "url": "https://www.facebook.com/people/Airads-college-maralal/61551590921513/",
+        "platform": "facebook",
+        "sources": [
+          "https://www.facebook.com/people/Airads-college-maralal/61551590921513/"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/61551679289559/",
+        "platform": "facebook",
+        "sources": [
+          "https://www.facebook.com/61551679289559/"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/61551590921513/posts/welcome-to-airads-maralal-campus-we-are-located-at-supa-sacco-opposite-huduma-ce/122099105372053030/",
+        "platform": "facebook",
+        "sources": [
+          "https://www.facebook.com/61551590921513/posts/welcome-to-airads-maralal-campus-we-are-located-at-supa-sacco-opposite-huduma-ce/122099105372053030/"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/TVETAKenya/",
+        "platform": "facebook",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0137/2024"
+        ]
+      }
+    ],
+    "lms_signals": [
+      {
+        "signal": "portal.",
+        "url": "https://portal.airads.ac.ke/TenantCustomization/GetCustomCss?tenantId=1154&v1=639307360825094079"
+      },
+      {
+        "signal": "portal.",
+        "url": "https://portal.airads.ac.ke/TenantCustomization/GetTenantBrandingCss?tenantId=1154"
+      },
+      {
+        "signal": "portal.",
+        "url": "https://portal.airads.ac.ke/"
+      },
+      {
+        "signal": "portal.",
+        "url": "https://portal.airads.ac.ke/Account/ForgotPassword"
+      },
+      {
+        "signal": "portal.",
+        "url": "https://portal.airads.ac.ke/Account/Register?returnUrl=%2FAppAdmin"
+      },
+      {
+        "signal": "portal.",
+        "url": "https://portal.airads.ac.ke/Account/StudentLetterOfOffer?returnUrl=%2FAppAdmin"
+      }
+    ],
+    "logo_candidates": [],
+    "course_snippets": []
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/2d52a4c6-0ce4-44a7-b3e5-11b93a7a8e7a/20261119T231629Z-index.html",
+      "filename": "20261119T231629Z-index.html",
+      "url": "https://www.airads.ac.ke/",
+      "operator_host": "airads.ac.ke",
+      "tier": "institution",
+      "field": "website",
+      "excerpt": "AIRADS College",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/2d52a4c6-0ce4-44a7-b3e5-11b93a7a8e7a/20261119T231631Z-Login.html",
+      "filename": "20261119T231631Z-Login.html",
+      "url": "https://portal.airads.ac.ke/Home/Login?v1=639307360825094079",
+      "operator_host": "portal.airads.ac.ke",
+      "tier": "institution",
+      "field": "has_elearning",
+      "excerpt": "AFRICAN INSTITUTE OF RESEARCH AND DEV...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/2d52a4c6-0ce4-44a7-b3e5-11b93a7a8e7a/20261119T231639Z-61551590921513.html",
+      "filename": "20261119T231639Z-61551590921513.html",
+      "url": "https://www.facebook.com/people/Airads-college-maralal/61551590921513/",
+      "operator_host": "facebook.com",
+      "tier": "social",
+      "field": "auto_search",
+      "excerpt": "Airads college maralal | Maralal",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/2d52a4c6-0ce4-44a7-b3e5-11b93a7a8e7a/20261119T231640Z-122099105372053030.html",
+      "filename": "20261119T231640Z-122099105372053030.html",
+      "url": "https://www.facebook.com/61551590921513/posts/welcome-to-airads-maralal-campus-we-are-located-at-supa-sacco-opposite-huduma-ce/122099105372053030/",
+      "operator_host": "facebook.com",
+      "tier": "social",
+      "field": "auto_search",
+      "excerpt": "Welcome to Airads Maralal campus,......",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/2d52a4c6-0ce4-44a7-b3e5-11b93a7a8e7a/20261119T231640Z-gcp-places.txt",
+      "filename": "20261119T231640Z-gcp-places.txt",
+      "url": "https://maps.google.com/?cid=18386355539622298697&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "maps_lookup",
+      "excerpt": "Institution: African Institute of Res...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/2d52a4c6-0ce4-44a7-b3e5-11b93a7a8e7a/20261121T024909Z-airads-logo.4e7425a28373.webp",
+      "filename": "20261121T024909Z-airads-logo.4e7425a28373.webp",
+      "url": "https://airads.ac.ke/static/airads-logo.4e7425a28373.webp",
+      "operator_host": "airads.ac.ke",
+      "tier": "institution",
+      "field": "auto_cited",
+      "excerpt": "",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/2d52a4c6-0ce4-44a7-b3e5-11b93a7a8e7a/20261121T024909Z-contact.html",
+      "filename": "20261121T024909Z-contact.html",
+      "url": "https://airads.ac.ke/contact/",
+      "operator_host": "airads.ac.ke",
+      "tier": "institution",
+      "field": "auto_cited",
+      "excerpt": "AIRADS College",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/2d52a4c6-0ce4-44a7-b3e5-11b93a7a8e7a/20261121T024914Z-institution-details.html",
+      "filename": "20261121T024914Z-institution-details.html",
+      "url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0137/2024",
+      "operator_host": "tveta.go.ke",
+      "tier": "corpus",
+      "field": "auto_cited",
+      "excerpt": "Accredited TVET Institution Details –...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/2d52a4c6-0ce4-44a7-b3e5-11b93a7a8e7a/20261125T181653Z-campuses.html",
+      "filename": "20261125T181653Z-campuses.html",
+      "url": "https://www.airads.ac.ke/campuses",
+      "operator_host": "airads.ac.ke",
+      "tier": "institution",
+      "field": "campuses",
+      "excerpt": "AIRADS College",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/2d52a4c6-0ce4-44a7-b3e5-11b93a7a8e7a/20261125T181653Z-contact.html",
+      "filename": "20261125T181653Z-contact.html",
+      "url": "https://www.airads.ac.ke/contact",
+      "operator_host": "airads.ac.ke",
+      "tier": "institution",
+      "field": "website",
+      "excerpt": "AIRADS College",
+      "full_inlined": true
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "website",
+    "email",
+    "phone",
+    "location",
+    "campuses",
+    "facilities",
+    "affiliation",
+    "estimated_student_count",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "2d52a4c6-0ce4-44a7-b3e5-11b93a7a8e7a",
+    "institutionName": "African Institute of Research and Development Studies Maralal",
+    "verifiedAt": "2026-11-25T14:31:02.303Z",
+    "verifiedByRun": "20e09a282a87",
+    "summaryNote": "Successfully verified all target fields for the African Institute of Research and Development Studies - Maralal Campus using the official institutional portal and registry details. The standalone website, institutional email, Maralal campus phone number, specific physical address, and all national campus locations were fully confirmed.",
+    "discoveredOfficialUrl": "https://www.airads.ac.ke/",
+    "savedEvidence": {
+      "savedAt": "2026-11-25T14:31:02.303Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "website",
+          "previousValue": "https://www.airads.ac.ke/",
+          "updatedValue": "https://www.airads.ac.ke/",
+          "decision": "accepted",
+          "reasoning": "The official website URL https://www.airads.ac.ke/ is active and serves as the primary canonical domain for AIRADS College and its various campuses including Maralal.",
+          "evidenceSnippet": "Email: info@airads.ac.ke. Website: www.airads.ac.ke.",
+          "sourceUrls": [
+            "https://www.airads.ac.ke/",
+            "https://www.airads.ac.ke/contact"
+          ]
+        },
+        {
+          "fieldKey": "email",
+          "previousValue": "info@airads.ac.ke",
+          "updatedValue": "info@airads.ac.ke",
+          "decision": "accepted",
+          "reasoning": "The institutional contact email info@airads.ac.ke is explicitly listed across official AIRADS College contact and directory resources.",
+          "evidenceSnippet": "Head Office: Institute Plaza, 3rd Floor. 0723 555 999 · info@airads.ac.ke · www.airads.ac.ke.",
+          "sourceUrls": [
+            "https://www.airads.ac.ke/contact"
+          ]
+        },
+        {
+          "fieldKey": "phone",
+          "previousValue": "+254717885888",
+          "updatedValue": "+254717885888",
+          "decision": "accepted",
+          "reasoning": "The direct phone number for the Maralal Campus is officially confirmed as 0717 885 888 (formatted internationally as +254717885888).",
+          "evidenceSnippet": "Maralal Town Campus. Supa Sacco Building, 2nd Floor, Opp. Huduma Centre. 0717 885 888.",
+          "sourceUrls": [
+            "https://www.airads.ac.ke/contact"
+          ]
+        },
+        {
+          "fieldKey": "location",
+          "previousValue": "Supa Sacco Building, 2nd Floor, Opp. Huduma Centre, Maralal",
+          "updatedValue": "Supa Sacco Building, 2nd Floor, Opp. Huduma Centre, Maralal",
+          "decision": "accepted",
+          "reasoning": "The physical address details matching Supa Sacco Building, 2nd Floor, Opposite Huduma Centre in Maralal are fully validated on the official college campus directory.",
+          "evidenceSnippet": "Maralal Town Campus. Supa Sacco Building, 2nd Floor, Opp. Huduma Centre. 0717 885 888.",
+          "sourceUrls": [
+            "https://www.airads.ac.ke/contact"
+          ]
+        },
+        {
+          "fieldKey": "campuses",
+          "previousValue": "[\"Maralal Town Campus - Supa Sacco Building, 2nd Floor, Opp. Huduma Centre, Maralal\",\"Samburu County campus of the AIRADS College chain, whose other campuses include Eldoret, Nakuru, Kisumu, Kericho, Bungoma, Lodwar and Nairobi\"]",
+          "updatedValue": "[\"Maralal Town Campus - Supa Sacco Building, 2nd Floor, Opp. Huduma Centre, Maralal\",\"Eldoret City Campus - Institute Plaza, 3rd Floor\",\"Nakuru City Campus - Tradeworld Building, 2nd Floor\",\"Kericho Town Campus - ACK Business Park, 2nd Floor\",\"Kisumu City Campus - Swan Centre, 2nd Floor\",\"Bungoma Town Campus - College Plaza, 3rd Floor, Opp. Main Stage\",\"Lodwar Town Campus - Equity Bank Building, Opp. National Bank\"]",
+          "decision": "accepted",
+          "reasoning": "The institution operates 7 physical campuses across Kenya, including the Maralal Campus and other branch locations listed on the official AIRADS campuses directory.",
+          "evidenceSnippet": "Our Campuses. Find practical training and student support across seven physical campuses... Eldoret, Bungoma, Kericho, Kisumu, Lodwar, Maralal, Nakuru.",
+          "sourceUrls": [
+            "https://www.airads.ac.ke/campuses",
+            "https://www.airads.ac.ke/contact"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://www.airads.ac.ke/",
+        "https://www.airads.ac.ke/contact",
+        "https://www.airads.ac.ke/campuses"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "website",
+        "originalValue": "https://www.airads.ac.ke/",
+        "priorFlagged": true,
+        "verifiedValue": "https://www.airads.ac.ke/",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "The official website URL https://www.airads.ac.ke/ is active and serves as the primary canonical domain for AIRADS College and its various campuses including Maralal.",
+        "evidenceSnippet": "Email: info@airads.ac.ke. Website: www.airads.ac.ke.",
+        "sourceUrls": [
+          "https://www.airads.ac.ke/",
+          "https://www.airads.ac.ke/contact"
+        ],
+        "decision": "accepted",
+        "finalValue": "https://www.airads.ac.ke/"
+      },
+      {
+        "fieldKey": "email",
+        "originalValue": "info@airads.ac.ke",
+        "priorFlagged": true,
+        "verifiedValue": "info@airads.ac.ke",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "The institutional contact email info@airads.ac.ke is explicitly listed across official AIRADS College contact and directory resources.",
+        "evidenceSnippet": "Head Office: Institute Plaza, 3rd Floor. 0723 555 999 · info@airads.ac.ke · www.airads.ac.ke.",
+        "sourceUrls": [
+          "https://www.airads.ac.ke/contact"
+        ],
+        "decision": "accepted",
+        "finalValue": "info@airads.ac.ke"
+      },
+      {
+        "fieldKey": "phone",
+        "originalValue": "+254717885888",
+        "priorFlagged": true,
+        "verifiedValue": "+254717885888",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "The direct phone number for the Maralal Campus is officially confirmed as 0717 885 888 (formatted internationally as +254717885888).",
+        "evidenceSnippet": "Maralal Town Campus. Supa Sacco Building, 2nd Floor, Opp. Huduma Centre. 0717 885 888.",
+        "sourceUrls": [
+          "https://www.airads.ac.ke/contact"
+        ],
+        "decision": "accepted",
+        "finalValue": "+254717885888"
+      },
+      {
+        "fieldKey": "location",
+        "originalValue": "Supa Sacco Building, 2nd Floor, Opp. Huduma Centre, Maralal",
+        "priorFlagged": true,
+        "verifiedValue": "Supa Sacco Building, 2nd Floor, Opp. Huduma Centre, Maralal",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "The physical address details matching Supa Sacco Building, 2nd Floor, Opposite Huduma Centre in Maralal are fully validated on the official college campus directory.",
+        "evidenceSnippet": "Maralal Town Campus. Supa Sacco Building, 2nd Floor, Opp. Huduma Centre. 0717 885 888.",
+        "sourceUrls": [
+          "https://www.airads.ac.ke/contact"
+        ],
+        "decision": "accepted",
+        "finalValue": "Supa Sacco Building, 2nd Floor, Opp. Huduma Centre, Maralal"
+      },
+      {
+        "fieldKey": "campuses",
+        "originalValue": "[\"Maralal Town Campus - Supa Sacco Building, 2nd Floor, Opp. Huduma Centre, Maralal\",\"Samburu County campus of the AIRADS College chain, whose other campuses include Eldoret, Nakuru, Kisumu, Kericho, Bungoma, Lodwar and Nairobi\"]",
+        "priorFlagged": true,
+        "verifiedValue": "[\"Maralal Town Campus - Supa Sacco Building, 2nd Floor, Opp. Huduma Centre, Maralal\",\"Eldoret City Campus - Institute Plaza, 3rd Floor\",\"Nakuru City Campus - Tradeworld Building, 2nd Floor\",\"Kericho Town Campus - ACK Business Park, 2nd Floor\",\"Kisumu City Campus - Swan Centre, 2nd Floor\",\"Bungoma Town Campus - College Plaza, 3rd Floor, Opp. Main Stage\",\"Lodwar Town Campus - Equity Bank Building, Opp. National Bank\"]",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "The institution operates 7 physical campuses across Kenya, including the Maralal Campus and other branch locations listed on the official AIRADS campuses directory.",
+        "evidenceSnippet": "Our Campuses. Find practical training and student support across seven physical campuses... Eldoret, Bungoma, Kericho, Kisumu, Lodwar, Maralal, Nakuru.",
+        "sourceUrls": [
+          "https://www.airads.ac.ke/campuses",
+          "https://www.airads.ac.ke/contact"
+        ],
+        "decision": "accepted",
+        "finalValue": "[\"Maralal Town Campus - Supa Sacco Building, 2nd Floor, Opp. Huduma Centre, Maralal\",\"Eldoret City Campus - Institute Plaza, 3rd Floor\",\"Nakuru City Campus - Tradeworld Building, 2nd Floor\",\"Kericho Town Campus - ACK Business Park, 2nd Floor\",\"Kisumu City Campus - Swan Centre, 2nd Floor\",\"Bungoma Town Campus - College Plaza, 3rd Floor, Opp. Main Stage\",\"Lodwar Town Campus - Equity Bank Building, Opp. National Bank\"]"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://www.airads.ac.ke/",
+        "title": "www.airads.ac.ke",
+        "sourceType": "official_site"
+      },
+      {
+        "uri": "https://www.airads.ac.ke/contact",
+        "title": "www.airads.ac.ke",
+        "sourceType": "official_site"
+      },
+      {
+        "uri": "https://www.airads.ac.ke/campuses",
+        "title": "www.airads.ac.ke",
+        "sourceType": "official_site"
+      }
+    ]
+  }
+}

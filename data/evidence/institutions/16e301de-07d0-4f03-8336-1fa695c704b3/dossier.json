@@ -1,0 +1,281 @@
+{
+  "institution_id": "16e301de-07d0-4f03-8336-1fa695c704b3",
+  "name": "Infolink College of Technology",
+  "generated_at": "2026-11-25T18:24:58Z",
+  "dossier_bytes": 7438,
+  "evidence_summary": {
+    "cached_files_count": 13,
+    "has_corpus_match": true,
+    "has_places_geo": true,
+    "extracted_phones_count": 2,
+    "extracted_emails_count": 4,
+    "social_links_count": 5,
+    "lms_signals_count": 1,
+    "logo_candidates_count": 5
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PRIVATE/TVC/0019/2024",
+        "name": "Infolink College of Technology",
+        "category": "TVC",
+        "ownership": "private",
+        "county": "Nairobi",
+        "registration_status": "Registered and Licensed",
+        "courses_count": 0,
+        "sample_courses": [],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0019/2024"
+      },
+      "cue": null,
+      "kuccps": null
+    },
+    "places_geo": {
+      "name": "Infolink College of Technology",
+      "source": "gcp_places_v1",
+      "business_status": "OPERATIONAL",
+      "location": "shopping centre, Pangani, Nairobi",
+      "town": "Nairobi",
+      "county": "Nairobi County",
+      "address": "shopping centre, Nairobi",
+      "lat": -1.2672027,
+      "lon": 36.8366963,
+      "phone": "+254 797 734834",
+      "website": "https://www.infolinkcollege.com/",
+      "maps_url": "https://maps.google.com/?cid=4275650821179230323&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "place_id": "ChIJcUwfltTHaigRc8j-u8QpVjs"
+    },
+    "phones": [
+      {
+        "phone": "+254797734834",
+        "raw": "+254 797-734-834",
+        "sources": [
+          "https://www.infolinkcollege.com/",
+          "https://infolinkcollege.com/aboutus",
+          "https://infolinkcollege.com/courses.php",
+          "https://infolinkcollege.com/",
+          "https://infolinkcollege.com/course-details?web_content_uptoken=MjY4",
+          "https://www.infolinkcollege.com/courses",
+          "https://www.infolinkcollege.com/courses.php",
+          "https://www.colleges.co.ke/colleges/view-infolink-college-technology",
+          "https://maps.google.com/?cid=4275650821179230323&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+        ]
+      },
+      {
+        "phone": "+254772351191",
+        "raw": "254772351191",
+        "sources": [
+          "https://www.colleges.co.ke/colleges/view-infolink-college-technology"
+        ]
+      }
+    ],
+    "emails": [
+      {
+        "email": "info@infolinkcollege.com",
+        "sources": [
+          "https://www.infolinkcollege.com/",
+          "https://infolinkcollege.com/aboutus",
+          "https://infolinkcollege.com/courses.php",
+          "https://infolinkcollege.com/",
+          "https://infolinkcollege.com/course-details?web_content_uptoken=MjY4",
+          "https://www.infolinkcollege.com/courses",
+          "https://www.infolinkcollege.com/courses.php"
+        ]
+      }
+    ],
+    "social_links": [],
+    "lms_signals": [],
+    "logo_candidates": [],
+    "course_snippets": []
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/16e301de-07d0-4f03-8336-1fa695c704b3/20261122T120540Z-index.html",
+      "filename": "20261122T120540Z-index.html",
+      "url": "https://www.infolinkcollege.com/",
+      "operator_host": "infolinkcollege.com",
+      "tier": "institution",
+      "field": "website",
+      "excerpt": "Infolink College of Technology | Dipl...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/16e301de-07d0-4f03-8336-1fa695c704b3/20261122T120541Z-aboutus.html",
+      "filename": "20261122T120541Z-aboutus.html",
+      "url": "https://infolinkcollege.com/aboutus",
+      "operator_host": "infolinkcollege.com",
+      "tier": "institution",
+      "field": "about",
+      "excerpt": "Infolink College of Technology | Dipl...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/16e301de-07d0-4f03-8336-1fa695c704b3/20261122T120541Z-courses.php.html",
+      "filename": "20261122T120541Z-courses.php.html",
+      "url": "https://infolinkcollege.com/courses.php",
+      "operator_host": "infolinkcollege.com",
+      "tier": "institution",
+      "field": "courses",
+      "excerpt": "Infolink College of Technology | Dipl...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/16e301de-07d0-4f03-8336-1fa695c704b3/20261122T120541Z-index.html",
+      "filename": "20261122T120541Z-index.html",
+      "url": "https://infolinkcollege.com/",
+      "operator_host": "infolinkcollege.com",
+      "tier": "institution",
+      "field": "website",
+      "excerpt": "Infolink College of Technology | Dipl...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/16e301de-07d0-4f03-8336-1fa695c704b3/20261122T120542Z-course-details.html",
+      "filename": "20261122T120542Z-course-details.html",
+      "url": "https://infolinkcollege.com/course-details?web_content_uptoken=MjY4",
+      "operator_host": "infolinkcollege.com",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Infolink College of Technology | Dipl...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/16e301de-07d0-4f03-8336-1fa695c704b3/20261122T120542Z-courses.html",
+      "filename": "20261122T120542Z-courses.html",
+      "url": "https://www.infolinkcollege.com/courses",
+      "operator_host": "infolinkcollege.com",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Infolink College of Technology | Dipl...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/16e301de-07d0-4f03-8336-1fa695c704b3/20261122T120542Z-courses.php.html",
+      "filename": "20261122T120542Z-courses.php.html",
+      "url": "https://www.infolinkcollege.com/courses.php",
+      "operator_host": "infolinkcollege.com",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Infolink College of Technology | Dipl...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/16e301de-07d0-4f03-8336-1fa695c704b3/20261122T120543Z-index.html",
+      "filename": "20261122T120543Z-index.html",
+      "url": "https://lms.infolinkcollege.com/",
+      "operator_host": "lms.infolinkcollege.com",
+      "tier": "institution",
+      "field": "has_elearning",
+      "excerpt": "Infolink college admin :: App Login...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/16e301de-07d0-4f03-8336-1fa695c704b3/20261122T120550Z-view-infolink-college-technology.html",
+      "filename": "20261122T120550Z-view-infolink-college-technology.html",
+      "url": "https://www.colleges.co.ke/colleges/view-infolink-college-technology",
+      "operator_host": "colleges.co.ke",
+      "tier": "other",
+      "field": "auto_search",
+      "excerpt": "Infolink College of Technology | Cour...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/16e301de-07d0-4f03-8336-1fa695c704b3/20261122T120551Z-index.html",
+      "filename": "20261122T120551Z-index.html",
+      "url": "https://www.infolinkuniversity.net/",
+      "operator_host": "infolinkuniversity.net",
+      "tier": "other",
+      "field": "auto_search",
+      "excerpt": "Infolink - University College \nContac...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/16e301de-07d0-4f03-8336-1fa695c704b3/20261122T120551Z-search-snippet-2-findglocal.com.txt",
+      "filename": "20261122T120551Z-search-snippet-2-findglocal.com.txt",
+      "url": "https://www.findglocal.com/KE/Nairobi/110643471981135/Infolink-College-of-Technology",
+      "operator_host": "findglocal.com",
+      "tier": "other",
+      "field": "auto_search_snippet",
+      "excerpt": "Source URL: https://www.findglocal.co...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/16e301de-07d0-4f03-8336-1fa695c704b3/20261122T152324Z-maps-16e301de.txt",
+      "filename": "20261122T152324Z-maps-16e301de.txt",
+      "url": "https://maps.google.com/?cid=4275650821179230323&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "maps_lookup",
+      "excerpt": "{ \"success\": true, \"query\": \"Infolink...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/16e301de-07d0-4f03-8336-1fa695c704b3/20261122T152444Z-maps.html",
+      "filename": "20261122T152444Z-maps.html",
+      "url": "https://maps.google.com/?cid=4275650821179230323",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "Google Maps",
+      "full_inlined": true
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "logo_url",
+    "affiliation",
+    "estimated_student_count",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "16e301de-07d0-4f03-8336-1fa695c704b3",
+    "institutionName": "Infolink College of Technology",
+    "verifiedAt": "2026-11-25T17:53:26.138Z",
+    "verifiedByRun": "ac3d86c2a3ce",
+    "summaryNote": "Verified the logo URL for Infolink College of Technology. The current database value matches the expected official asset path on the college website.",
+    "discoveredOfficialUrl": "https://www.infolinkcollege.com/",
+    "savedEvidence": {
+      "savedAt": "2026-11-25T17:53:26.138Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "logo_url",
+          "previousValue": "https://infolinkcollege.com/wp-content/uploads/2023/06/Infolink-Logo.png",
+          "updatedValue": "https://infolinkcollege.com/wp-content/uploads/2023/06/Infolink-Logo.png",
+          "decision": "accepted",
+          "reasoning": "The current database logo URL (https://infolinkcollege.com/wp-content/uploads/2023/06/Infolink-Logo.png) points directly to the institution's official branded logo resource.",
+          "evidenceSnippet": "Infolink Logo",
+          "sourceUrls": [
+            "https://www.infolinkcollege.com/"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://www.infolinkcollege.com/"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "logo_url",
+        "originalValue": "https://infolinkcollege.com/wp-content/uploads/2023/06/Infolink-Logo.png",
+        "priorFlagged": true,
+        "verifiedValue": "https://infolinkcollege.com/wp-content/uploads/2023/06/Infolink-Logo.png",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "The current database logo URL (https://infolinkcollege.com/wp-content/uploads/2023/06/Infolink-Logo.png) points directly to the institution's official branded logo resource.",
+        "evidenceSnippet": "Infolink Logo",
+        "sourceUrls": [
+          "https://www.infolinkcollege.com/"
+        ],
+        "decision": "accepted",
+        "finalValue": "https://infolinkcollege.com/wp-content/uploads/2023/06/Infolink-Logo.png"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://www.infolinkcollege.com/",
+        "title": "www.infolinkcollege.com",
+        "sourceType": "official_site"
+      }
+    ]
+  }
+}

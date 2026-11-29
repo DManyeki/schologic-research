@@ -1,0 +1,348 @@
+{
+  "institution_id": "1caed507-cae5-464e-b0a0-7cee97290a6b",
+  "name": "Annicks for Kenya Tailoring College",
+  "generated_at": "2026-11-25T18:17:34Z",
+  "dossier_bytes": 7408,
+  "evidence_summary": {
+    "cached_files_count": 4,
+    "has_corpus_match": true,
+    "has_places_geo": true,
+    "extracted_phones_count": 728,
+    "extracted_emails_count": 1809,
+    "social_links_count": 6,
+    "lms_signals_count": 1,
+    "logo_candidates_count": 5
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PRIVATE/TVC/0037/2018",
+        "name": "ANNICKS FOR KENYA TAILORING COLLEGE",
+        "category": "TVC",
+        "ownership": "private",
+        "county": "Kwale",
+        "registration_status": "Registered and Licensed",
+        "courses_count": 2,
+        "sample_courses": [],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0037/2018"
+      },
+      "cue": null,
+      "kuccps": null
+    },
+    "places_geo": {
+      "name": "Annick For Kenya Tailoring College",
+      "source": "gcp_places_v1",
+      "business_status": "OPERATIONAL",
+      "location": "Mwabungo",
+      "town": "Mwabungo",
+      "county": "Kwale County",
+      "address": "Unnamed Road, Mwabungo",
+      "lat": -4.3599343,
+      "lon": 39.5292923,
+      "phone": "",
+      "website": "",
+      "maps_url": "https://maps.google.com/?cid=12710707194372908150&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "place_id": "ChIJ-xqOGJJPQBgRdmSZXNmAZbA"
+    },
+    "phones": [
+      {
+        "phone": "+254112724366",
+        "raw": "+254112724366",
+        "sources": [
+          "https://teacher.co.ke/annicks-for-kenya-tailoring-college-courses-and-contacts-2021-update/"
+        ]
+      },
+      {
+        "phone": "+254726839734",
+        "raw": "0726839734",
+        "sources": [
+          "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html"
+        ]
+      },
+      {
+        "phone": "+254736231198",
+        "raw": "0736-231198",
+        "sources": [
+          "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html"
+        ]
+      },
+      {
+        "phone": "+254111819000",
+        "raw": "0111819000",
+        "sources": [
+          "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html"
+        ]
+      },
+      {
+        "phone": "+254702373754",
+        "raw": "0702373754",
+        "sources": [
+          "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html"
+        ]
+      },
+      {
+        "phone": "+254721871472",
+        "raw": "0721871472",
+        "sources": [
+          "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html"
+        ]
+      },
+      {
+        "phone": "+254723743735",
+        "raw": "0723743735",
+        "sources": [
+          "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html"
+        ]
+      },
+      {
+        "phone": "+254101172217",
+        "raw": "0101172217",
+        "sources": [
+          "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html"
+        ]
+      },
+      {
+        "phone": "+254727402377",
+        "raw": "0727402377",
+        "sources": [
+          "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html"
+        ]
+      },
+      {
+        "phone": "+254682230069",
+        "raw": "068-2230069",
+        "sources": [
+          "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html"
+        ]
+      },
+      {
+        "phone": "+254721606888",
+        "raw": "0721606888",
+        "sources": [
+          "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html"
+        ]
+      },
+      {
+        "phone": "+254725815060",
+        "raw": "0725815060",
+        "sources": [
+          "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html"
+        ]
+      },
+      {
+        "phone": "+254720248980",
+        "raw": "0720248980",
+        "sources": [
+          "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html"
+        ]
+      },
+      {
+        "phone": "+25420253745",
+        "raw": "020253745",
+        "sources": [
+          "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html"
+        ]
+      },
+      {
+        "phone": "+254724406799",
+        "raw": "0724406799",
+        "sources": [
+          "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html"
+        ]
+      },
+      {
+        "phone": "+254718901429",
+        "raw": "0718901429",
+        "sources": [
+          "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html"
+        ]
+      },
+      {
+        "phone": "+254773710901",
+        "raw": "0773710901",
+        "sources": [
+          "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html"
+        ]
+      },
+      {
+        "phone": "+254720180011",
+        "raw": "0720180011",
+        "sources": [
+          "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html"
+        ]
+      },
+      {
+        "phone": "+254775180011",
+        "raw": "0775180011",
+        "sources": [
+          "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html"
+        ]
+      },
+      {
+        "phone": "+254202026362",
+        "raw": "0202026362",
+        "sources": [
+          "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html"
+        ]
+      },
+      {
+        "phone": "+254725278027",
+        "raw": "0725278027",
+        "sources": [
+          "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html"
+        ]
+      },
+      {
+        "phone": "+254721319233",
+        "raw": "0721319233",
+        "sources": [
+          "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html"
+        ]
+      },
+      {
+        "phone": "+254723058164",
+        "raw": "0723058164",
+        "sources": [
+          "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html"
+        ]
+      },
+      {
+        "phone": "+254700746828",
+        "raw": "0700746828",
+        "sources": [
+          "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html"
+        ]
+      },
+      {
+        "phone": "+254786757809",
+        "raw": "0786757809",
+        "sources": [
+          "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html"
+        ]
+      },
+      {
+        "phone": "+254722455559",
+        "raw": "0722 455 559",
+        "sources": [
+          "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html"
+        ]
+      },
+      {
+        "phone": "+254206993000",
+        "raw": "0206993000",
+        "sources": [
+          "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html"
+        ]
+      }
+    ],
+    "emails": [],
+    "social_links": [],
+    "lms_signals": [],
+    "logo_candidates": [],
+    "course_snippets": []
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/1caed507-cae5-464e-b0a0-7cee97290a6b/20261122T121338Z-gcp-places.txt",
+      "filename": "20261122T121338Z-gcp-places.txt",
+      "url": "https://maps.google.com/?cid=12710707194372908150&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "maps_lookup",
+      "excerpt": "Institution: Annicks for Kenya Tailor...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1caed507-cae5-464e-b0a0-7cee97290a6b/20261122T162656Z-rendered-1caed507-teacher.co.ke.md",
+      "filename": "20261122T162656Z-rendered-1caed507-teacher.co.ke.md",
+      "url": "https://teacher.co.ke/annicks-for-kenya-tailoring-college-courses-and-contacts-2021-update/",
+      "operator_host": "tveta.go.ke",
+      "tier": "other",
+      "field": "scraped_rendered",
+      "excerpt": "Source URL (scraped): https://teacher...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1caed507-cae5-464e-b0a0-7cee97290a6b/20261122T162750Z-annicks-for-kenya-tailoring-college-courses-and-contacts-2021-update.html",
+      "filename": "20261122T162750Z-annicks-for-kenya-tailoring-college-courses-and-contacts-2021-update.html",
+      "url": "https://teacher.co.ke/annicks-for-kenya-tailoring-college-courses-and-contacts-2021-update/",
+      "operator_host": "tveta.go.ke",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "Annicks For Kenya Tailoring College C...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1caed507-cae5-464e-b0a0-7cee97290a6b/20261122T162751Z-contacts-of-kenyan-colleges_16.html",
+      "filename": "20261122T162751Z-contacts-of-kenyan-colleges_16.html",
+      "url": "https://www.davidodigitalsolutions.com/2022/12/contacts-of-kenyan-colleges_16.html",
+      "operator_host": "davidodigitalsolutions.com",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "Contacts of Kenyan Colleges \nDavido D...",
+      "full_inlined": false
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "has_distance_learning",
+    "website",
+    "logo_url",
+    "facilities",
+    "affiliation",
+    "estimated_student_count",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "1caed507-cae5-464e-b0a0-7cee97290a6b",
+    "institutionName": "Annicks for Kenya Tailoring College",
+    "verifiedAt": "2026-11-25T14:43:00.411Z",
+    "verifiedByRun": "dd63b0287c35",
+    "summaryNote": "Investigated Annicks for Kenya Tailoring College, a private TVC in Kwale County, Kenya. Verified that the institution focuses exclusively on hands-on physical vocational training (specifically NITA Trade Test and related artisanal courses), with no distance learning or ODeL programs offered or published.",
+    "discoveredOfficialUrl": "",
+    "savedEvidence": {
+      "savedAt": "2026-11-25T14:43:00.411Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "has_distance_learning",
+          "previousValue": "[\"none\",\"No ODeL or distance-learning provision is published for this college on any fetched source.\"]",
+          "updatedValue": "[\"none\",\"No ODeL or distance-learning provision is published for this college on any fetched source.\"]",
+          "decision": "accepted",
+          "reasoning": "Annicks for Kenya Tailoring College is a practical, physical vocational training institution offering on-site artisanal courses like tailoring and dressmaking under NITA, with no e-learning, distance education, or ODeL programs.",
+          "evidenceSnippet": "Annicks for Kenya Tailoring College is a technical and vocational education and training institution located in Mwabungu, Kwale County, Kenya. The college specializes in providing practical skills training in tailoring and garment construction...",
+          "sourceUrls": [
+            "https://www.tvetmap.com/tvet/kenya/kwale/mwabungu/annicks-for-kenya-tailoring-college/"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://www.tvetmap.com/tvet/kenya/kwale/mwabungu/annicks-for-kenya-tailoring-college/"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "has_distance_learning",
+        "originalValue": "[\"none\",\"No ODeL or distance-learning provision is published for this college on any fetched source.\"]",
+        "priorFlagged": true,
+        "verifiedValue": "[\"none\",\"No ODeL or distance-learning provision is published for this college on any fetched source.\"]",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "Annicks for Kenya Tailoring College is a practical, physical vocational training institution offering on-site artisanal courses like tailoring and dressmaking under NITA, with no e-learning, distance education, or ODeL programs.",
+        "evidenceSnippet": "Annicks for Kenya Tailoring College is a technical and vocational education and training institution located in Mwabungu, Kwale County, Kenya. The college specializes in providing practical skills training in tailoring and garment construction...",
+        "sourceUrls": [
+          "https://www.tvetmap.com/tvet/kenya/kwale/mwabungu/annicks-for-kenya-tailoring-college/"
+        ],
+        "decision": "accepted",
+        "finalValue": "[\"none\",\"No ODeL or distance-learning provision is published for this college on any fetched source.\"]"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://www.tvetmap.com/tvet/kenya/kwale/mwabungu/annicks-for-kenya-tailoring-college/",
+        "title": "www.tvetmap.com",
+        "sourceType": "web_search"
+      }
+    ]
+  }
+}

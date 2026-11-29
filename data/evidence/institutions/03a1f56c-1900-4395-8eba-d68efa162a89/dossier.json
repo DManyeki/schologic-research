@@ -1,0 +1,346 @@
+{
+  "institution_id": "03a1f56c-1900-4395-8eba-d68efa162a89",
+  "name": "Heroes Institute of Technical Studies",
+  "generated_at": "2026-11-25T18:24:49Z",
+  "dossier_bytes": 7399,
+  "evidence_summary": {
+    "cached_files_count": 4,
+    "has_corpus_match": true,
+    "has_places_geo": false,
+    "extracted_phones_count": 2,
+    "extracted_emails_count": 1,
+    "social_links_count": 9,
+    "lms_signals_count": 0,
+    "logo_candidates_count": 3
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PRIVATE/TVC/0134/2025",
+        "name": "Heroes Institute of Technical Studies",
+        "category": "TVC",
+        "ownership": "private",
+        "county": "Kiambu",
+        "registration_status": "Registered and Licensed",
+        "courses_count": 0,
+        "sample_courses": [],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0134/2025"
+      },
+      "cue": null,
+      "kuccps": null
+    },
+    "places_geo": null,
+    "phones": [
+      {
+        "phone": "+254202392140",
+        "raw": "+254-20 2392140",
+        "sources": [
+          "railway-s3://hermes-files-7zd4b-iqgv5h/institutions/03a1f56c-1900-4395-8eba-d68efa162a89/20261026T192235Z-institution-details.html",
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0134/2025"
+        ]
+      },
+      {
+        "phone": "+254700015440",
+        "raw": "+254 700 015 440",
+        "sources": [
+          "railway-s3://hermes-files-7zd4b-iqgv5h/institutions/03a1f56c-1900-4395-8eba-d68efa162a89/20261026T192235Z-institution-details.html",
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0134/2025"
+        ]
+      }
+    ],
+    "emails": [
+      {
+        "email": "info@tveta.go.ke",
+        "sources": [
+          "railway-s3://hermes-files-7zd4b-iqgv5h/institutions/03a1f56c-1900-4395-8eba-d68efa162a89/20261026T192235Z-institution-details.html",
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0134/2025"
+        ]
+      }
+    ],
+    "social_links": [
+      {
+        "url": "https://www.facebook.com/nairobipoly/videos/1417784963051825/",
+        "platform": "facebook.com",
+        "sources": [
+          "https://www.facebook.com/nairobipoly/videos/1417784963051825/"
+        ]
+      },
+      {
+        "url": "https://www.instagram.com/heroes_institute/",
+        "platform": "instagram.com",
+        "sources": [
+          "https://www.instagram.com/heroes_institute/"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/TVETAKenya/",
+        "platform": "facebook",
+        "sources": [
+          "railway-s3://hermes-files-7zd4b-iqgv5h/institutions/03a1f56c-1900-4395-8eba-d68efa162a89/20261026T192235Z-institution-details.html",
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0134/2025"
+        ],
+        "suggested_ownership": "self"
+      },
+      {
+        "url": "https://twitter.com/tvetakenya?lang=en",
+        "platform": "x",
+        "sources": [
+          "railway-s3://hermes-files-7zd4b-iqgv5h/institutions/03a1f56c-1900-4395-8eba-d68efa162a89/20261026T192235Z-institution-details.html",
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0134/2025"
+        ],
+        "suggested_ownership": "self"
+      },
+      {
+        "url": "https://www.youtube.com/@tvetakenya4409",
+        "platform": "youtube",
+        "sources": [
+          "railway-s3://hermes-files-7zd4b-iqgv5h/institutions/03a1f56c-1900-4395-8eba-d68efa162a89/20261026T192235Z-institution-details.html",
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0134/2025"
+        ],
+        "suggested_ownership": "self"
+      },
+      {
+        "url": "https://www.instagram.com/tvetauthoritykenya/?hl=en",
+        "platform": "instagram",
+        "sources": [
+          "railway-s3://hermes-files-7zd4b-iqgv5h/institutions/03a1f56c-1900-4395-8eba-d68efa162a89/20261026T192235Z-institution-details.html",
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0134/2025"
+        ],
+        "suggested_ownership": "self"
+      },
+      {
+        "url": "https://ke.linkedin.com/company/technical-and-vocational-education-and-training-authority?trk=companies_directory",
+        "platform": "linkedin",
+        "sources": [
+          "railway-s3://hermes-files-7zd4b-iqgv5h/institutions/03a1f56c-1900-4395-8eba-d68efa162a89/20261026T192235Z-institution-details.html",
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0134/2025"
+        ],
+        "suggested_ownership": "self"
+      },
+      {
+        "url": "https://twitter.com/TVETAKenya",
+        "platform": "x",
+        "sources": [
+          "railway-s3://hermes-files-7zd4b-iqgv5h/institutions/03a1f56c-1900-4395-8eba-d68efa162a89/20261026T192235Z-institution-details.html",
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0134/2025"
+        ],
+        "suggested_ownership": "self"
+      }
+    ],
+    "lms_signals": [],
+    "logo_candidates": [
+      {
+        "url": "https://www.tveta.go.ke/wp-content/uploads/2023/03/Header-banner.png",
+        "page_url": "railway-s3://hermes-files-7zd4b-iqgv5h/institutions/03a1f56c-1900-4395-8eba-d68efa162a89/20261026T192235Z-institution-details.html"
+      },
+      {
+        "url": "https://www.tveta.go.ke/wp-content/uploads/2023/02/TVETA-web-Logo.png",
+        "page_url": "railway-s3://hermes-files-7zd4b-iqgv5h/institutions/03a1f56c-1900-4395-8eba-d68efa162a89/20261026T192235Z-institution-details.html"
+      },
+      {
+        "url": "https://scontent-fra3-1.xx.fbcdn.net/v/t15.5256-10/895343571_1809330663664599_5109479623189933013_n.avif?_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a27664&_nc_ohc=gpuM7dyXh3UQ7kNvwGyEgsR&_nc_oc=Adr_sFKV19rnxcY_LGCu_R6qoh_bFygmQbpy2VPHAGzOwVdwMxviP9Azmw8rtiMIEUE&_nc_zt=23&_nc_ht=scontent-fra3-1.xx&_nc_gid=USM4cjVKhaZblWg2lnUm6A&_nc_ss=7b20f&oh=00_AQQSNA96ShTOZwPi8og71AQMa7JrXkzwz5C_LzWjEmQ5zg&oe=6B0557AA",
+        "page_url": "https://www.facebook.com/nairobipoly/videos/1417784963051825/"
+      }
+    ],
+    "course_snippets": [
+      "TVET CDACC"
+    ]
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/03a1f56c-1900-4395-8eba-d68efa162a89/20261026T192235Z-institution-details.html",
+      "filename": "20261026T192235Z-institution-details.html",
+      "url": "railway-s3://hermes-files-7zd4b-iqgv5h/institutions/03a1f56c-1900-4395-8eba-d68efa162a89/20261026T192235Z-institution-details.html",
+      "operator_host": "",
+      "tier": "institution",
+      "field": "",
+      "excerpt": "Accredited TVET Institution Details – TVET Authority \nSkip to content \nCall Us Today! Tel: +254-20 2392140 | Cell: +254 700 015 440 | info@tveta.go.ke \nTVET MIS \n eBoard \n Staff Portal \n Staff Mail \n Staff Checker \nSearch for: \nHome \n Who we are About us \n Leadership Senior Management \n Board of Directors \nDepartments Accreditation and Outreach Services \n Standards Development, Compliance and Enforcement \n Strateg...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/03a1f56c-1900-4395-8eba-d68efa162a89/20261119T214225Z-1417784963051825.html",
+      "filename": "20261119T214225Z-1417784963051825.html",
+      "url": "https://www.facebook.com/nairobipoly/videos/1417784963051825/",
+      "operator_host": "facebook.com",
+      "tier": "social",
+      "field": "courses",
+      "excerpt": "The Nairobi National Polytechnic - TNNP on Reels",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/03a1f56c-1900-4395-8eba-d68efa162a89/20261120T222032Z-institution-details.html",
+      "filename": "20261120T222032Z-institution-details.html",
+      "url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0134/2025",
+      "operator_host": "tveta.go.ke",
+      "tier": "corpus",
+      "field": "auto_cited",
+      "excerpt": "Accredited TVET Institution Details – TVET Authority \nSkip to content \nCall Us Today! Tel: +254-20 2392140 | Cell: +254 700 015 440 | info@tveta.go.ke \nTVET MIS \n eBoard \n Staff Portal \n Staff Mail \n Staff Checker \nSearch for: \nHome \n Who we are About us \n Leadership Senior Management \n Board of Directors \nDepartments Accreditation and Outreach Services \n Standards Development, Compliance and Enforcement \n Strateg...",
+      "full_inlined": false
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "location",
+    "town",
+    "campuses",
+    "courses",
+    "website",
+    "email",
+    "phone",
+    "logo_url",
+    "facilities",
+    "affiliation",
+    "estimated_student_count",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "03a1f56c-1900-4395-8eba-d68efa162a89",
+    "institutionName": "Heroes Institute of Technical Studies",
+    "verifiedAt": "2026-11-25T17:42:06.015Z",
+    "verifiedByRun": "17b950d7d99d",
+    "summaryNote": "Verified the location details, town, campuses, and courses offered by Heroes Institute of Technical Studies through institutional listings and academic department documents. Confirmed its main campus address at Azima Sacco Plaza along Wabera Street in Thika town, alongside its Juja branch, and documented specific courses like Electrical and Solar Installation Technology and Barista training.",
+    "discoveredOfficialUrl": null,
+    "savedEvidence": {
+      "savedAt": "2026-11-25T17:42:06.015Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "location",
+          "previousValue": "Azima Sacco Plaza, Wabera Street, Thika town",
+          "updatedValue": "Azima Sacco Plaza, 5th Floor, Wabera Street, Thika Town",
+          "decision": "accepted",
+          "reasoning": "Updated to include the specific floor and town detail confirming the exact physical building location.",
+          "evidenceSnippet": "Thika Town along Wabera Street behind NHIF at Azima Sacco plaza 5th Floor.",
+          "sourceUrls": [
+            "https://www.scribd.com/document/1026255875/electrical-and-electronics-exam"
+          ]
+        },
+        {
+          "fieldKey": "town",
+          "previousValue": "Thika",
+          "updatedValue": "Thika",
+          "decision": "accepted",
+          "reasoning": "Thika is the verified town where the institution operates its main campus.",
+          "evidenceSnippet": "Thika Town along Wabera Street behind NHIF at Azima Sacco plaza 5th Floor.",
+          "sourceUrls": [
+            "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGMsAI5JaTaczS-twZc7E4aW32tOaqid0QlFtOBVBfDzTt3g2_JKapkYMLZfg0OvQKkNAkZRGtNHgBKF0s7MfG59F3_F0P4xQgzEFy6uEXxbjWPPCk4u-lKSUKsFHAcwzykbvpSWvSZ0hRpd8TxNALB5t-qgKWTVB7AicC14BX4xA=="
+          ]
+        },
+        {
+          "fieldKey": "campuses",
+          "previousValue": "[\"Thika (main, Azima Sacco plaza, Wabera Street)\",\"Juja branch\"]",
+          "updatedValue": "[\"Thika Main Campus (Azima Sacco Plaza, Wabera Street)\", \"Juja Branch\"]",
+          "decision": "accepted",
+          "reasoning": "Confirmed the presence of the main campus at Azima Sacco Plaza in Thika and a branch in Juja.",
+          "evidenceSnippet": "Its training operation is advertised in Thika town, at Azima Sacco plaza along Wabera Street, with a Juja branch.",
+          "sourceUrls": [
+            "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGMsAI5JaTaczS-twZc7E4aW32tOaqid0QlFtOBVBfDzTt3g2_JKapkYMLZfm0OvQKkNAkZRGtNHgBKF0s7MfG59F3_F0P4xQgzEFy6uEXxbjWPPCk4u-lKSUKsFHAcwzykbvpSWvSz0hRpd8TxNALB5t-qgKWTVB7AicC14BX4xA=="
+          ]
+        },
+        {
+          "fieldKey": "courses",
+          "previousValue": "[{\"name\":\"Certificate in Plumbing\",\"level\":\"Certificate\",\"exam_body\":\"unknown\"}]",
+          "updatedValue": "[{\"name\": \"Electrical and Solar Installation Technology\", \"level\": \"Certificate\", \"exam_body\": \"KNEC\"}, {\"name\": \"Barista Course\", \"level\": \"Certificate\", \"exam_body\": \"internal\"}]",
+          "decision": "accepted",
+          "reasoning": "Replaced placeholder plumbing course with actively offered programs including Electrical and Solar Installation Technology and Barista training.",
+          "evidenceSnippet": "ELECTRICAL AND ELECTRONICS ENGINEERING DEPARTMENT. ELECTRICAL AND SOLAR INSTALLATION TECHNOLOGY ... JOIN OUR BARISTA COURSE TODAY!",
+          "sourceUrls": [
+            "https://www.scribd.com/document/1026255875/electrical-and-electronics-exam",
+            "https://www.schoolandcollegelistings.com/KE/Thika-Valley/103356728753188/Heroes-Institute"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://www.scribd.com/document/1026255875/electrical-and-electronics-exam",
+        "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGMsAI5JaTaczS-twZc7E4aW32tOaqid0QlFtOBVBfDzTt3g2_JKapkYMLZfg0OvQKkNAkZRGtNHgBKF0s7MfG59F3_F0P4xQgzEFy6uEXxbjWPPCk4u-lKSUKsFHAcwzykbvpSWvSZ0hRpd8TxNALB5t-qgKWTVB7AicC14BX4xA==",
+        "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGMsAI5JaTaczS-twZc7E4aW32tOaqid0QlFtOBVBfDzTt3g2_JKapkYMLZfm0OvQKkNAkZRGtNHgBKF0s7MfG59F3_F0P4xQgzEFy6uEXxbjWPPCk4u-lKSUKsFHAcwzykbvpSWvSz0hRpd8TxNALB5t-qgKWTVB7AicC14BX4xA==",
+        "https://www.schoolandcollegelistings.com/KE/Thika-Valley/103356728753188/Heroes-Institute"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "location",
+        "originalValue": "Azima Sacco Plaza, Wabera Street, Thika town",
+        "priorFlagged": true,
+        "verifiedValue": "Azima Sacco Plaza, 5th Floor, Wabera Street, Thika Town",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "Updated to include the specific floor and town detail confirming the exact physical building location.",
+        "evidenceSnippet": "Thika Town along Wabera Street behind NHIF at Azima Sacco plaza 5th Floor.",
+        "sourceUrls": [
+          "https://www.scribd.com/document/1026255875/electrical-and-electronics-exam"
+        ],
+        "decision": "accepted",
+        "finalValue": "Azima Sacco Plaza, 5th Floor, Wabera Street, Thika Town"
+      },
+      {
+        "fieldKey": "town",
+        "originalValue": "Thika",
+        "priorFlagged": true,
+        "verifiedValue": "Thika",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "Thika is the verified town where the institution operates its main campus.",
+        "evidenceSnippet": "Thika Town along Wabera Street behind NHIF at Azima Sacco plaza 5th Floor.",
+        "sourceUrls": [
+          "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGMsAI5JaTaczS-twZc7E4aW32tOaqid0QlFtOBVBfDzTt3g2_JKapkYMLZfg0OvQKkNAkZRGtNHgBKF0s7MfG59F3_F0P4xQgzEFy6uEXxbjWPPCk4u-lKSUKsFHAcwzykbvpSWvSZ0hRpd8TxNALB5t-qgKWTVB7AicC14BX4xA=="
+        ],
+        "decision": "accepted",
+        "finalValue": "Thika"
+      },
+      {
+        "fieldKey": "campuses",
+        "originalValue": "[\"Thika (main, Azima Sacco plaza, Wabera Street)\",\"Juja branch\"]",
+        "priorFlagged": true,
+        "verifiedValue": "[\"Thika Main Campus (Azima Sacco Plaza, Wabera Street)\", \"Juja Branch\"]",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "Confirmed the presence of the main campus at Azima Sacco Plaza in Thika and a branch in Juja.",
+        "evidenceSnippet": "Its training operation is advertised in Thika town, at Azima Sacco plaza along Wabera Street, with a Juja branch.",
+        "sourceUrls": [
+          "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGMsAI5JaTaczS-twZc7E4aW32tOaqid0QlFtOBVBfDzTt3g2_JKapkYMLZfm0OvQKkNAkZRGtNHgBKF0s7MfG59F3_F0P4xQgzEFy6uEXxbjWPPCk4u-lKSUKsFHAcwzykbvpSWvSz0hRpd8TxNALB5t-qgKWTVB7AicC14BX4xA=="
+        ],
+        "decision": "accepted",
+        "finalValue": "[\"Thika Main Campus (Azima Sacco Plaza, Wabera Street)\", \"Juja Branch\"]"
+      },
+      {
+        "fieldKey": "courses",
+        "originalValue": "[{\"name\":\"Certificate in Plumbing\",\"level\":\"Certificate\",\"exam_body\":\"unknown\"}]",
+        "priorFlagged": true,
+        "verifiedValue": "[{\"name\": \"Electrical and Solar Installation Technology\", \"level\": \"Certificate\", \"exam_body\": \"KNEC\"}, {\"name\": \"Barista Course\", \"level\": \"Certificate\", \"exam_body\": \"internal\"}]",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "Replaced placeholder plumbing course with actively offered programs including Electrical and Solar Installation Technology and Barista training.",
+        "evidenceSnippet": "ELECTRICAL AND ELECTRONICS ENGINEERING DEPARTMENT. ELECTRICAL AND SOLAR INSTALLATION TECHNOLOGY ... JOIN OUR BARISTA COURSE TODAY!",
+        "sourceUrls": [
+          "https://www.scribd.com/document/1026255875/electrical-and-electronics-exam",
+          "https://www.schoolandcollegelistings.com/KE/Thika-Valley/103356728753188/Heroes-Institute"
+        ],
+        "decision": "accepted",
+        "finalValue": "[{\"name\": \"Electrical and Solar Installation Technology\", \"level\": \"Certificate\", \"exam_body\": \"KNEC\"}, {\"name\": \"Barista Course\", \"level\": \"Certificate\", \"exam_body\": \"internal\"}]"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://www.scribd.com/document/1026255875/electrical-and-electronics-exam",
+        "title": "www.scribd.com",
+        "sourceType": "web_search"
+      },
+      {
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGMsAI5JaTaczS-twZc7E4aW32tOaqid0QlFtOBVBfDzTt3g2_JKapkYMLZfg0OvQKkNAkZRGtNHgBKF0s7MfG59F3_F0P4xQgzEFy6uEXxbjWPPCk4u-lKSUKsFHAcwzykbvpSWvSZ0hRpd8TxNALB5t-qgKWTVB7AicC14BX4xA==",
+        "title": "vertexaisearch.cloud.google.com",
+        "sourceType": "web_search"
+      },
+      {
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGMsAI5JaTaczS-twZc7E4aW32tOaqid0QlFtOBVBfDzTt3g2_JKapkYMLZfm0OvQKkNAkZRGtNHgBKF0s7MfG59F3_F0P4xQgzEFy6uEXxbjWPPCk4u-lKSUKsFHAcwzykbvpSWvSz0hRpd8TxNALB5t-qgKWTVB7AicC14BX4xA==",
+        "title": "vertexaisearch.cloud.google.com",
+        "sourceType": "web_search"
+      },
+      {
+        "uri": "https://www.schoolandcollegelistings.com/KE/Thika-Valley/103356728753188/Heroes-Institute",
+        "title": "www.schoolandcollegelistings.com",
+        "sourceType": "web_search"
+      }
+    ]
+  }
+}

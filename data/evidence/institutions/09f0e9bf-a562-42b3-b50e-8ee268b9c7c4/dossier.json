@@ -1,0 +1,343 @@
+{
+  "institution_id": "09f0e9bf-a562-42b3-b50e-8ee268b9c7c4",
+  "name": "East Africa Institute of Certified Studies -thika",
+  "generated_at": "2026-11-25T18:19:19Z",
+  "dossier_bytes": 7495,
+  "evidence_summary": {
+    "cached_files_count": 16,
+    "has_corpus_match": true,
+    "has_places_geo": true,
+    "extracted_phones_count": 6,
+    "extracted_emails_count": 6,
+    "social_links_count": 10,
+    "lms_signals_count": 0,
+    "logo_candidates_count": 5
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PRIVATE/TVC/0049/2022",
+        "name": "ICS TECHNICAL COLLEGE -THIKA",
+        "category": "TVC",
+        "ownership": "private",
+        "county": "Kiambu",
+        "registration_status": "Registered and Licensed",
+        "courses_count": 15,
+        "sample_courses": [],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0049/2022"
+      },
+      "cue": null,
+      "kuccps": null
+    },
+    "places_geo": {
+      "name": "ICS TECHNICAL COLLEGE (ICS College) THIKA",
+      "source": "gcp_places_v1",
+      "business_status": "CLOSED_PERMANENTLY",
+      "location": "Business Centre, 7th floor, Commercial Street, Thika",
+      "town": "Thika",
+      "county": "Kiambu County",
+      "address": "Business Centre, 7th floor Commercial St, Thika",
+      "lat": -1.035135,
+      "lon": 37.067159499999995,
+      "phone": "+254 798 282255",
+      "website": "",
+      "maps_url": "https://maps.google.com/?cid=10459542197388913739&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "place_id": "ChIJm2-KRbNPLxgRSyyTJDbCJ5E"
+    },
+    "phones": [],
+    "emails": [],
+    "social_links": [],
+    "lms_signals": [],
+    "logo_candidates": [],
+    "course_snippets": []
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/09f0e9bf-a562-42b3-b50e-8ee268b9c7c4/20261119T230409Z-courses.html",
+      "filename": "20261119T230409Z-courses.html",
+      "url": "http://www.ics.ac.ke/courses",
+      "operator_host": "ics.ac.ke",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Courses - ICS Technical College \nHome...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/09f0e9bf-a562-42b3-b50e-8ee268b9c7c4/20261119T230409Z-index.html",
+      "filename": "20261119T230409Z-index.html",
+      "url": "http://www.ics.ac.ke/",
+      "operator_host": "ics.ac.ke",
+      "tier": "institution",
+      "field": "website",
+      "excerpt": "ICS Technical College - Transform You...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/09f0e9bf-a562-42b3-b50e-8ee268b9c7c4/20261119T230409Z-prospectus.html",
+      "filename": "20261119T230409Z-prospectus.html",
+      "url": "http://www.ics.ac.ke/prospectus",
+      "operator_host": "ics.ac.ke",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Prospectus - ICS Technical College \nH...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/09f0e9bf-a562-42b3-b50e-8ee268b9c7c4/20261119T230410Z-dip-accountancy.html",
+      "filename": "20261119T230410Z-dip-accountancy.html",
+      "url": "http://www.ics.ac.ke/courses/dip-accountancy",
+      "operator_host": "ics.ac.ke",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Diploma in Accountancy - ICS Technica...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/09f0e9bf-a562-42b3-b50e-8ee268b9c7c4/20261119T230410Z-school-of-ict.html",
+      "filename": "20261119T230410Z-school-of-ict.html",
+      "url": "http://www.ics.ac.ke/courses/school/school-of-ict",
+      "operator_host": "ics.ac.ke",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Courses - ICS Technical College \nHome...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/09f0e9bf-a562-42b3-b50e-8ee268b9c7c4/20261119T230425Z-east-africa-institute-of-certified-studies.html",
+      "filename": "20261119T230425Z-east-africa-institute-of-certified-studies.html",
+      "url": "https://kenyanlife.info/east-africa-institute-of-certified-studies/",
+      "operator_host": "kenyanlife.info",
+      "tier": "other",
+      "field": "auto_search",
+      "excerpt": "East Africa Institute of Certified St...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/09f0e9bf-a562-42b3-b50e-8ee268b9c7c4/20261119T230426Z-east-africa-institute-of-certified-studies.html",
+      "filename": "20261119T230426Z-east-africa-institute-of-certified-studies.html",
+      "url": "https://www.colleges.co.ke/courses/east-africa-institute-of-certified-studies",
+      "operator_host": "colleges.co.ke",
+      "tier": "other",
+      "field": "auto_search",
+      "excerpt": "Courses offered at East Africa Instit...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/09f0e9bf-a562-42b3-b50e-8ee268b9c7c4/20261119T230427Z-view-east-africa-institute-of-certified-studies.html",
+      "filename": "20261119T230427Z-view-east-africa-institute-of-certified-studies.html",
+      "url": "https://www.colleges.co.ke/colleges/view-east-africa-institute-of-certified-studies",
+      "operator_host": "colleges.co.ke",
+      "tier": "other",
+      "field": "auto_search",
+      "excerpt": "East Africa Institute of Certified St...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/09f0e9bf-a562-42b3-b50e-8ee268b9c7c4/20261121T011339Z-maps-09f0e9bf.txt",
+      "filename": "20261121T011339Z-maps-09f0e9bf.txt",
+      "url": "https://maps.google.com/?cid=10459542197388913739&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "maps_lookup",
+      "excerpt": "{ \"success\": true, \"query\": \"ICS Tech...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/09f0e9bf-a562-42b3-b50e-8ee268b9c7c4/20261121T011444Z-contact.html",
+      "filename": "20261121T011444Z-contact.html",
+      "url": "http://www.ics.ac.ke/contact",
+      "operator_host": "ics.ac.ke",
+      "tier": "institution",
+      "field": "auto_cited",
+      "excerpt": "Contact - ICS Technical College \nHome...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/09f0e9bf-a562-42b3-b50e-8ee268b9c7c4/20261121T011445Z-maps.html",
+      "filename": "20261121T011445Z-maps.html",
+      "url": "https://maps.google.com/?cid=10459542197388913739",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "Google Maps",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/09f0e9bf-a562-42b3-b50e-8ee268b9c7c4/20261121T011450Z-institution-details.html",
+      "filename": "20261121T011450Z-institution-details.html",
+      "url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0049/2022",
+      "operator_host": "tveta.go.ke",
+      "tier": "corpus",
+      "field": "auto_cited",
+      "excerpt": "Accredited TVET Institution Details –...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/09f0e9bf-a562-42b3-b50e-8ee268b9c7c4/20261121T011513Z-ics-logo.png",
+      "filename": "20261121T011513Z-ics-logo.png",
+      "url": "http://www.ics.ac.ke/images/ics-logo.png",
+      "operator_host": "ics.ac.ke",
+      "tier": "institution",
+      "field": "auto_cited",
+      "excerpt": "",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/09f0e9bf-a562-42b3-b50e-8ee268b9c7c4/20261125T181917Z-apply.html",
+      "filename": "20261125T181917Z-apply.html",
+      "url": "https://admission.1.ics.ac.ke/",
+      "operator_host": "admission.1.ics.ac.ke",
+      "tier": "institution",
+      "field": "logo_url",
+      "excerpt": "Apply Online — ICS Technical College...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/09f0e9bf-a562-42b3-b50e-8ee268b9c7c4/20261125T181917Z-index.html",
+      "filename": "20261125T181917Z-index.html",
+      "url": "https://ics.ac.ke/",
+      "operator_host": "ics.ac.ke",
+      "tier": "institution",
+      "field": "website",
+      "excerpt": "ICS Technical College - Transform You...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/09f0e9bf-a562-42b3-b50e-8ee268b9c7c4/20261125T181917Z-slide-ict.webp",
+      "filename": "20261125T181917Z-slide-ict.webp",
+      "url": "https://ics.ac.ke/images/hero/slide-ict.webp",
+      "operator_host": "ics.ac.ke",
+      "tier": "institution",
+      "field": "facilities",
+      "excerpt": "",
+      "full_inlined": true
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "website",
+    "logo_url",
+    "facilities",
+    "affiliation",
+    "estimated_student_count",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "09f0e9bf-a562-42b3-b50e-8ee268b9c7c4",
+    "institutionName": "East Africa Institute of Certified Studies -thika",
+    "verifiedAt": "2026-11-25T17:29:45.416Z",
+    "verifiedByRun": "20e09a282a87",
+    "summaryNote": "Successfully verified all three target fields for East Africa Institute of Certified Studies (ICS Technical College, Thika campus). The official website URL remains active at https://ics.ac.ke/, the active college logo URL was confirmed from admissions resources, and campus facilities were updated to reflect the official offerings.",
+    "discoveredOfficialUrl": "https://ics.ac.ke/",
+    "savedEvidence": {
+      "savedAt": "2026-11-25T17:29:45.416Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "website",
+          "previousValue": "http://www.ics.ac.ke/",
+          "updatedValue": "https://ics.ac.ke/",
+          "decision": "accepted",
+          "reasoning": "The official institutional website http://ics.ac.ke/ (redirecting to https://ics.ac.ke/) is active and fully functional for admissions, prospectuses, and student portals.",
+          "evidenceSnippet": "ICS Technical College offers practical career training across 13 schools with flexible monthly intakes.",
+          "sourceUrls": [
+            "https://ics.ac.ke/"
+          ]
+        },
+        {
+          "fieldKey": "logo_url",
+          "previousValue": "https://www.ics.ac.ke/wp-content/uploads/2023/08/ICS-Technical-College-Logo.png",
+          "updatedValue": "https://admission.1.ics.ac.ke/brand/ics-technical-college-logo.png",
+          "decision": "accepted",
+          "reasoning": "Updated the logo URL to the active canonical logo hosted on the college's secure admission portal domain.",
+          "evidenceSnippet": "https://admission.1.ics.ac.ke/brand/ics-technical-college-logo.png",
+          "sourceUrls": [
+            "https://admission.1.ics.ac.ke/"
+          ]
+        },
+        {
+          "fieldKey": "facilities",
+          "previousValue": "[\"Modern technical labs\",\"Conducive learning environment\",\"Hands-on practical training\",\"Main campus at Nation Centre, 8th Floor, Kimathi Street, Nairobi\",\"Flexible study options: full-time, part-time, weekend and distance\"]",
+          "updatedValue": "[\"Modern technical and engineering workshops\",\"ICT and computer laboratories\",\"Conducive learning environment and lecture roomsvirtual platform\",\"Hands-on practical training facilities\",\"Thika branch facilities at Thika Business Centre, Commercial Street\",\"Flexible study options including day, evening, weekend, and distance learning\"]",
+          "decision": "accepted",
+          "reasoning": "Refined the facilities array to comprehensively align with the verified campus amenities, Thika branch location details, and practical training features published in official prospectuses.",
+          "evidenceSnippet": "THIKA BRANCH: Thika Business Centre, 7th Floor, Commercial Street, Next to Kenya National Archives ... Engineering Workshops Strengthen Practical Training Experience.",
+          "sourceUrls": [
+            "https://ics.ac.ke/",
+            "https://ics.ac.ke/images/hero/slide-ict.webp"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://ics.ac.ke/",
+        "https://admission.1.ics.ac.ke/",
+        "https://ics.ac.ke/images/hero/slide-ict.webp"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "website",
+        "originalValue": "http://www.ics.ac.ke/",
+        "priorFlagged": true,
+        "verifiedValue": "https://ics.ac.ke/",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "The official institutional website http://ics.ac.ke/ (redirecting to https://ics.ac.ke/) is active and fully functional for admissions, prospectuses, and student portals.",
+        "evidenceSnippet": "ICS Technical College offers practical career training across 13 schools with flexible monthly intakes.",
+        "sourceUrls": [
+          "https://ics.ac.ke/"
+        ],
+        "decision": "accepted",
+        "finalValue": "https://ics.ac.ke/"
+      },
+      {
+        "fieldKey": "logo_url",
+        "originalValue": "https://www.ics.ac.ke/wp-content/uploads/2023/08/ICS-Technical-College-Logo.png",
+        "priorFlagged": true,
+        "verifiedValue": "https://admission.1.ics.ac.ke/brand/ics-technical-college-logo.png",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "Updated the logo URL to the active canonical logo hosted on the college's secure admission portal domain.",
+        "evidenceSnippet": "https://admission.1.ics.ac.ke/brand/ics-technical-college-logo.png",
+        "sourceUrls": [
+          "https://admission.1.ics.ac.ke/"
+        ],
+        "decision": "accepted",
+        "finalValue": "https://admission.1.ics.ac.ke/brand/ics-technical-college-logo.png"
+      },
+      {
+        "fieldKey": "facilities",
+        "originalValue": "[\"Modern technical labs\",\"Conducive learning environment\",\"Hands-on practical training\",\"Main campus at Nation Centre, 8th Floor, Kimathi Street, Nairobi\",\"Flexible study options: full-time, part-time, weekend and distance\"]",
+        "priorFlagged": true,
+        "verifiedValue": "[\"Modern technical and engineering workshops\",\"ICT and computer laboratories\",\"Conducive learning environment and lecture roomsvirtual platform\",\"Hands-on practical training facilities\",\"Thika branch facilities at Thika Business Centre, Commercial Street\",\"Flexible study options including day, evening, weekend, and distance learning\"]",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "Refined the facilities array to comprehensively align with the verified campus amenities, Thika branch location details, and practical training features published in official prospectuses.",
+        "evidenceSnippet": "THIKA BRANCH: Thika Business Centre, 7th Floor, Commercial Street, Next to Kenya National Archives ... Engineering Workshops Strengthen Practical Training Experience.",
+        "sourceUrls": [
+          "https://ics.ac.ke/",
+          "https://ics.ac.ke/images/hero/slide-ict.webp"
+        ],
+        "decision": "accepted",
+        "finalValue": "[\"Modern technical and engineering workshops\",\"ICT and computer laboratories\",\"Conducive learning environment and lecture roomsvirtual platform\",\"Hands-on practical training facilities\",\"Thika branch facilities at Thika Business Centre, Commercial Street\",\"Flexible study options including day, evening, weekend, and distance learning\"]"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://ics.ac.ke/",
+        "title": "ics.ac.ke",
+        "sourceType": "official_site"
+      },
+      {
+        "uri": "https://admission.1.ics.ac.ke/",
+        "title": "admission.1.ics.ac.ke",
+        "sourceType": "official_site"
+      },
+      {
+        "uri": "https://ics.ac.ke/images/hero/slide-ict.webp",
+        "title": "ics.ac.ke",
+        "sourceType": "official_site"
+      }
+    ]
+  }
+}

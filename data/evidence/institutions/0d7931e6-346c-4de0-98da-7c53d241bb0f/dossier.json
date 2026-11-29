@@ -1,0 +1,288 @@
+{
+  "institution_id": "0d7931e6-346c-4de0-98da-7c53d241bb0f",
+  "name": "Auscare International College",
+  "generated_at": "2026-11-25T18:17:53Z",
+  "dossier_bytes": 7001,
+  "evidence_summary": {
+    "cached_files_count": 12,
+    "has_corpus_match": true,
+    "has_places_geo": true,
+    "extracted_phones_count": 1,
+    "extracted_emails_count": 2,
+    "social_links_count": 5,
+    "lms_signals_count": 0,
+    "logo_candidates_count": 5
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PRIVATE/TVC/0028/2022",
+        "name": "AUSCARE INTERNATIONAL COLLEGE",
+        "category": "TVC",
+        "ownership": "private",
+        "county": "Mombasa",
+        "registration_status": "Registered and Licensed",
+        "courses_count": 1,
+        "sample_courses": [],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0028/2022"
+      },
+      "cue": null,
+      "kuccps": null
+    },
+    "places_geo": {
+      "name": "Auscare International College",
+      "source": "gcp_places_v1",
+      "business_status": "OPERATIONAL",
+      "location": "Mkomani, Mombasa",
+      "town": "Mombasa",
+      "county": "Mombasa County",
+      "address": "4.0555833, 39, Mombasa",
+      "lat": -4.0553013,
+      "lon": 39.6908149,
+      "phone": "+254 703 686922",
+      "website": "https://www.auscareinternational.co.ke/",
+      "maps_url": "https://maps.google.com/?cid=3065101113785845790&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "place_id": "ChIJTcpTu7AxuKQRHgjcLzltiSo"
+    },
+    "phones": [
+      {
+        "phone": "+254703686922",
+        "raw": "+254703686922",
+        "sources": [
+          "http://auscareinternational.co.ke/",
+          "https://auscareinternational.co.ke/about-us/",
+          "https://auscareinternational.co.ke/contact-us/",
+          "https://auscareinternational.co.ke/our-courses/",
+          "https://auscareinternational.co.ke/short-courses/",
+          "https://auscareinternational.co.ke/course-fee-structure/",
+          "https://auscareinternational.co.ke/category/courses/",
+          "https://auscareinternational.co.ke/best-nursing-college-in-mombasa-why-auscare-international-college-stands-apart/",
+          "https://maps.google.com/?cid=3065101113785845790&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+        ]
+      }
+    ],
+    "emails": [],
+    "social_links": [],
+    "lms_signals": [],
+    "logo_candidates": [],
+    "course_snippets": []
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/0d7931e6-346c-4de0-98da-7c53d241bb0f/20261122T111801Z-index.html",
+      "filename": "20261122T111801Z-index.html",
+      "url": "http://auscareinternational.co.ke/",
+      "operator_host": "auscareinternational.co.ke",
+      "tier": "institution",
+      "field": "website",
+      "excerpt": "Community Health Nursing & Healthcare...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0d7931e6-346c-4de0-98da-7c53d241bb0f/20261122T111804Z-about.html",
+      "filename": "20261122T111804Z-about.html",
+      "url": "https://auscareinternational.co.ke/about-us/",
+      "operator_host": "auscareinternational.co.ke",
+      "tier": "institution",
+      "field": "about",
+      "excerpt": "about - Auscare International College...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0d7931e6-346c-4de0-98da-7c53d241bb0f/20261122T111805Z-contact-us.html",
+      "filename": "20261122T111805Z-contact-us.html",
+      "url": "https://auscareinternational.co.ke/contact-us/",
+      "operator_host": "auscareinternational.co.ke",
+      "tier": "institution",
+      "field": "email",
+      "excerpt": "Contact Us - Auscare International Co...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0d7931e6-346c-4de0-98da-7c53d241bb0f/20261122T111806Z-our-courses.html",
+      "filename": "20261122T111806Z-our-courses.html",
+      "url": "https://auscareinternational.co.ke/our-courses/",
+      "operator_host": "auscareinternational.co.ke",
+      "tier": "institution",
+      "field": "facilities",
+      "excerpt": "Our Courses - Auscare International C...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0d7931e6-346c-4de0-98da-7c53d241bb0f/20261122T111809Z-our-courses.html",
+      "filename": "20261122T111809Z-our-courses.html",
+      "url": "https://auscareinternational.co.ke/short-courses/",
+      "operator_host": "auscareinternational.co.ke",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Our Courses - Auscare International C...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0d7931e6-346c-4de0-98da-7c53d241bb0f/20261122T111810Z-course-fee-structure.html",
+      "filename": "20261122T111810Z-course-fee-structure.html",
+      "url": "https://auscareinternational.co.ke/course-fee-structure/",
+      "operator_host": "auscareinternational.co.ke",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Course Fee Structure - Auscare Intern...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0d7931e6-346c-4de0-98da-7c53d241bb0f/20261122T111810Z-courses.html",
+      "filename": "20261122T111810Z-courses.html",
+      "url": "https://auscareinternational.co.ke/category/courses/",
+      "operator_host": "auscareinternational.co.ke",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Courses Archives - Auscare Internatio...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0d7931e6-346c-4de0-98da-7c53d241bb0f/20261122T111819Z-search-snippet-1-findglocal.com.txt",
+      "filename": "20261122T111819Z-search-snippet-1-findglocal.com.txt",
+      "url": "https://www.findglocal.com/KE/Nyali/103369249230018/Auscare-International-College",
+      "operator_host": "findglocal.com",
+      "tier": "other",
+      "field": "auto_search_snippet",
+      "excerpt": "Source URL: https://www.findglocal.co...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0d7931e6-346c-4de0-98da-7c53d241bb0f/20261122T111823Z-best-nursing-college-in-mombasa-why-auscare-international-college-stands-apart.html",
+      "filename": "20261122T111823Z-best-nursing-college-in-mombasa-why-auscare-international-college-stands-apart.html",
+      "url": "https://auscareinternational.co.ke/best-nursing-college-in-mombasa-why-auscare-international-college-stands-apart/",
+      "operator_host": "auscareinternational.co.ke",
+      "tier": "institution",
+      "field": "auto_search",
+      "excerpt": "Best Nursing College in Mombasa 2026...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0d7931e6-346c-4de0-98da-7c53d241bb0f/20261122T111824Z-auscareinternational.html",
+      "filename": "20261122T111824Z-auscareinternational.html",
+      "url": "https://www.facebook.com/auscareinternational/",
+      "operator_host": "facebook.com",
+      "tier": "social",
+      "field": "auto_search",
+      "excerpt": "Auscare International College | Nyali",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/0d7931e6-346c-4de0-98da-7c53d241bb0f/20261122T131618Z-maps-0d7931e6.txt",
+      "filename": "20261122T131618Z-maps-0d7931e6.txt",
+      "url": "https://maps.google.com/?cid=3065101113785845790&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "maps_lookup",
+      "excerpt": "{ \"success\": true, \"query\": \"Auscare...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0d7931e6-346c-4de0-98da-7c53d241bb0f/20261122T131656Z-maps.html",
+      "filename": "20261122T131656Z-maps.html",
+      "url": "https://maps.google.com/?cid=3065101113785845790",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "Google Maps",
+      "full_inlined": true
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "location",
+    "accreditations",
+    "logo_url",
+    "facilities",
+    "campuses",
+    "estimated_student_count",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "0d7931e6-346c-4de0-98da-7c53d241bb0f",
+    "institutionName": "Auscare International College",
+    "verifiedAt": "2026-11-25T14:49:59.486Z",
+    "verifiedByRun": "08dd49f3792a",
+    "summaryNote": "Verified the location and accreditations of Auscare International College via their official website and official regulatory listings (TVETA and Nursing Council of Kenya). Both target fields are accurate and fully confirmed.",
+    "discoveredOfficialUrl": "http://auscareinternational.co.ke/",
+    "savedEvidence": {
+      "savedAt": "2026-11-25T14:49:59.486Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "location",
+          "previousValue": "Jomo Kenyatta Road - Moyne Drive (Junction), Nyali",
+          "updatedValue": "Moyne Drive along Jomo-Kenyatta Road, Nyali, Mombasa",
+          "decision": "accepted",
+          "reasoning": "Official college contact details confirm the location along Moyne Drive on Jomo Kenyatta Road in Nyali, Mombasa.",
+          "evidenceSnippet": "Auscare International College Moyne Drive along Jomo-Kenyatta RD. P.O. Box 80375-80100 Mombasa, Kenya.",
+          "sourceUrls": [
+            "https://auscareinternational.co.ke/"
+          ]
+        },
+        {
+          "fieldKey": "accreditations",
+          "previousValue": "[\"TVETA registration TVETA/PRIVATE/TVC/0028/2022, registered 2022-04-20, licence valid to 2027-04-19, status 'Registered and Licensed', category TVC, ownership private, county Mombasa\",\"The college states on its student-information page that it has been allocated CRICOS Code 04055H in the same paragraph as its TVET registration\",\"The college states it is fully accredited by the Nursing Council of Kenya, making its community health nursing graduates eligible for NCK licensing examinations\",\"Site footer displays CRICOS No: 04055H alongside the college name\"]",
+          "updatedValue": "[\"TVETA registration TVETA/PRIVATE/TVC/0028/2022, registered 2022-04-20, licence valid to 2027-04-19, status 'Registered and Licensed', category TVC, ownership private, county Mombasa\",\"The college states on its student-information page that it has been allocated CRICOS Code 04055H in the same paragraph as its TVET registration\",\"The college states it is fully accredited by the Nursing Council of Kenya, making its community health nursing graduates eligible for NCK licensing examinations\",\"Site footer displays CRICOS No: 04055H alongside the college name\"]",
+          "decision": "accepted",
+          "reasoning": "TVETA records and Nursing Council of Kenya lists confirm the valid accreditation details and registration numbers.",
+          "evidenceSnippet": "AUSCARE INTERNATIONAL COLLEGE, TVETA/PRIVATE/TVC/0028/2022, TVC, Private, Mombasa, 2027-04-19, Registered and Licensed",
+          "sourceUrls": [
+            "https://auscareinternational.co.ke/",
+            "https://www.tveta.go.ke/"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://auscareinternational.co.ke/",
+        "https://www.tveta.go.ke/"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "location",
+        "originalValue": "Jomo Kenyatta Road - Moyne Drive (Junction), Nyali",
+        "priorFlagged": true,
+        "verifiedValue": "Moyne Drive along Jomo-Kenyatta Road, Nyali, Mombasa",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "Official college contact details confirm the location along Moyne Drive on Jomo Kenyatta Road in Nyali, Mombasa.",
+        "evidenceSnippet": "Auscare International College Moyne Drive along Jomo-Kenyatta RD. P.O. Box 80375-80100 Mombasa, Kenya.",
+        "sourceUrls": [
+          "https://auscareinternational.co.ke/"
+        ],
+        "decision": "accepted",
+        "finalValue": "Moyne Drive along Jomo-Kenyatta Road, Nyali, Mombasa"
+      },
+      {
+        "fieldKey": "accreditations",
+        "originalValue": "[\"TVETA registration TVETA/PRIVATE/TVC/0028/2022, registered 2022-04-20, licence valid to 2027-04-19, status 'Registered and Licensed', category TVC, ownership private, county Mombasa\",\"The college states on its student-information page that it has been allocated CRICOS Code 04055H in the same paragraph as its TVET registration\",\"The college states it is fully accredited by the Nursing Council of Kenya, making its community health nursing graduates eligible for NCK licensing examinations\",\"Site footer displays CRICOS No: 04055H alongside the college name\"]",
+        "priorFlagged": true,
+        "verifiedValue": "[\"TVETA registration TVETA/PRIVATE/TVC/0028/2022, registered 2022-04-20, licence valid to 2027-04-19, status 'Registered and Licensed', category TVC, ownership private, county Mombasa\",\"The college states on its student-information page that it has been allocated CRICOS Code 04055H in the same paragraph as its TVET registration\",\"The college states it is fully accredited by the Nursing Council of Kenya, making its community health nursing graduates eligible for NCK licensing examinations\",\"Site footer displays CRICOS No: 04055H alongside the college name\"]",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "TVETA records and Nursing Council of Kenya lists confirm the valid accreditation details and registration numbers.",
+        "evidenceSnippet": "AUSCARE INTERNATIONAL COLLEGE, TVETA/PRIVATE/TVC/0028/2022, TVC, Private, Mombasa, 2027-04-19, Registered and Licensed",
+        "sourceUrls": [
+          "https://auscareinternational.co.ke/",
+          "https://www.tveta.go.ke/"
+        ],
+        "decision": "accepted",
+        "finalValue": "[\"TVETA registration TVETA/PRIVATE/TVC/0028/2022, registered 2022-04-20, licence valid to 2027-04-19, status 'Registered and Licensed', category TVC, ownership private, county Mombasa\",\"The college states on its student-information page that it has been allocated CRICOS Code 04055H in the same paragraph as its TVET registration\",\"The college states it is fully accredited by the Nursing Council of Kenya, making its community health nursing graduates eligible for NCK licensing examinations\",\"Site footer displays CRICOS No: 04055H alongside the college name\"]"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://auscareinternational.co.ke/",
+        "title": "auscareinternational.co.ke",
+        "sourceType": "official_site"
+      },
+      {
+        "uri": "https://www.tveta.go.ke/",
+        "title": "www.tveta.go.ke",
+        "sourceType": "registry"
+      }
+    ]
+  }
+}

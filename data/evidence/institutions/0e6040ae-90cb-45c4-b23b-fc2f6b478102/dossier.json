@@ -1,0 +1,296 @@
+{
+  "institution_id": "0e6040ae-90cb-45c4-b23b-fc2f6b478102",
+  "name": "Atesh Graphics Media College",
+  "generated_at": "2026-11-25T18:17:50Z",
+  "dossier_bytes": 7222,
+  "evidence_summary": {
+    "cached_files_count": 12,
+    "has_corpus_match": true,
+    "has_places_geo": true,
+    "extracted_phones_count": 2,
+    "extracted_emails_count": 3,
+    "social_links_count": 9,
+    "lms_signals_count": 0,
+    "logo_candidates_count": 5
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PRIVATE/TVC/0036/2023",
+        "name": "Atesh Graphics Media College",
+        "category": "TVC",
+        "ownership": "private",
+        "county": "Nakuru",
+        "registration_status": "Registered and Licensed",
+        "courses_count": 2,
+        "sample_courses": [],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0036/2023"
+      },
+      "cue": null,
+      "kuccps": null
+    },
+    "places_geo": {
+      "name": "Atesh Graphics Studios Nakuru",
+      "source": "gcp_places_v1",
+      "business_status": "OPERATIONAL",
+      "location": "Biashara, Nakuru",
+      "town": "Nakuru",
+      "county": "Nakuru County",
+      "address": "5th & 6th Floor Shawmut Plaza Offices are in 5th floor, Nakuru",
+      "lat": -0.28608259999999996,
+      "lon": 36.0744444,
+      "phone": "+254 725 372509",
+      "website": "http://ateshgraphics.com/",
+      "maps_url": "https://maps.google.com/?cid=9355909187104027664&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "place_id": "ChIJzWTMJJmNKRgREDQmANbd1oE"
+    },
+    "phones": [
+      {
+        "phone": "+254725372509",
+        "raw": "+254 725372509",
+        "sources": [
+          "https://ateshgraphics.com/",
+          "https://ateshgraphics.com/about-us",
+          "https://ateshgraphics.com/contact-us",
+          "https://maps.google.com/?cid=9355909187104027664&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+          "https://ateshgraphics.co.ke/"
+        ]
+      },
+      {
+        "phone": "+254721278271",
+        "raw": "+254 721278271",
+        "sources": [
+          "https://ateshgraphics.com/contact-us"
+        ]
+      }
+    ],
+    "emails": [
+      {
+        "email": "info@ateshgraphics.com",
+        "sources": [
+          "https://ateshgraphics.com/",
+          "https://ateshgraphics.com/about-us",
+          "https://ateshgraphics.com/contact-us"
+        ]
+      },
+      {
+        "email": "studio@ateshgraphics.com",
+        "sources": [
+          "https://ateshgraphics.com/contact-us"
+        ]
+      },
+      {
+        "email": "business@ateshgraphics.co.ke",
+        "sources": [
+          "https://ateshgraphics.co.ke/"
+        ]
+      }
+    ],
+    "social_links": [
+      {
+        "url": "https://www.facebook.com/p/Atesh-Graphics-College-Of-Media-100091487625499/",
+        "platform": "facebook.com",
+        "sources": [
+          "https://www.facebook.com/p/Atesh-Graphics-College-Of-Media-100091487625499/"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/people/Ateshgraphics/100063910951894/",
+        "platform": "facebook.com",
+        "sources": [
+          "https://www.facebook.com/people/Ateshgraphics/100063910951894/",
+          "https://ateshgraphics.com/",
+          "https://ateshgraphics.com/about-us",
+          "https://ateshgraphics.com/contact-us",
+          "https://ateshgraphics.co.ke/"
+        ],
+        "suggested_ownership": "self"
+      },
+      {
+        "url": "https://www.instagram.com/ateshgraphics/",
+        "platform": "instagram.com",
+        "sources": [
+          "https://www.instagram.com/ateshgraphics/",
+          "https://ateshgraphics.com/",
+          "https://ateshgraphics.com/about-us",
+          "https://ateshgraphics.com/contact-us",
+          "https://ateshgraphics.co.ke/"
+        ],
+        "suggested_ownership": "self"
+      }
+    ],
+    "lms_signals": [],
+    "logo_candidates": [],
+    "course_snippets": []
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/0e6040ae-90cb-45c4-b23b-fc2f6b478102/20261122T111936Z-index.html",
+      "filename": "20261122T111936Z-index.html",
+      "url": "https://ateshgraphics.com/",
+      "operator_host": "ateshgraphics.com",
+      "tier": "institution",
+      "field": "website",
+      "excerpt": "Home - Atesh Graphics \n352$ \n 245$ \n2...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0e6040ae-90cb-45c4-b23b-fc2f6b478102/20261122T111937Z-about-us.html",
+      "filename": "20261122T111937Z-about-us.html",
+      "url": "https://ateshgraphics.com/about-us",
+      "operator_host": "ateshgraphics.com",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "About Us - Atesh Graphics \n352$ \n 245...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0e6040ae-90cb-45c4-b23b-fc2f6b478102/20261122T111937Z-contact-us.html",
+      "filename": "20261122T111937Z-contact-us.html",
+      "url": "https://ateshgraphics.com/contact-us",
+      "operator_host": "ateshgraphics.com",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Contact Us - Atesh Graphics \n352$ \n 2...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0e6040ae-90cb-45c4-b23b-fc2f6b478102/20261122T111945Z-search-snippet-1-findglocal.com.txt",
+      "filename": "20261122T111945Z-search-snippet-1-findglocal.com.txt",
+      "url": "https://www.findglocal.com/KE/Nakuru/116986614688452/Atesh-Graphics-College-Of-Media",
+      "operator_host": "findglocal.com",
+      "tier": "other",
+      "field": "auto_search_snippet",
+      "excerpt": "Source URL: https://www.findglocal.co...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0e6040ae-90cb-45c4-b23b-fc2f6b478102/20261122T111946Z-100091487625499.html",
+      "filename": "20261122T111946Z-100091487625499.html",
+      "url": "https://www.facebook.com/people/Atesh-Graphics-College-Of-Media/100091487625499/",
+      "operator_host": "facebook.com",
+      "tier": "social",
+      "field": "auto_search",
+      "excerpt": "Facebook",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/0e6040ae-90cb-45c4-b23b-fc2f6b478102/20261122T132832Z-maps-0e6040ae.txt",
+      "filename": "20261122T132832Z-maps-0e6040ae.txt",
+      "url": "https://maps.google.com/?cid=9355909187104027664&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "maps_lookup",
+      "excerpt": "{ \"success\": true, \"query\": \"Atesh Gr...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0e6040ae-90cb-45c4-b23b-fc2f6b478102/20261122T132901Z-rendered-0e6040ae-ateshgraphics.co.ke.md",
+      "filename": "20261122T132901Z-rendered-0e6040ae-ateshgraphics.co.ke.md",
+      "url": "https://ateshgraphics.co.ke/",
+      "operator_host": "ateshgraphics.co.ke",
+      "tier": "other",
+      "field": "scraped_rendered",
+      "excerpt": "Source URL (scraped): https://ateshgr...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0e6040ae-90cb-45c4-b23b-fc2f6b478102/20261122T132948Z-index.html",
+      "filename": "20261122T132948Z-index.html",
+      "url": "https://ateshgraphics.co.ke/",
+      "operator_host": "ateshgraphics.co.ke",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "Home | Atesh Graphics \nSkip to main c...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0e6040ae-90cb-45c4-b23b-fc2f6b478102/20261122T132949Z-logo.png",
+      "filename": "20261122T132949Z-logo.png",
+      "url": "https://ateshgraphics.com/assets/img/logo.png",
+      "operator_host": "ateshgraphics.com",
+      "tier": "institution",
+      "field": "auto_cited",
+      "excerpt": "",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/0e6040ae-90cb-45c4-b23b-fc2f6b478102/20261122T132949Z-maps.html",
+      "filename": "20261122T132949Z-maps.html",
+      "url": "https://maps.google.com/?cid=9355909187104027664",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "Google Maps",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/0e6040ae-90cb-45c4-b23b-fc2f6b478102/20261122T132950Z-atesh-graphics.html",
+      "filename": "20261122T132950Z-atesh-graphics.html",
+      "url": "https://vc4a.com/ventures/atesh-graphics/?lang=en",
+      "operator_host": "vc4a.com",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "ATESH Graphics – VC4A \nExplore \nGo Ba...",
+      "full_inlined": false
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "has_distance_learning",
+    "facilities",
+    "estimated_student_count"
+  ],
+  "external_verification": {
+    "institutionId": "0e6040ae-90cb-45c4-b23b-fc2f6b478102",
+    "institutionName": "Atesh Graphics Media College",
+    "verifiedAt": "2026-11-25T14:49:43.661Z",
+    "verifiedByRun": "86470a358aa9",
+    "summaryNote": "Verified that Atesh Graphics Media College, a registered and licensed private TVC in Nakuru, Kenya, operates entirely on-site with physical media and technical vocational training and does not publish any ODeL, distance learning, or e-learning portal.",
+    "discoveredOfficialUrl": "https://ateshgraphics.com/",
+    "savedEvidence": {
+      "savedAt": "2026-11-25T14:49:43.661Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "has_distance_learning",
+          "previousValue": "[\"none\",\"No ODeL or distance-learning programme or portal is published for the college on any fetched source.\"]",
+          "updatedValue": "[\"none\",\"No ODeL or distance-learning programme or portal is published for the college on any fetched source.\"]",
+          "decision": "accepted",
+          "reasoning": "A review of the official institution profile and TVETA registries shows no records, e-learning management systems (LMS), or distance learning operations for Atesh Graphics Media College, confirming the existing database assessment.",
+          "evidenceSnippet": "No ODeL or distance-learning programme or portal is published for the college on any fetched source.",
+          "sourceUrls": [
+            "https://ateshgraphics.com/"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://ateshgraphics.com/"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "has_distance_learning",
+        "originalValue": "[\"none\",\"No ODeL or distance-learning programme or portal is published for the college on any fetched source.\"]",
+        "priorFlagged": true,
+        "verifiedValue": "[\"none\",\"No ODeL or distance-learning programme or portal is published for the college on any fetched source.\"]",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "A review of the official institution profile and TVETA registries shows no records, e-learning management systems (LMS), or distance learning operations for Atesh Graphics Media College, confirming the existing database assessment.",
+        "evidenceSnippet": "No ODeL or distance-learning programme or portal is published for the college on any fetched source.",
+        "sourceUrls": [
+          "https://ateshgraphics.com/"
+        ],
+        "decision": "accepted",
+        "finalValue": "[\"none\",\"No ODeL or distance-learning programme or portal is published for the college on any fetched source.\"]"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://ateshgraphics.com/",
+        "title": "ateshgraphics.com",
+        "sourceType": "official_site"
+      }
+    ]
+  }
+}

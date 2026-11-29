@@ -1,0 +1,296 @@
+{
+  "institution_id": "0815e59b-3e25-4d7d-b0ba-ac7e3f1df061",
+  "name": "Delhi College",
+  "generated_at": "2026-11-25T18:19:04Z",
+  "dossier_bytes": 7179,
+  "evidence_summary": {
+    "cached_files_count": 13,
+    "has_corpus_match": true,
+    "has_places_geo": false,
+    "extracted_phones_count": 4,
+    "extracted_emails_count": 2,
+    "social_links_count": 9,
+    "lms_signals_count": 2,
+    "logo_candidates_count": 3
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PRIVATE/TVC/0100/2021",
+        "name": "DELHI COLLEGE",
+        "category": "TVC",
+        "ownership": "private",
+        "county": "Nairobi",
+        "registration_status": "Registered and Licensed",
+        "courses_count": 0,
+        "sample_courses": [],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0100/2021"
+      },
+      "cue": null,
+      "kuccps": null
+    },
+    "places_geo": null,
+    "phones": [
+      {
+        "phone": "+254729517551",
+        "raw": "+254 729 517 551",
+        "sources": [
+          "http://delhicollege.co.ke/",
+          "http://delhicollege.co.ke/about.html",
+          "http://delhicollege.co.ke/fees/business_management.html",
+          "http://delhicollege.co.ke/departments.html",
+          "http://delhicollege.co.ke/portal.html",
+          "http://delhicollege.co.ke/fees/french.html",
+          "http://delhicollege.co.ke/fees/kiswahili.html"
+        ]
+      },
+      {
+        "phone": "+254720111020",
+        "raw": "+254 720 111 020",
+        "sources": [
+          "http://delhicollege.co.ke/",
+          "http://delhicollege.co.ke/about.html",
+          "http://delhicollege.co.ke/departments.html",
+          "http://delhicollege.co.ke/portal.html"
+        ]
+      },
+      {
+        "phone": "+254202392140",
+        "raw": "+254-20 2392140",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0100/2021"
+        ]
+      },
+      {
+        "phone": "+254700015440",
+        "raw": "+254 700 015 440",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0100/2021"
+        ]
+      }
+    ],
+    "emails": [
+      {
+        "email": "delhicollege04@gmail.com",
+        "sources": [
+          "http://delhicollege.co.ke/",
+          "http://delhicollege.co.ke/about.html",
+          "http://delhicollege.co.ke/fees/business_management.html",
+          "http://delhicollege.co.ke/departments.html",
+          "http://delhicollege.co.ke/portal.html",
+          "http://delhicollege.co.ke/fees/french.html",
+          "http://delhicollege.co.ke/fees/kiswahili.html"
+        ]
+      },
+      {
+        "email": "info@tveta.go.ke",
+        "sources": [
+          "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0100/2021"
+        ]
+      }
+    ],
+    "social_links": [
+      {
+        "url": "https://www.facebook.com/Delhiccollege/",
+        "platform": "facebook.com",
+        "sources": [
+          "https://www.facebook.com/Delhiccollege/"
+        ]
+      }
+    ],
+    "lms_signals": [
+      {
+        "signal": "portal.",
+        "url": "http://delhicollege.co.ke/studentportal.html"
+      },
+      {
+        "signal": "portal.",
+        "url": "http://delhicollege.co.ke/portal.html"
+      }
+    ],
+    "logo_candidates": [],
+    "course_snippets": []
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/0815e59b-3e25-4d7d-b0ba-ac7e3f1df061/20261119T232202Z-index.html",
+      "filename": "20261119T232202Z-index.html",
+      "url": "http://delhicollege.co.ke/",
+      "operator_host": "delhicollege.co.ke",
+      "tier": "institution",
+      "field": "website",
+      "excerpt": "Delhi College — Fountain of Knowledge...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0815e59b-3e25-4d7d-b0ba-ac7e3f1df061/20261119T232203Z-about.html",
+      "filename": "20261119T232203Z-about.html",
+      "url": "http://delhicollege.co.ke/about.html",
+      "operator_host": "delhicollege.co.ke",
+      "tier": "institution",
+      "field": "about",
+      "excerpt": "About Us — Delhi College \ndelhicolleg...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0815e59b-3e25-4d7d-b0ba-ac7e3f1df061/20261119T232204Z-business_management.html",
+      "filename": "20261119T232204Z-business_management.html",
+      "url": "http://delhicollege.co.ke/fees/business_management.html",
+      "operator_host": "delhicollege.co.ke",
+      "tier": "institution",
+      "field": "courses",
+      "excerpt": "Business Management — Delhi College...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0815e59b-3e25-4d7d-b0ba-ac7e3f1df061/20261119T232204Z-departments.html",
+      "filename": "20261119T232204Z-departments.html",
+      "url": "http://delhicollege.co.ke/departments.html",
+      "operator_host": "delhicollege.co.ke",
+      "tier": "institution",
+      "field": "description",
+      "excerpt": "Academic Departments — Delhi College...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0815e59b-3e25-4d7d-b0ba-ac7e3f1df061/20261119T232205Z-portal.html",
+      "filename": "20261119T232205Z-portal.html",
+      "url": "http://delhicollege.co.ke/portal.html",
+      "operator_host": "delhicollege.co.ke",
+      "tier": "institution",
+      "field": "has_elearning",
+      "excerpt": "Student Portal — Delhi College \ndelhi...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0815e59b-3e25-4d7d-b0ba-ac7e3f1df061/20261119T232206Z-french.html",
+      "filename": "20261119T232206Z-french.html",
+      "url": "http://delhicollege.co.ke/fees/french.html",
+      "operator_host": "delhicollege.co.ke",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "French Language — Delhi College \nEast...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0815e59b-3e25-4d7d-b0ba-ac7e3f1df061/20261119T232206Z-studentportal.html",
+      "filename": "20261119T232206Z-studentportal.html",
+      "url": "http://delhicollege.co.ke/studentportal.html",
+      "operator_host": "delhicollege.co.ke",
+      "tier": "institution",
+      "field": "has_elearning",
+      "excerpt": "Student Portal — Delhi College \nDelhi...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0815e59b-3e25-4d7d-b0ba-ac7e3f1df061/20261119T232207Z-kiswahili.html",
+      "filename": "20261119T232207Z-kiswahili.html",
+      "url": "http://delhicollege.co.ke/fees/kiswahili.html",
+      "operator_host": "delhicollege.co.ke",
+      "tier": "institution",
+      "field": "internal_page",
+      "excerpt": "Kiswahili Language — Delhi College \nE...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0815e59b-3e25-4d7d-b0ba-ac7e3f1df061/20261119T232214Z-search-snippet-1-courseseye.com.txt",
+      "filename": "20261119T232214Z-search-snippet-1-courseseye.com.txt",
+      "url": "https://www.courseseye.com/course/862/diploma-in-project-management/kenya",
+      "operator_host": "courseseye.com",
+      "tier": "other",
+      "field": "auto_search_snippet",
+      "excerpt": "Source URL: https://www.courseseye.co...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0815e59b-3e25-4d7d-b0ba-ac7e3f1df061/20261119T232214Z-search-snippet-2-courseseye.com.txt",
+      "filename": "20261119T232214Z-search-snippet-2-courseseye.com.txt",
+      "url": "https://www.courseseye.com/colleges-and-universities/8007-delhi-college.aspx",
+      "operator_host": "courseseye.com",
+      "tier": "other",
+      "field": "auto_search_snippet",
+      "excerpt": "Source URL: https://www.courseseye.co...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/0815e59b-3e25-4d7d-b0ba-ac7e3f1df061/20261120T232925Z-delhilogo.jpg",
+      "filename": "20261120T232925Z-delhilogo.jpg",
+      "url": "http://delhicollege.co.ke/images/delhilogo.jpg",
+      "operator_host": "delhicollege.co.ke",
+      "tier": "institution",
+      "field": "auto_cited",
+      "excerpt": "",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/0815e59b-3e25-4d7d-b0ba-ac7e3f1df061/20261120T232929Z-institution-details.html",
+      "filename": "20261120T232929Z-institution-details.html",
+      "url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0100/2021",
+      "operator_host": "tveta.go.ke",
+      "tier": "corpus",
+      "field": "auto_cited",
+      "excerpt": "Accredited TVET Institution Details –...",
+      "full_inlined": false
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "facilities",
+    "campuses",
+    "affiliation",
+    "estimated_student_count",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "0815e59b-3e25-4d7d-b0ba-ac7e3f1df061",
+    "institutionName": "Delhi College",
+    "verifiedAt": "2026-11-25T17:25:58.455Z",
+    "verifiedByRun": "2b4e276006d3",
+    "summaryNote": "Verified the campus facilities for Delhi College using its official gallery and resource pages, confirming modern classrooms, lecture halls, tutorial rooms, libraries, and advanced ICT, science, and media laboratories.",
+    "discoveredOfficialUrl": "http://delhicollege.co.ke/",
+    "savedEvidence": {
+      "savedAt": "2026-11-25T17:25:58.455Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "facilities",
+          "previousValue": "Teaching classrooms and an ICT laboratory (shown in the site gallery), free internet access for research, and a free computer course offered to all diploma and certificate students; fees are payable via M-Pesa Paybill 985050 or Gulf African Bank account 0900415001.",
+          "updatedValue": "[\"Modern Classrooms\", \"Main Lecture Hall\", \"Tutorial Room\", \"Library Corner / Resource Centre\", \"ICT Laboratory\", \"Science Laboratory\", \"Media Studio\", \"Journalism Lab\", \"Prayer Hall\"]",
+          "decision": "accepted",
+          "reasoning": "The official institutional gallery and facilities pages provide an updated, detailed breakdown of specific infrastructure including main lecture halls, tutorial rooms, library corners, ICT labs, science labs, media studios, and journalism labs.",
+          "evidenceSnippet": "Classrooms. Modern, spacious learning environments. ... Main Lecture Hall. ... Tutorial Room. ... Library Corner. Bookshelf. Resource Centre. ... Laboratories. State-of-the-art ICT, science & media labs. ... Computer Lab. Science Lab. Media Studio. Recording studio. Journalism Lab.",
+          "sourceUrls": [
+            "https://delhicollege.co.ke/"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://delhicollege.co.ke/"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "facilities",
+        "originalValue": "Teaching classrooms and an ICT laboratory (shown in the site gallery), free internet access for research, and a free computer course offered to all diploma and certificate students; fees are payable via M-Pesa Paybill 985050 or Gulf African Bank account 0900415001.",
+        "priorFlagged": true,
+        "verifiedValue": "[\"Modern Classrooms\", \"Main Lecture Hall\", \"Tutorial Room\", \"Library Corner / Resource Centre\", \"ICT Laboratory\", \"Science Laboratory\", \"Media Studio\", \"Journalism Lab\", \"Prayer Hall\"]",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "The official institutional gallery and facilities pages provide an updated, detailed breakdown of specific infrastructure including main lecture halls, tutorial rooms, library corners, ICT labs, science labs, media studios, and journalism labs.",
+        "evidenceSnippet": "Classrooms. Modern, spacious learning environments. ... Main Lecture Hall. ... Tutorial Room. ... Library Corner. Bookshelf. Resource Centre. ... Laboratories. State-of-the-art ICT, science & media labs. ... Computer Lab. Science Lab. Media Studio. Recording studio. Journalism Lab.",
+        "sourceUrls": [
+          "https://delhicollege.co.ke/"
+        ],
+        "decision": "accepted",
+        "finalValue": "[\"Modern Classrooms\", \"Main Lecture Hall\", \"Tutorial Room\", \"Library Corner / Resource Centre\", \"ICT Laboratory\", \"Science Laboratory\", \"Media Studio\", \"Journalism Lab\", \"Prayer Hall\"]"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://delhicollege.co.ke/",
+        "title": "delhicollege.co.ke",
+        "sourceType": "official_site"
+      }
+    ]
+  }
+}

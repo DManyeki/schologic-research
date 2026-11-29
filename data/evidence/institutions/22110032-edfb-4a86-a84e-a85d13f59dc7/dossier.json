@@ -1,0 +1,310 @@
+{
+  "institution_id": "22110032-edfb-4a86-a84e-a85d13f59dc7",
+  "name": "Elburgon Vocational Training Centre",
+  "generated_at": "2026-11-25T18:24:18Z",
+  "dossier_bytes": 7298,
+  "evidence_summary": {
+    "cached_files_count": 12,
+    "has_corpus_match": true,
+    "has_places_geo": true,
+    "extracted_phones_count": 10,
+    "extracted_emails_count": 4,
+    "social_links_count": 11,
+    "lms_signals_count": 0,
+    "logo_candidates_count": 5
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PUBLIC/VTC/0006/2023",
+        "name": "Elburgon Vocational Training Centre",
+        "category": "VTC",
+        "ownership": "public",
+        "county": "Nakuru",
+        "registration_status": "Registered and Licensed",
+        "courses_count": 8,
+        "sample_courses": [],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PUBLIC/VTC/0006/2023"
+      },
+      "cue": null,
+      "kuccps": null
+    },
+    "places_geo": {
+      "name": "Molo Technical and Vocational College - Elburgon",
+      "source": "gcp_places_v1",
+      "business_status": "OPERATIONAL",
+      "location": "Elburgon",
+      "town": "Elburgon",
+      "county": "Nakuru County",
+      "address": "Elburgon",
+      "lat": -0.2965175,
+      "lon": 35.791476599999996,
+      "phone": "+254 796 044225",
+      "website": "",
+      "maps_url": "https://maps.google.com/?cid=14537016743593531703&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "place_id": "ChIJP5EDi60jKhgRN1nMN7Xbvck"
+    },
+    "phones": [
+      {
+        "phone": "+254202411440",
+        "raw": "0202411440",
+        "sources": [
+          "https://www.nakuru.go.ke/vtc-centers/elburgon-vtc/",
+          "railway-s3://hermes-files-7zd4b-iqgv5h/institutions/22110032-edfb-4a86-a84e-a85d13f59dc7/22110032-edfb-4a86-a84e-a85d13f59dc7-county.md"
+        ]
+      },
+      {
+        "phone": "+254202423088",
+        "raw": "0202423088",
+        "sources": [
+          "https://www.nakuru.go.ke/vtc-centers/elburgon-vtc/",
+          "railway-s3://hermes-files-7zd4b-iqgv5h/institutions/22110032-edfb-4a86-a84e-a85d13f59dc7/22110032-edfb-4a86-a84e-a85d13f59dc7-county.md"
+        ]
+      },
+      {
+        "phone": "+254202400203",
+        "raw": "0202400203",
+        "sources": [
+          "https://www.nakuru.go.ke/vtc-centers/elburgon-vtc/",
+          "railway-s3://hermes-files-7zd4b-iqgv5h/institutions/22110032-edfb-4a86-a84e-a85d13f59dc7/22110032-edfb-4a86-a84e-a85d13f59dc7-county.md"
+        ]
+      },
+      {
+        "phone": "+254799032032",
+        "raw": "0799032032",
+        "sources": [
+          "https://www.nakuru.go.ke/vtc-centers/elburgon-vtc/",
+          "railway-s3://hermes-files-7zd4b-iqgv5h/institutions/22110032-edfb-4a86-a84e-a85d13f59dc7/22110032-edfb-4a86-a84e-a85d13f59dc7-county.md"
+        ]
+      },
+      {
+        "phone": "+254748220479",
+        "raw": "0748220479",
+        "sources": [
+          "https://www.nakuru.go.ke/vtc-centers/elburgon-vtc/",
+          "railway-s3://hermes-files-7zd4b-iqgv5h/institutions/22110032-edfb-4a86-a84e-a85d13f59dc7/22110032-edfb-4a86-a84e-a85d13f59dc7-county.md"
+        ]
+      },
+      {
+        "phone": "+254748221187",
+        "raw": "0748221187",
+        "sources": [
+          "https://www.nakuru.go.ke/vtc-centers/elburgon-vtc/",
+          "railway-s3://hermes-files-7zd4b-iqgv5h/institutions/22110032-edfb-4a86-a84e-a85d13f59dc7/22110032-edfb-4a86-a84e-a85d13f59dc7-county.md"
+        ]
+      }
+    ],
+    "emails": [],
+    "social_links": [],
+    "lms_signals": [],
+    "logo_candidates": [],
+    "course_snippets": []
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/22110032-edfb-4a86-a84e-a85d13f59dc7/20261119T214449Z-elburgon-vtc.html",
+      "filename": "20261119T214449Z-elburgon-vtc.html",
+      "url": "https://www.nakuru.go.ke/vtc-centers/elburgon-vtc/",
+      "operator_host": "nakuru.go.ke",
+      "tier": "other",
+      "field": "location",
+      "excerpt": "Elburgon VTC – Nakuru County \nSkip to...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/22110032-edfb-4a86-a84e-a85d13f59dc7/20261119T214458Z-elburgon-vocational-training-centre.html",
+      "filename": "20261119T214458Z-elburgon-vocational-training-centre.html",
+      "url": "https://www.yibuka.com/institutions/elburgon-vocational-training-centre",
+      "operator_host": "tveta.go.ke",
+      "tier": "other",
+      "field": "auto_search",
+      "excerpt": "Elburgon Vocational Training Centre —...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/22110032-edfb-4a86-a84e-a85d13f59dc7/20261119T214458Z-search-snippet-2-findglocal.com.txt",
+      "filename": "20261119T214458Z-search-snippet-2-findglocal.com.txt",
+      "url": "https://www.findglocal.com/XX/Unknown/111617227641731/Elburgon-Vocational-Training-centre",
+      "operator_host": "findglocal.com",
+      "tier": "other",
+      "field": "auto_search_snippet",
+      "excerpt": "Source URL: https://www.findglocal.co...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/22110032-edfb-4a86-a84e-a85d13f59dc7/20261119T214500Z-gcp-places.txt",
+      "filename": "20261119T214500Z-gcp-places.txt",
+      "url": "https://maps.google.com/?cid=14537016743593531703&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "maps_lookup",
+      "excerpt": "Institution: Elburgon Vocational Trai...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/22110032-edfb-4a86-a84e-a85d13f59dc7/20261121T022008Z-maps.html",
+      "filename": "20261121T022008Z-maps.html",
+      "url": "https://maps.google.com/?cid=14537016743593531703",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "Google Maps",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/22110032-edfb-4a86-a84e-a85d13f59dc7/20261121T022012Z-institution-details.html",
+      "filename": "20261121T022012Z-institution-details.html",
+      "url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PUBLIC/VTC/0006/2023",
+      "operator_host": "tveta.go.ke",
+      "tier": "corpus",
+      "field": "auto_cited",
+      "excerpt": "Accredited TVET Institution Details –...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/22110032-edfb-4a86-a84e-a85d13f59dc7/20261125T182036Z-elburgon-vocational-training-centre-nakuru.html",
+      "filename": "20261125T182036Z-elburgon-vocational-training-centre-nakuru.html",
+      "url": "https://tvetnearme.com/tvet-institution/elburgon-vocational-training-centre-nakuru/",
+      "operator_host": "tvetnearme.com",
+      "tier": "other",
+      "field": "external_verification",
+      "excerpt": "Elburgon Vocational Training Centre |...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/22110032-edfb-4a86-a84e-a85d13f59dc7/20261125T182038Z-elburgon-vocational-training-centre.html",
+      "filename": "20261125T182038Z-elburgon-vocational-training-centre.html",
+      "url": "https://www.schoolphases.com/training/kenya/nakuru/elburgon/elburgon-vocational-training-centre/",
+      "operator_host": "schoolphases.com",
+      "tier": "institution",
+      "field": "external_verification",
+      "excerpt": "Elburgon Vocational Training Centre -...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/22110032-edfb-4a86-a84e-a85d13f59dc7/22110032-edfb-4a86-a84e-a85d13f59dc7-county.md",
+      "filename": "22110032-edfb-4a86-a84e-a85d13f59dc7-county.md",
+      "url": "railway-s3://hermes-files-7zd4b-iqgv5h/institutions/22110032-edfb-4a86-a84e-a85d13f59dc7/22110032-edfb-4a86-a84e-a85d13f59dc7-county.md",
+      "operator_host": "",
+      "tier": "institution",
+      "field": "",
+      "excerpt": "===== https://www.nakuru.go.ke/vtc-ce...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/22110032-edfb-4a86-a84e-a85d13f59dc7/22110032-edfb-4a86-a84e-a85d13f59dc7.md",
+      "filename": "22110032-edfb-4a86-a84e-a85d13f59dc7.md",
+      "url": "railway-s3://hermes-files-7zd4b-iqgv5h/institutions/22110032-edfb-4a86-a84e-a85d13f59dc7/22110032-edfb-4a86-a84e-a85d13f59dc7.md",
+      "operator_host": "",
+      "tier": "institution",
+      "field": "",
+      "excerpt": "# Evidence snapshot\nSource: https://w...",
+      "full_inlined": false
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "website",
+    "email",
+    "logo_url",
+    "facilities",
+    "estimated_student_count",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "22110032-edfb-4a86-a84e-a85d13f59dc7",
+    "institutionName": "Elburgon Vocational Training Centre",
+    "verifiedAt": "2026-11-25T17:39:27.368Z",
+    "verifiedByRun": "20e09a282a87",
+    "summaryNote": "Verified that the current database URL (https://molotvc.ac.ke/) belongs to Molo Technical and Vocational College, a separate national TVET institution. Elburgon Vocational Training Centre is a public county vocational training centre under the County Government of Nakuru, officially profiled on the Nakuru County web portal. No standalone domain or dedicated official Facebook page exists for Elburgon VTC.",
+    "discoveredOfficialUrl": "https://www.nakuru.go.ke/vtc-center/elburgon-vtc/",
+    "savedEvidence": {
+      "savedAt": "2026-11-25T17:39:27.368Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "website",
+          "previousValue": "https://molotvc.ac.ke/",
+          "updatedValue": "",
+          "decision": "edited",
+          "reasoning": "The current database URL (https://molotvc.ac.ke/) belongs to Molo Technical and Vocational College, a separate national TVC. Elburgon Vocational Training Centre (TVETA/PUBLIC/VTC/0006/2023) is a public county VTC under Nakuru County Government, whose official web portal page is hosted at https://www.nakuru.go.ke/vtc-center/elburgon-vtc/. No standalone domain or official Facebook page dedicated to Elburgon VTC exists.",
+          "evidenceSnippet": "Elburgon VTC. Home · VTC Center; Elburgon VTC. Nakuru County quality vocational and technical training is aimed at enhancing skills, improving employability, and supporting local industry needs.",
+          "sourceUrls": [
+            "https://www.nakuru.go.ke/vtc-center/elburgon-vtc/",
+            "https://www.nakuru.go.ke/vocational-training-centers/"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://tvetnearme.com/tvet-institution/elburgon-vocational-training-centre-nakuru/",
+        "https://www.schoolphases.com/training/kenya/nakuru/elburgon/elburgon-vocational-training-centre/",
+        "https://www.nakuru.go.ke/vtc-center/elburgon-vtc/",
+        "https://www.nakuru.go.ke/vocational-training-centers/",
+        "https://www.scribd.com/document/1055390447/County-Government-of-Nakuru",
+        "https://www.nakuru.go.ke/?p=14188",
+        "https://tvetnearme.com/institution/elburgon-vocational-training-centre",
+        "https://www.nakuru.go.ke/elburgon-vtc/"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "website",
+        "originalValue": "https://molotvc.ac.ke/",
+        "priorFlagged": true,
+        "verifiedValue": "https://www.nakuru.go.ke/vtc-center/elburgon-vtc/",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "The current database URL (https://molotvc.ac.ke/) belongs to Molo Technical and Vocational College, a separate national TVC. Elburgon Vocational Training Centre (TVETA/PUBLIC/VTC/0006/2023) is a public county VTC under Nakuru County Government, whose official web portal page is hosted at https://www.nakuru.go.ke/vtc-center/elburgon-vtc/. No standalone domain or official Facebook page dedicated to Elburgon VTC exists.",
+        "evidenceSnippet": "Elburgon VTC. Home · VTC Center; Elburgon VTC. Nakuru County quality vocational and technical training is aimed at enhancing skills, improving employability, and supporting local industry needs.",
+        "sourceUrls": [
+          "https://www.nakuru.go.ke/vtc-center/elburgon-vtc/",
+          "https://www.nakuru.go.ke/vocational-training-centers/"
+        ],
+        "decision": "edited",
+        "finalValue": ""
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://tvetnearme.com/tvet-institution/elburgon-vocational-training-centre-nakuru/",
+        "title": "Elburgon Vocational Training Centre | Courses, Fees &amp; Contacts 2026 | TVETNearMe",
+        "sourceType": "web_search"
+      },
+      {
+        "uri": "https://www.schoolphases.com/training/kenya/nakuru/elburgon/elburgon-vocational-training-centre/",
+        "title": "Elburgon Vocational Training Centre - SchoolPhases",
+        "sourceType": "official_site"
+      },
+      {
+        "uri": "https://www.nakuru.go.ke/vtc-center/elburgon-vtc/",
+        "title": "www.nakuru.go.ke",
+        "sourceType": "registry"
+      },
+      {
+        "uri": "https://www.nakuru.go.ke/vocational-training-centers/",
+        "title": "www.nakuru.go.ke",
+        "sourceType": "registry"
+      },
+      {
+        "uri": "https://www.scribd.com/document/1055390447/County-Government-of-Nakuru",
+        "title": "County Government of Nakuru | PDF",
+        "sourceType": "official_site"
+      },
+      {
+        "uri": "https://www.nakuru.go.ke/?p=14188",
+        "title": "www.nakuru.go.ke",
+        "sourceType": "registry"
+      },
+      {
+        "uri": "https://tvetnearme.com/institution/elburgon-vocational-training-centre",
+        "title": "tvetnearme.com",
+        "sourceType": "web_search"
+      },
+      {
+        "uri": "https://www.nakuru.go.ke/elburgon-vtc/",
+        "title": "www.nakuru.go.ke",
+        "sourceType": "registry"
+      }
+    ]
+  }
+}

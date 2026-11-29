@@ -1,0 +1,431 @@
+{
+  "institution_id": "1b7f8511-13f2-409f-9a7f-0e40cd485cf6",
+  "name": "Amboseli Institute of Hospitality and Technology - Thika",
+  "generated_at": "2026-11-25T18:17:28Z",
+  "dossier_bytes": 7479,
+  "evidence_summary": {
+    "cached_files_count": 7,
+    "has_corpus_match": true,
+    "has_places_geo": true,
+    "extracted_phones_count": 2,
+    "extracted_emails_count": 1,
+    "social_links_count": 5,
+    "lms_signals_count": 6,
+    "logo_candidates_count": 5
+  },
+  "extracted_facts": {
+    "corpus": {
+      "tveta": {
+        "reg_no": "TVETA/PRIVATE/TVC/0092/2016",
+        "name": "AMBOSELI INSTITUTE OF HOSPITALITY AND TECHNOLOGY - THIKA",
+        "category": "TVC",
+        "ownership": "private",
+        "county": "Kiambu",
+        "registration_status": "Registered and Licensed",
+        "courses_count": 11,
+        "sample_courses": [],
+        "source_url": "https://www.tveta.go.ke/institution-details/?details=TVETA/PRIVATE/TVC/0092/2016"
+      },
+      "cue": null,
+      "kuccps": null
+    },
+    "places_geo": {
+      "name": "Amboseli Institute of Hospitality and Technology",
+      "source": "gcp_places_v1",
+      "business_status": "OPERATIONAL",
+      "location": "Thika",
+      "town": "Thika",
+      "county": "Kiambu County",
+      "address": "Thika",
+      "lat": -1.0445864,
+      "lon": 37.1061036,
+      "phone": "+254 720 663860",
+      "website": "https://www.amboseliinstitute.ac.ke/",
+      "maps_url": "https://maps.google.com/?cid=2691229413678231836&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "place_id": "ChIJsdRExj9OLxgRHLFfm-QqWSU"
+    },
+    "phones": [
+      {
+        "phone": "+254720663860",
+        "raw": "+254 720 663860",
+        "sources": [
+          "https://maps.google.com/?cid=2691229413678231836&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+          "https://www.amboseliinstitute.ac.ke/contact-us/",
+          "https://www.amboseliinstitute.ac.ke/elearning/",
+          "https://www.amboseliinstitute.ac.ke/",
+          "https://www.amboseliinstitute.ac.ke/academics/"
+        ]
+      },
+      {
+        "phone": "+254732539762",
+        "raw": "0732 539762",
+        "sources": [
+          "https://www.amboseliinstitute.ac.ke/contact-us/",
+          "https://www.amboseliinstitute.ac.ke/elearning/",
+          "https://www.amboseliinstitute.ac.ke/",
+          "https://www.amboseliinstitute.ac.ke/academics/"
+        ]
+      }
+    ],
+    "emails": [
+      {
+        "email": "marketing@amboseliinstitute.ac.ke",
+        "sources": [
+          "https://www.amboseliinstitute.ac.ke/contact-us/",
+          "https://www.amboseliinstitute.ac.ke/elearning/",
+          "https://www.amboseliinstitute.ac.ke/",
+          "https://www.amboseliinstitute.ac.ke/academics/"
+        ]
+      }
+    ],
+    "social_links": [
+      {
+        "url": "https://www.facebook.com/AIHTKenya/",
+        "platform": "facebook",
+        "sources": [
+          "https://www.amboseliinstitute.ac.ke/contact-us/",
+          "https://www.amboseliinstitute.ac.ke/elearning/",
+          "https://www.amboseliinstitute.ac.ke/",
+          "https://www.amboseliinstitute.ac.ke/academics/"
+        ],
+        "suggested_ownership": "self"
+      },
+      {
+        "url": "https://twitter.com/AIHTKenya",
+        "platform": "x",
+        "sources": [
+          "https://www.amboseliinstitute.ac.ke/contact-us/",
+          "https://www.amboseliinstitute.ac.ke/elearning/",
+          "https://www.amboseliinstitute.ac.ke/",
+          "https://www.amboseliinstitute.ac.ke/academics/"
+        ],
+        "suggested_ownership": "self"
+      },
+      {
+        "url": "https://ke.linkedin.com/company/amboseli-institute-of-hospitality-and-technology",
+        "platform": "linkedin",
+        "sources": [
+          "https://www.amboseliinstitute.ac.ke/contact-us/",
+          "https://www.amboseliinstitute.ac.ke/elearning/",
+          "https://www.amboseliinstitute.ac.ke/",
+          "https://www.amboseliinstitute.ac.ke/academics/"
+        ],
+        "suggested_ownership": "self"
+      },
+      {
+        "url": "https://www.instagram.com/aihtkenya/?hl=en",
+        "platform": "instagram",
+        "sources": [
+          "https://www.amboseliinstitute.ac.ke/contact-us/",
+          "https://www.amboseliinstitute.ac.ke/elearning/",
+          "https://www.amboseliinstitute.ac.ke/",
+          "https://www.amboseliinstitute.ac.ke/academics/"
+        ],
+        "suggested_ownership": "self"
+      },
+      {
+        "url": "https://www.youtube.com/channel/UCbrd4-PuTL8eyeYujPqFtww",
+        "platform": "youtube",
+        "sources": [
+          "https://www.amboseliinstitute.ac.ke/contact-us/",
+          "https://www.amboseliinstitute.ac.ke/elearning/",
+          "https://www.amboseliinstitute.ac.ke/",
+          "https://www.amboseliinstitute.ac.ke/academics/"
+        ],
+        "suggested_ownership": "self"
+      }
+    ],
+    "lms_signals": [
+      {
+        "signal": "elearning.",
+        "url": "https://elearning.amboseliinstitute.ac.ke/"
+      },
+      {
+        "signal": "elearning.",
+        "url": "https://elearning.amboseliinstitute.ac.ke/public/"
+      },
+      {
+        "signal": "elearning.",
+        "url": "https://elearning.amboseliinstitute.ac.ke/public/login/index.php"
+      },
+      {
+        "signal": "moodle",
+        "url": "https://elearning.amboseliinstitute.ac.ke/"
+      },
+      {
+        "signal": "e-learning",
+        "url": "https://elearning.amboseliinstitute.ac.ke/"
+      },
+      {
+        "signal": "odel_distance_keyword",
+        "url": "https://www.amboseliinstitute.ac.ke/academics/"
+      }
+    ],
+    "logo_candidates": [
+      {
+        "url": "https://www.amboseliinstitute.ac.ke/wp-content/uploads/2023/11/Nx75xAmboseli-Institute-of-Hospitality-Technology-Logo.png.pagespeed.ic.lwcdX4j8N1.png",
+        "page_url": "https://www.amboseliinstitute.ac.ke/contact-us/"
+      }
+    ],
+    "course_snippets": []
+  },
+  "cached_files_index": [
+    {
+      "key": "institutions/1b7f8511-13f2-409f-9a7f-0e40cd485cf6/20261122T121101Z-gcp-places.txt",
+      "filename": "20261122T121101Z-gcp-places.txt",
+      "url": "https://maps.google.com/?cid=2691229413678231836&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "operator_host": "maps.google.com",
+      "tier": "other",
+      "field": "maps_lookup",
+      "excerpt": "Institution: Amboseli Institute of Ho...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1b7f8511-13f2-409f-9a7f-0e40cd485cf6/20261122T160722Z-AIHT-Emblem.png",
+      "filename": "20261122T160722Z-AIHT-Emblem.png",
+      "url": "https://www.amboseliinstitute.ac.ke/wp-content/uploads/2024/04/AIHT-Emblem.png",
+      "operator_host": "amboseliinstitute.ac.ke",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "",
+      "full_inlined": true
+    },
+    {
+      "key": "institutions/1b7f8511-13f2-409f-9a7f-0e40cd485cf6/20261122T160722Z-contact-us.html",
+      "filename": "20261122T160722Z-contact-us.html",
+      "url": "https://www.amboseliinstitute.ac.ke/contact-us/",
+      "operator_host": "amboseliinstitute.ac.ke",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "Contact Us - Amboseli Institute of Ho...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1b7f8511-13f2-409f-9a7f-0e40cd485cf6/20261122T160722Z-elearning.html",
+      "filename": "20261122T160722Z-elearning.html",
+      "url": "https://www.amboseliinstitute.ac.ke/elearning/",
+      "operator_host": "amboseliinstitute.ac.ke",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "eLearning - Amboseli Institute \nHome...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1b7f8511-13f2-409f-9a7f-0e40cd485cf6/20261122T160722Z-index.html",
+      "filename": "20261122T160722Z-index.html",
+      "url": "https://www.amboseliinstitute.ac.ke/",
+      "operator_host": "amboseliinstitute.ac.ke",
+      "tier": "other",
+      "field": "auto_cited",
+      "excerpt": "Amboseli Institute of Hospitality and...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1b7f8511-13f2-409f-9a7f-0e40cd485cf6/20261125T181723Z-public.html",
+      "filename": "20261125T181723Z-public.html",
+      "url": "https://elearning.amboseliinstitute.ac.ke/",
+      "operator_host": "elearning.amboseliinstitute.ac.ke",
+      "tier": "institution",
+      "field": "has_elearning",
+      "excerpt": "Home | AIHT \nSkip to main content \nSi...",
+      "full_inlined": false
+    },
+    {
+      "key": "institutions/1b7f8511-13f2-409f-9a7f-0e40cd485cf6/20261125T181724Z-academics.html",
+      "filename": "20261125T181724Z-academics.html",
+      "url": "https://www.amboseliinstitute.ac.ke/academics/",
+      "operator_host": "amboseliinstitute.ac.ke",
+      "tier": "institution",
+      "field": "has_distance_learning",
+      "excerpt": "Academics - Amboseli Institute of Hos...",
+      "full_inlined": false
+    }
+  ],
+  "missing_or_flagged_hints": [
+    "website",
+    "has_elearning",
+    "has_distance_learning",
+    "facilities",
+    "courses",
+    "affiliation",
+    "estimated_student_count",
+    "personal_contacts"
+  ],
+  "external_verification": {
+    "institutionId": "1b7f8511-13f2-409f-9a7f-0e40cd485cf6",
+    "institutionName": "Amboseli Institute of Hospitality and Technology - Thika",
+    "verifiedAt": "2026-11-25T14:40:55.270Z",
+    "verifiedByRun": "d394731ac1b9",
+    "summaryNote": "Verified Amboseli Institute of Hospitality and Technology via its active canonical website domain and official student portals. Confirmed active e-learning and distance learning options, standard campus facilities including female hostel accommodation, and extensive accredited TVET courses in hospitality, tourism, ICT, and business management.",
+    "discoveredOfficialUrl": "https://www.amboseliinstitute.ac.ke",
+    "savedEvidence": {
+      "savedAt": "2026-11-25T14:40:55.270Z",
+      "previousVerificationStatus": "flagged",
+      "newVerificationStatus": "verified",
+      "entries": [
+        {
+          "fieldKey": "website",
+          "previousValue": "http://amboseliinstitute.com",
+          "updatedValue": "https://www.amboseliinstitute.ac.ke",
+          "decision": "accepted",
+          "reasoning": "The canonical active official website of the institution is https://www.amboseliinstitute.ac.ke rather than the legacy http://amboseliinstitute.com.",
+          "evidenceSnippet": "Amboseli Institute of Hospitality & Technology official homepage and portal links point to amboseliinstitute.ac.ke.",
+          "sourceUrls": [
+            "https://www.amboseliinstitute.ac.ke"
+          ]
+        },
+        {
+          "fieldKey": "has_elearning",
+          "previousValue": "[\"verified\",\"The institution offers e-learning certificate and diploma courses in various programs.\"]",
+          "updatedValue": "[\"verified\",\"The institution operates a dedicated Moodle-based eLearning platform offering flexible certificate and diploma courses in hospitality and tourism programs.\"]",
+          "decision": "accepted",
+          "reasoning": "Confirmed via the active eLearning platform (elearning.amboseliinstitute.ac.ke) and curriculum fee structures showing elearning certificate and diploma options.",
+          "evidenceSnippet": "Our eLearning platform is designed to empower individuals with the ability to learn at their own pace, from anywhere in the world.",
+          "sourceUrls": [
+            "https://www.amboseliinstitute.ac.ke/elearning/",
+            "https://elearning.amboseliinstitute.ac.ke/"
+          ]
+        },
+        {
+          "fieldKey": "has_distance_learning",
+          "previousValue": "[\"verified\",\"The institution offers a Distance Learning program and plans to launch a fully online school in 2026 for short courses.\"]",
+          "updatedValue": "[\"verified\",\"The institution provides structured Distance Learning programs allowing students to complete coursework flexibly alongside professional work.\"]",
+          "decision": "accepted",
+          "reasoning": "Distance learning options and separate distance learning fee schedules are officially published on the institution's academic portal.",
+          "evidenceSnippet": "Whether you're a full-time professional looking to enhance your skills or someone seeking a comprehensive education from anywhere in the world, our distance learning program empowers you to learn at your own pace.",
+          "sourceUrls": [
+            "https://www.amboseliinstitute.ac.ke/academics/"
+          ]
+        },
+        {
+          "fieldKey": "facilities",
+          "previousValue": "[\"Spacious classrooms\",\"Well equipped library\",\"Computer laboratory with internet connection\",\"Student accommodation and hostel facilities\"]",
+          "updatedValue": "[\"Spacious classrooms\",\"Well equipped library\",\"Computer laboratory with internet connection\",\"Student accommodation and hostel facilities\"]",
+          "decision": "accepted",
+          "reasoning": "The existing facilities list accurately reflects campus infrastructure including classrooms, library, computer labs, and female boarding/hostel facilities.",
+          "evidenceSnippet": "We currently only offer boarding facilities for our female trainees. Inquiries for space, cost and any other boarding matters are handled by the Accounts Office.",
+          "sourceUrls": [
+            "https://www.amboseliinstitute.ac.ke"
+          ]
+        },
+        {
+          "fieldKey": "courses",
+          "previousValue": "[{\"name\":\"Food and Beverage Production and Service\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Tour Guiding and Travel Operations\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Business Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Computer Studies\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Food and Beverage Production, Sales and Service Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Housekeeping Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Human Resource Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Information Communication Technology\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Sales and Marketing\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Social Work and Community Development\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Tourism Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Food Production, Sales and Service Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Human Resource Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Sales and Marketing\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Tourism Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Social Work and Community Development\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Tour and Travel Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Hospitality Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Hospitality Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Food Production\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Food Production\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Hotel Operations\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Hotel Operations\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Tourism and Hospitality Entrepreneurship\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Tourism and Hospitality Entrepreneurship\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Leisure and Tourism Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Food and Beverage Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Food and Beverage Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Food and Beverage Sales and Service\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Tourism and Business Studies\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Tour Guiding and Administration\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Tour Guiding and Administration\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Front Office Operation & Administration\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Front Office Operation & Administration\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Front Office Operations\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Food and Beverage Service\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Pastry and Bakery\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Pastry Bakery\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Pastry Bakery\",\"level\":\"Certificate\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Pastry baking & Decoration\",\"level\":\"Certificate\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Housekeeping\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Food Production, Sales and Service Management\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Artisan in Cookery and Bakery\",\"level\":\"Artisan\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Ordinary/Foundation Diploma in Culinary Arts\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Ordinary/Foundation Diploma in Food and Beverage Service\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Ordinary/Foundation Diploma in Front Office Operations\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Tourism and Wildlife Management\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Sustainable Wildlife Management\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Sustainable Wildlife Management\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Wildlife Management\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Sustainable Tourism and Wildlife\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Tourism and Resort Operations\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Tour and Driver Guiding\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Tour and Driver Guide\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Certified Computer Proficiency Professional\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Computer Programming\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Web Design\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Certificate in Sustainable Wildlife Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tour and Travel Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Hospitality Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Food Production\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Diploma in Food Production\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Hospitality Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Pastry Bakery\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Food and Beverage Service\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Food Production, Sales and Service Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Food Production, Sales and Service Management\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Diploma in Food and Beverage Service\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Diploma in Pastry and Bakery\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Diploma in Housekeeping\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Craft in Food Production, Sales and Service Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Business Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Tourism Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Information Communication Technology\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Sales and Marketing\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Tour Guiding Administration\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Human Resource\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Certificate in Pastry baking & Decoration\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certified Computer Proficiency Professional\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Computer Programming\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Web Design\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Diploma in Hotel Operations\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tourism and Hospitality Entrepreneurship\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Leisure and Tourism Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Food and Beverage Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tour Guiding and Administration\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Sustainable Wildlife Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tourism and Business Studies\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Front Office Operation & Administration\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tourism Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tourism and Wildlife Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Sustainable Tourism and Wildlife\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tourism and Hospitality Entrepreneurship\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tourism and Resort Operations\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tour and Driver Guiding\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tour Guiding and Administration\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Hotel Operations\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Food and Beverage Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Front Office Operation & Administration\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tourism Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Wildlife Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Artisan in Cookery and Bakery\",\"level\":\"Artisan\",\"exam_body\":\"\"},{\"name\":\"Certificate in Food and Beverage Sales and Service\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Pastry Bakery\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Front Office Operations\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Ordinary/Foundation Diploma in Culinary Arts\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Ordinary/Foundation Diploma in Food and Beverage Service\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Ordinary/Foundation Diploma in Front Office Operations\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tour Guiding Administration\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tour and Driver Guide\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Craft in Human Resource Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Sales and Marketing\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Tourism Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Tour Guiding and Travel Operations\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Social Work and Community\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"}]",
+          "updatedValue": "[{\"name\":\"Food and Beverage Production and Service\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Tour Guiding and Travel Operations\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Business Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Computer Studies\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Food and Beverage Production, Sales and Service Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Housekeeping Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Human Resource Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Information Communication Technology\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Sales and Marketing\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Social Work and Community Development\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Tourism Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Food Production, Sales and Service Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Human Resource Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Sales and Marketing\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Tourism Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Social Work and Community Development\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Tour and Travel Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Hospitality Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Hospitality Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Food Production\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Food Production\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Hotel Operations\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Hotel Operations\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Tourism and Hospitality Entrepreneurship\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Tourism and Hospitality Entrepreneurship\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Leisure and Tourism Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Food and Beverage Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Food and Beverage Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Food and Beverage Sales and Service\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Tourism and Business Studies\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Tour Guiding and Administration\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Tour Guiding and Administration\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Front Office Operation & Administration\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Front Office Operation & Administration\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Front Office Operations\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Food and Beverage Service\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Pastry and Bakery\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Pastry Bakery\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Pastry Bakery\",\"level\":\"Certificate\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Pastry baking & Decoration\",\"level\":\"Certificate\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Housekeeping\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Food Production, Sales and Service Management\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Artisan in Cookery and Bakery\",\"level\":\"Artisan\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Ordinary/Foundation Diploma in Culinary Arts\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Ordinary/Foundation Diploma in Food and Beverage Service\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Ordinary/Foundation Diploma in Front Office Operations\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Tourism and Wildlife Management\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Sustainable Wildlife Management\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Sustainable Wildlife Management\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Wildlife Management\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Sustainable Tourism and Wildlife\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Tourism and Resort Operations\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Tour and Driver Guiding\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Tour and Driver Guide\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Certified Computer Proficiency Professional\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Computer Programming\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Web Design\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Certificate in Sustainable Wildlife Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tour and Travel Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Hospitality Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Food Production\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Diploma in Food Production\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Hospitality Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Pastry Bakery\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Food and Beverage Service\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Food Production, Sales and Service Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Food Production, Sales and Service Management\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Diploma in Food and Beverage Service\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Diploma in Pastry and Bakery\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Diploma in Housekeeping\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Craft in Food Production, Sales and Service Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Business Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Tourism Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Information Communication Technology\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Sales and Marketing\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Tour Guiding Administration\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Human Resource\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Certificate in Pastry baking & Decoration\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certified Computer Proficiency Professional\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Computer Programming\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Web Design\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Diploma in Hotel Operations\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tourism and Hospitality Entrepreneurship\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Leisure and Tourism Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Food and Beverage Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tour Guiding and Administration\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Sustainable Wildlife Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tourism and Business Studies\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Front Office Operation & Administration\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tourism Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tourism and Wildlife Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Sustainable Tourism and Wildlife\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tourism and Hospitality Entrepreneurship\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tourism and Resort Operations\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tour and Driver Guiding\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tour Guiding and Administration\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Hotel Operations\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Food and Beverage Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Front Office Operation & Administration\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tourism Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Wildlife Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Artisan in Cookery and Bakery\",\"level\":\"Artisan\",\"exam_body\":\"\"},{\"name\":\"Certificate in Food and Beverage Sales and Service\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Pastry Bakery\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Front Office Operations\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Ordinary/Foundation Diploma in Culinary Arts\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Ordinary/Foundation Diploma in Food and Beverage Service\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Ordinary/Foundation Diploma in Front Office Operations\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tour Guiding Administration\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tour and Driver Guide\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Craft in Human Resource Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Sales and Marketing\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Tourism Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Tour Guiding and Travel Operations\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Social Work and Community\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"}]",
+          "decision": "accepted",
+          "reasoning": "The extensive database courses list matches the accredited programs offered across the Schools of Hospitality, Tourism, ICT, and Business Management under KNEC, City and Guilds, ICM, and other examining bodies.",
+          "evidenceSnippet": "We have Four Operational Schools offering a variety of Courses in Hospitality, Tourism, ICT and Fashion.",
+          "sourceUrls": [
+            "https://www.amboseliinstitute.ac.ke"
+          ]
+        }
+      ],
+      "allSourceUrls": [
+        "https://www.amboseliinstitute.ac.ke",
+        "https://www.amboseliinstitute.ac.ke/elearning/",
+        "https://elearning.amboseliinstitute.ac.ke/",
+        "https://www.amboseliinstitute.ac.ke/academics/"
+      ]
+    },
+    "fieldAudit": [
+      {
+        "fieldKey": "website",
+        "originalValue": "http://amboseliinstitute.com",
+        "priorFlagged": true,
+        "verifiedValue": "https://www.amboseliinstitute.ac.ke",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "The canonical active official website of the institution is https://www.amboseliinstitute.ac.ke rather than the legacy http://amboseliinstitute.com.",
+        "evidenceSnippet": "Amboseli Institute of Hospitality & Technology official homepage and portal links point to amboseliinstitute.ac.ke.",
+        "sourceUrls": [
+          "https://www.amboseliinstitute.ac.ke"
+        ],
+        "decision": "accepted",
+        "finalValue": "https://www.amboseliinstitute.ac.ke"
+      },
+      {
+        "fieldKey": "has_elearning",
+        "originalValue": "[\"verified\",\"The institution offers e-learning certificate and diploma courses in various programs.\"]",
+        "priorFlagged": true,
+        "verifiedValue": "[\"verified\",\"The institution operates a dedicated Moodle-based eLearning platform offering flexible certificate and diploma courses in hospitality and tourism programs.\"]",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "Confirmed via the active eLearning platform (elearning.amboseliinstitute.ac.ke) and curriculum fee structures showing elearning certificate and diploma options.",
+        "evidenceSnippet": "Our eLearning platform is designed to empower individuals with the ability to learn at their own pace, from anywhere in the world.",
+        "sourceUrls": [
+          "https://www.amboseliinstitute.ac.ke/elearning/",
+          "https://elearning.amboseliinstitute.ac.ke/"
+        ],
+        "decision": "accepted",
+        "finalValue": "[\"verified\",\"The institution operates a dedicated Moodle-based eLearning platform offering flexible certificate and diploma courses in hospitality and tourism programs.\"]"
+      },
+      {
+        "fieldKey": "has_distance_learning",
+        "originalValue": "[\"verified\",\"The institution offers a Distance Learning program and plans to launch a fully online school in 2026 for short courses.\"]",
+        "priorFlagged": true,
+        "verifiedValue": "[\"verified\",\"The institution provides structured Distance Learning programs allowing students to complete coursework flexibly alongside professional work.\"]",
+        "status": "discrepancy",
+        "confidence": "high",
+        "reasoning": "Distance learning options and separate distance learning fee schedules are officially published on the institution's academic portal.",
+        "evidenceSnippet": "Whether you're a full-time professional looking to enhance your skills or someone seeking a comprehensive education from anywhere in the world, our distance learning program empowers you to learn at your own pace.",
+        "sourceUrls": [
+          "https://www.amboseliinstitute.ac.ke/academics/"
+        ],
+        "decision": "accepted",
+        "finalValue": "[\"verified\",\"The institution provides structured Distance Learning programs allowing students to complete coursework flexibly alongside professional work.\"]"
+      },
+      {
+        "fieldKey": "facilities",
+        "originalValue": "[\"Spacious classrooms\",\"Well equipped library\",\"Computer laboratory with internet connection\",\"Student accommodation and hostel facilities\"]",
+        "priorFlagged": true,
+        "verifiedValue": "[\"Spacious classrooms\",\"Well equipped library\",\"Computer laboratory with internet connection\",\"Student accommodation and hostel facilities\"]",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "The existing facilities list accurately reflects campus infrastructure including classrooms, library, computer labs, and female boarding/hostel facilities.",
+        "evidenceSnippet": "We currently only offer boarding facilities for our female trainees. Inquiries for space, cost and any other boarding matters are handled by the Accounts Office.",
+        "sourceUrls": [
+          "https://www.amboseliinstitute.ac.ke"
+        ],
+        "decision": "accepted",
+        "finalValue": "[\"Spacious classrooms\",\"Well equipped library\",\"Computer laboratory with internet connection\",\"Student accommodation and hostel facilities\"]"
+      },
+      {
+        "fieldKey": "courses",
+        "originalValue": "[{\"name\":\"Food and Beverage Production and Service\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Tour Guiding and Travel Operations\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Business Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Computer Studies\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Food and Beverage Production, Sales and Service Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Housekeeping Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Human Resource Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Information Communication Technology\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Sales and Marketing\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Social Work and Community Development\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Tourism Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Food Production, Sales and Service Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Human Resource Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Sales and Marketing\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Tourism Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Social Work and Community Development\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Tour and Travel Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Hospitality Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Hospitality Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Food Production\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Food Production\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Hotel Operations\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Hotel Operations\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Tourism and Hospitality Entrepreneurship\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Tourism and Hospitality Entrepreneurship\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Leisure and Tourism Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Food and Beverage Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Food and Beverage Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Food and Beverage Sales and Service\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Tourism and Business Studies\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Tour Guiding and Administration\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Tour Guiding and Administration\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Front Office Operation & Administration\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Front Office Operation & Administration\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Front Office Operations\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Food and Beverage Service\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Pastry and Bakery\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Pastry Bakery\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Pastry Bakery\",\"level\":\"Certificate\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Pastry baking & Decoration\",\"level\":\"Certificate\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Housekeeping\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Food Production, Sales and Service Management\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Artisan in Cookery and Bakery\",\"level\":\"Artisan\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Ordinary/Foundation Diploma in Culinary Arts\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Ordinary/Foundation Diploma in Food and Beverage Service\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Ordinary/Foundation Diploma in Front Office Operations\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Tourism and Wildlife Management\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Sustainable Wildlife Management\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Sustainable Wildlife Management\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Wildlife Management\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Sustainable Tourism and Wildlife\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Tourism and Resort Operations\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Tour and Driver Guiding\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Tour and Driver Guide\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Certified Computer Proficiency Professional\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Computer Programming\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Web Design\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Certificate in Sustainable Wildlife Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tour and Travel Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Hospitality Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Food Production\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Diploma in Food Production\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Hospitality Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Pastry Bakery\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Food and Beverage Service\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Food Production, Sales and Service Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Food Production, Sales and Service Management\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Diploma in Food and Beverage Service\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Diploma in Pastry and Bakery\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Diploma in Housekeeping\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Craft in Food Production, Sales and Service Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Business Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Tourism Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Information Communication Technology\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Sales and Marketing\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Tour Guiding Administration\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Human Resource\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Certificate in Pastry baking & Decoration\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certified Computer Proficiency Professional\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Computer Programming\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Web Design\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Diploma in Hotel Operations\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tourism and Hospitality Entrepreneurship\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Leisure and Tourism Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Food and Beverage Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tour Guiding and Administration\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Sustainable Wildlife Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tourism and Business Studies\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Front Office Operation & Administration\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tourism Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tourism and Wildlife Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Sustainable Tourism and Wildlife\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tourism and Hospitality Entrepreneurship\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tourism and Resort Operations\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tour and Driver Guiding\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tour Guiding and Administration\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Hotel Operations\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Food and Beverage Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Front Office Operation & Administration\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tourism Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Wildlife Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Artisan in Cookery and Bakery\",\"level\":\"Artisan\",\"exam_body\":\"\"},{\"name\":\"Certificate in Food and Beverage Sales and Service\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Pastry Bakery\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Front Office Operations\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Ordinary/Foundation Diploma in Culinary Arts\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Ordinary/Foundation Diploma in Food and Beverage Service\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Ordinary/Foundation Diploma in Front Office Operations\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tour Guiding Administration\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tour and Driver Guide\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Craft in Human Resource Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Sales and Marketing\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Tourism Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Tour Guiding and Travel Operations\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Social Work and Community\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"}]",
+        "priorFlagged": true,
+        "verifiedValue": "[{\"name\":\"Food and Beverage Production and Service\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Tour Guiding and Travel Operations\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Business Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Computer Studies\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Food and Beverage Production, Sales and Service Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Housekeeping Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Human Resource Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Information Communication Technology\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Sales and Marketing\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Social Work and Community Development\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Tourism Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Food Production, Sales and Service Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Human Resource Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Sales and Marketing\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Tourism Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Social Work and Community Development\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Tour and Travel Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Hospitality Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Hospitality Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Food Production\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Food Production\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Hotel Operations\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Hotel Operations\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Tourism and Hospitality Entrepreneurship\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Tourism and Hospitality Entrepreneurship\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Leisure and Tourism Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Food and Beverage Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Food and Beverage Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Food and Beverage Sales and Service\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Tourism and Business Studies\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Tour Guiding and Administration\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Tour Guiding and Administration\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Front Office Operation & Administration\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Front Office Operation & Administration\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Front Office Operations\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Food and Beverage Service\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Pastry and Bakery\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Pastry Bakery\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Pastry Bakery\",\"level\":\"Certificate\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Pastry baking & Decoration\",\"level\":\"Certificate\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Housekeeping\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Food Production, Sales and Service Management\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Artisan in Cookery and Bakery\",\"level\":\"Artisan\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Ordinary/Foundation Diploma in Culinary Arts\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Ordinary/Foundation Diploma in Food and Beverage Service\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Ordinary/Foundation Diploma in Front Office Operations\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Tourism and Wildlife Management\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Sustainable Wildlife Management\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Sustainable Wildlife Management\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Wildlife Management\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Sustainable Tourism and Wildlife\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Tourism and Resort Operations\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Tour and Driver Guiding\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Tour and Driver Guide\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Certified Computer Proficiency Professional\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Computer Programming\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Web Design\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Certificate in Sustainable Wildlife Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tour and Travel Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Hospitality Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Food Production\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Diploma in Food Production\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Hospitality Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Pastry Bakery\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Food and Beverage Service\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Food Production, Sales and Service Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Food Production, Sales and Service Management\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Diploma in Food and Beverage Service\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Diploma in Pastry and Bakery\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Diploma in Housekeeping\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Craft in Food Production, Sales and Service Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Business Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Tourism Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Information Communication Technology\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Sales and Marketing\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Tour Guiding Administration\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Human Resource\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Certificate in Pastry baking & Decoration\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certified Computer Proficiency Professional\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Computer Programming\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Web Design\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Diploma in Hotel Operations\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tourism and Hospitality Entrepreneurship\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Leisure and Tourism Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Food and Beverage Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tour Guiding and Administration\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Sustainable Wildlife Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tourism and Business Studies\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Front Office Operation & Administration\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tourism Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tourism and Wildlife Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Sustainable Tourism and Wildlife\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tourism and Hospitality Entrepreneurship\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tourism and Resort Operations\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tour and Driver Guiding\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tour Guiding and Administration\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Hotel Operations\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Food and Beverage Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Front Office Operation & Administration\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tourism Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Wildlife Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Artisan in Cookery and Bakery\",\"level\":\"Artisan\",\"exam_body\":\"\"},{\"name\":\"Certificate in Food and Beverage Sales and Service\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Pastry Bakery\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Front Office Operations\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Ordinary/Foundation Diploma in Culinary Arts\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Ordinary/Foundation Diploma in Food and Beverage Service\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Ordinary/Foundation Diploma in Front Office Operations\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tour Guiding Administration\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tour and Driver Guide\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Craft in Human Resource Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Sales and Marketing\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Tourism Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Tour Guiding and Travel Operations\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Social Work and Community\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"}]",
+        "status": "match",
+        "confidence": "high",
+        "reasoning": "The extensive database courses list matches the accredited programs offered across the Schools of Hospitality, Tourism, ICT, and Business Management under KNEC, City and Guilds, ICM, and other examining bodies.",
+        "evidenceSnippet": "We have Four Operational Schools offering a variety of Courses in Hospitality, Tourism, ICT and Fashion.",
+        "sourceUrls": [
+          "https://www.amboseliinstitute.ac.ke"
+        ],
+        "decision": "accepted",
+        "finalValue": "[{\"name\":\"Food and Beverage Production and Service\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Tour Guiding and Travel Operations\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Business Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Computer Studies\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Food and Beverage Production, Sales and Service Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Housekeeping Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Human Resource Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Information Communication Technology\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Sales and Marketing\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Social Work and Community Development\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Tourism Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Food Production, Sales and Service Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Human Resource Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Sales and Marketing\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Tourism Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Social Work and Community Development\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Tour and Travel Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Hospitality Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Hospitality Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Food Production\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Food Production\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Hotel Operations\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Hotel Operations\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Tourism and Hospitality Entrepreneurship\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Tourism and Hospitality Entrepreneurship\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Leisure and Tourism Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Food and Beverage Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Food and Beverage Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Food and Beverage Sales and Service\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Tourism and Business Studies\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Tour Guiding and Administration\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Tour Guiding and Administration\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Front Office Operation & Administration\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Front Office Operation & Administration\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Front Office Operations\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Food and Beverage Service\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Pastry and Bakery\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Pastry Bakery\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Pastry Bakery\",\"level\":\"Certificate\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Pastry baking & Decoration\",\"level\":\"Certificate\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Housekeeping\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Food Production, Sales and Service Management\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Artisan in Cookery and Bakery\",\"level\":\"Artisan\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Ordinary/Foundation Diploma in Culinary Arts\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Ordinary/Foundation Diploma in Food and Beverage Service\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Ordinary/Foundation Diploma in Front Office Operations\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Tourism and Wildlife Management\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Sustainable Wildlife Management\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Sustainable Wildlife Management\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Wildlife Management\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Sustainable Tourism and Wildlife\",\"level\":\"Diploma\",\"exam_body\":\"internal\"},{\"name\":\"Tourism and Resort Operations\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Tour and Driver Guiding\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Tour and Driver Guide\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Certified Computer Proficiency Professional\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Computer Programming\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Web Design\",\"level\":\"Certificate\",\"exam_body\":\"internal\"},{\"name\":\"Certificate in Sustainable Wildlife Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tour and Travel Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Hospitality Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Food Production\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Diploma in Food Production\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Hospitality Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Pastry Bakery\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Food and Beverage Service\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Food Production, Sales and Service Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Food Production, Sales and Service Management\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Diploma in Food and Beverage Service\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Diploma in Pastry and Bakery\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Diploma in Housekeeping\",\"level\":\"Diploma\",\"exam_body\":\"City and Guilds\"},{\"name\":\"Craft in Food Production, Sales and Service Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Business Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Tourism Management\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Information Communication Technology\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Sales and Marketing\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Tour Guiding Administration\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Diploma in Human Resource\",\"level\":\"Diploma\",\"exam_body\":\"KNEC\"},{\"name\":\"Certificate in Pastry baking & Decoration\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certified Computer Proficiency Professional\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Computer Programming\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Web Design\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Diploma in Hotel Operations\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tourism and Hospitality Entrepreneurship\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Leisure and Tourism Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Food and Beverage Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tour Guiding and Administration\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Sustainable Wildlife Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tourism and Business Studies\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Front Office Operation & Administration\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tourism Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tourism and Wildlife Management\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Sustainable Tourism and Wildlife\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tourism and Hospitality Entrepreneurship\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tourism and Resort Operations\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tour and Driver Guiding\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tour Guiding and Administration\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Hotel Operations\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Food and Beverage Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Front Office Operation & Administration\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tourism Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Wildlife Management\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Artisan in Cookery and Bakery\",\"level\":\"Artisan\",\"exam_body\":\"\"},{\"name\":\"Certificate in Food and Beverage Sales and Service\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Pastry Bakery\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Certificate in Front Office Operations\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Ordinary/Foundation Diploma in Culinary Arts\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Ordinary/Foundation Diploma in Food and Beverage Service\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Ordinary/Foundation Diploma in Front Office Operations\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Diploma in Tour Guiding Administration\",\"level\":\"Diploma\",\"exam_body\":\"\"},{\"name\":\"Certificate in Tour and Driver Guide\",\"level\":\"Certificate\",\"exam_body\":\"\"},{\"name\":\"Craft in Human Resource Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Sales and Marketing\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Tourism Management\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Tour Guiding and Travel Operations\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"},{\"name\":\"Craft in Social Work and Community\",\"level\":\"Certificate\",\"exam_body\":\"KNEC\"}]"
+      }
+    ],
+    "sources": [
+      {
+        "uri": "https://www.amboseliinstitute.ac.ke",
+        "title": "www.amboseliinstitute.ac.ke",
+        "sourceType": "official_site"
+      },
+      {
+        "uri": "https://www.amboseliinstitute.ac.ke/elearning/",
+        "title": "www.amboseliinstitute.ac.ke",
+        "sourceType": "official_site"
+      },
+      {
+        "uri": "https://elearning.amboseliinstitute.ac.ke/",
+        "title": "elearning.amboseliinstitute.ac.ke",
+        "sourceType": "official_site"
+      },
+      {
+        "uri": "https://www.amboseliinstitute.ac.ke/academics/",
+        "title": "www.amboseliinstitute.ac.ke",
+        "sourceType": "official_site"
+      }
+    ]
+  }
+}
