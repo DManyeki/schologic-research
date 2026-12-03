@@ -1,5 +1,6 @@
 import type {
   ColumnFilterRule,
+  ColumnStateEntry,
   DatasetFormat,
   DatasetMeta,
   FieldMapping,
@@ -250,6 +251,8 @@ const PIPELINE_METADATA_COLUMNS = new Set([
   "institution_sources",
   "other_sources",
   "geo",
+  "locked_fields",
+  "column_state_jsonb",
 ]);
 
 export function inferColumnRole(key: string): FieldRole {
@@ -765,11 +768,63 @@ export function getPriorVerdictForField(
   );
 }
 
+export function parseLockedFieldList(val: unknown): string[] {
+  if (!val) return [];
+  if (Array.isArray(val)) {
+    return Array.from(new Set(val.map((v) => String(v ?? "").trim()).filter(Boolean)));
+  }
+  const str = String(val).trim();
+  if (!str || str === "[]" || str === "{}") return [];
+  if (str.startsWith("[")) {
+    try {
+      const parsed = JSON.parse(str);
+      if (Array.isArray(parsed)) {
+        return Array.from(new Set(parsed.map((v) => String(v ?? "").trim()).filter(Boolean)));
+      }
+    } catch {
+      // fall through
+    }
+  }
+  if (str.startsWith("{") && str.endsWith("}")) {
+    return Array.from(
+      new Set(
+        str
+          .slice(1, -1)
+          .split(",")
+          .map((s) => s.replace(/^"|"$/g, "").trim())
+          .filter(Boolean)
+      )
+    );
+  }
+  return [];
+}
+
+export function parseColumnStateMap(
+  val: unknown
+): Record<string, ColumnStateEntry> {
+  const parsed = safeParseJsonObj(val);
+  if (!parsed) return {};
+  return parsed as Record<string, ColumnStateEntry>;
+}
+
+export function isFieldLocked(
+  record: Pick<InstitutionRecord, "lockedFields">,
+  fieldKey: string
+): boolean {
+  const keyLower = fieldKey.trim().toLowerCase();
+  return (record.lockedFields ?? []).some(
+    (f) => f.trim().toLowerCase() === keyLower
+  );
+}
+
 export function getFieldNeedReason(
   record: InstitutionRecord,
   fieldKey: string,
   originalValue: string
 ): string | null {
+  if (isFieldLocked(record, fieldKey)) {
+    return null;
+  }
   const keyLower = fieldKey.trim().toLowerCase();
   const flaggedLower = record.flaggedFields.map((f) => f.trim().toLowerCase());
   const manualLower = (record.manualFlaggedFields ?? []).map((f) =>
@@ -836,6 +891,9 @@ export function isFieldEligibleForReinvestigation(
   fieldKey: string,
   originalValue: string
 ): boolean {
+  if (isFieldLocked(record, fieldKey)) {
+    return false;
+  }
   const keyLower = fieldKey.trim().toLowerCase();
   const manualLower = (record.manualFlaggedFields ?? []).map((f) =>
     f.trim().toLowerCase()
@@ -975,6 +1033,9 @@ export function buildInstitutionRecords(
         ? activeRaw.id.trim()
         : undefined;
 
+    const lockedFields = parseLockedFieldList(activeRaw.locked_fields);
+    const columnState = parseColumnStateMap(activeRaw.column_state_jsonb);
+
     return {
       id: prev?.id ?? neonId ?? `inst-${idx + 1}`,
       neonId: prev?.neonId ?? neonId,
@@ -989,6 +1050,8 @@ export function buildInstitutionRecords(
       priorNote,
       flaggedFields,
       manualFlaggedFields: prev?.manualFlaggedFields ?? [],
+      lockedFields,
+      columnState,
       priorFieldVerdicts,
       triageState,
       researcherHint: prev?.researcherHint ?? "",

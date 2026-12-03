@@ -12,6 +12,7 @@ import {
   FolderSearch,
   GitCompare,
   Loader2,
+  Lock,
   Play,
   RefreshCw,
   RotateCcw,
@@ -510,6 +511,7 @@ export const ConflictsSyncView: React.FC<ConflictsSyncViewProps> = ({
     const routeToReResearchFields: string[] = [];
 
     for (const f of activeDiff.fields) {
+      if (f.classification === "locked") continue;
       const sel = resMap[f.column];
       if (!sel) continue;
       if (sel.choice === "use_staged") {
@@ -591,7 +593,9 @@ export const ConflictsSyncView: React.FC<ConflictsSyncViewProps> = ({
       return activeDiff.fields.filter((f) => f.classification === "conflict");
     }
     if (diffFilter === "changes_and_conflicts") {
-      return activeDiff.fields.filter((f) => f.classification !== "unchanged");
+      return activeDiff.fields.filter(
+        (f) => f.classification !== "unchanged" && f.classification !== "locked"
+      );
     }
     return activeDiff.fields;
   }, [activeDiff, diffFilter]);
@@ -1115,7 +1119,7 @@ export const ConflictsSyncView: React.FC<ConflictsSyncViewProps> = ({
                         [
                           ["changes_and_conflicts", "Conflicts & Changes"],
                           ["conflicts_only", "Conflicts Only"],
-                          ["all", "All 23 Fields"],
+                          ["all", "All 24 Fields"],
                         ] as const
                       ).map(([mode, lbl]) => (
                         <button
@@ -1163,7 +1167,7 @@ export const ConflictsSyncView: React.FC<ConflictsSyncViewProps> = ({
                         Run Stage 1 Research (Preview)
                       </span>{" "}
                       above or switch to{" "}
-                      <span className="text-slate-200 font-medium">All 23 Fields</span>.
+                      <span className="text-slate-200 font-medium">All 24 Fields</span>.
                     </p>
                   </div>
                 ) : (
@@ -1175,30 +1179,39 @@ export const ConflictsSyncView: React.FC<ConflictsSyncViewProps> = ({
                         activeResearch?.sourcesByColumn?.[field.column] ?? [];
                       const detVerdict = activeDet?.fieldVerdicts?.[field.column];
 
-                      const statusColor =
-                        field.classification === "conflict"
-                          ? "text-amber-400"
-                          : field.classification === "auto_fill" ||
-                            field.classification === "auto_upgrade"
-                          ? "text-emerald-400"
-                          : "text-slate-400";
+                      const isLockedField = field.classification === "locked";
+                      const statusColor = isLockedField
+                        ? "text-emerald-400"
+                        : field.classification === "conflict"
+                        ? "text-amber-400"
+                        : field.classification === "auto_fill" ||
+                          field.classification === "auto_upgrade"
+                        ? "text-emerald-400"
+                        : "text-slate-400";
 
                       return (
                         <div
                           key={field.column}
                           className={`p-4 space-y-3 ${
-                            field.classification === "conflict"
+                            isLockedField
+                              ? "bg-emerald-950/10"
+                              : field.classification === "conflict"
                               ? "bg-amber-950/10"
                               : "bg-[#111827]"
                           }`}
                         >
                           <div className="flex flex-wrap items-center justify-between gap-3">
                             <div className="flex items-center gap-3 flex-wrap">
-                              <span className="font-mono text-xs font-semibold text-slate-100">
+                              <span className="font-mono text-xs font-semibold text-slate-100 inline-flex items-center gap-1.5">
+                                {isLockedField && (
+                                  <Lock className="w-3 h-3 text-emerald-400 shrink-0" />
+                                )}
                                 {field.column}
                               </span>
                               <span className={`font-mono text-[11px] font-semibold uppercase ${statusColor}`}>
-                                {field.classification.replace("_", " ")}
+                                {isLockedField
+                                  ? "LOCKED (SKIPPED)"
+                                  : field.classification.replace("_", " ")}
                               </span>
                               {detVerdict && (
                                 <span
@@ -1213,90 +1226,97 @@ export const ConflictsSyncView: React.FC<ConflictsSyncViewProps> = ({
                                   det:{detVerdict.status}
                                 </span>
                               )}
-                              {sel && (
+                              {!isLockedField && sel && (
                                 <span className="font-mono text-[11px] text-sky-300">
                                   Decision: {sel.choice.replace(/_/g, " ")}
                                 </span>
                               )}
                             </div>
 
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setFieldResolution(field.column, {
-                                    choice: "use_staged",
-                                  })
-                                }
-                                className={`px-2.5 py-1 text-[11px] font-medium rounded border transition-colors cursor-pointer ${
-                                  sel?.choice === "use_staged"
-                                    ? "bg-emerald-600 border-emerald-500 text-white"
-                                    : "bg-[#0B0F17] border-slate-700 text-slate-300 hover:border-slate-500"
-                                }`}
-                              >
-                                Use Staged
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setFieldResolution(field.column, {
-                                    choice: "keep_canonical",
-                                  })
-                                }
-                                className={`px-2.5 py-1 text-[11px] font-medium rounded border transition-colors cursor-pointer ${
-                                  sel?.choice === "keep_canonical"
-                                    ? "bg-slate-600 border-slate-400 text-white"
-                                    : "bg-[#0B0F17] border-slate-700 text-slate-300 hover:border-slate-500"
-                                }`}
-                              >
-                                Keep Canonical
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setEditingColumn(field.column);
-                                  setEditingDraft(
-                                    sel?.editedRaw ??
-                                      formatDiffVal(
-                                        field.stagedValue ?? field.canonicalValue
-                                      )
-                                  );
-                                }}
-                                className={`px-2.5 py-1 text-[11px] font-medium rounded border transition-colors cursor-pointer ${
-                                  sel?.choice === "edited"
-                                    ? "bg-sky-600 border-sky-500 text-white"
-                                    : "bg-[#0B0F17] border-slate-700 text-slate-300 hover:border-slate-500"
-                                }`}
-                              >
-                                Edit
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setFieldResolution(field.column, {
-                                    choice: "route_re_research",
-                                  })
-                                }
-                                className={`px-2.5 py-1 text-[11px] font-medium rounded border transition-colors cursor-pointer ${
-                                  sel?.choice === "route_re_research"
-                                    ? "bg-amber-600 border-amber-500 text-white"
-                                    : "bg-[#0B0F17] border-slate-700 text-slate-300 hover:border-slate-500"
-                                }`}
-                              >
-                                <RotateCcw className="w-3 h-3 inline mr-1" />
-                                Re-Research
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  onEscalateToGemini(activeRecord.id, field.column)
-                                }
-                                className="px-2.5 py-1 text-[11px] font-medium rounded border bg-sky-950/50 border-sky-800 text-sky-300 hover:bg-sky-900/60 transition-colors cursor-pointer"
-                              >
-                                <ArrowRight className="w-3 h-3 inline mr-1" />
-                                Escalate to Gemini
-                              </button>
-                            </div>
+                            {isLockedField ? (
+                              <div className="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-400/90">
+                                <Lock className="w-3 h-3" />
+                                <span>Protected · Unlock in Geo &amp; Logos</span>
+                              </div>
+                            ) : (
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setFieldResolution(field.column, {
+                                      choice: "use_staged",
+                                    })
+                                  }
+                                  className={`px-2.5 py-1 text-[11px] font-medium rounded border transition-colors cursor-pointer ${
+                                    sel?.choice === "use_staged"
+                                      ? "bg-emerald-600 border-emerald-500 text-white"
+                                      : "bg-[#0B0F17] border-slate-700 text-slate-300 hover:border-slate-500"
+                                  }`}
+                                >
+                                  Use Staged
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setFieldResolution(field.column, {
+                                      choice: "keep_canonical",
+                                    })
+                                  }
+                                  className={`px-2.5 py-1 text-[11px] font-medium rounded border transition-colors cursor-pointer ${
+                                    sel?.choice === "keep_canonical"
+                                      ? "bg-slate-600 border-slate-400 text-white"
+                                      : "bg-[#0B0F17] border-slate-700 text-slate-300 hover:border-slate-500"
+                                  }`}
+                                >
+                                  Keep Canonical
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setEditingColumn(field.column);
+                                    setEditingDraft(
+                                      sel?.editedRaw ??
+                                        formatDiffVal(
+                                          field.stagedValue ?? field.canonicalValue
+                                        )
+                                    );
+                                  }}
+                                  className={`px-2.5 py-1 text-[11px] font-medium rounded border transition-colors cursor-pointer ${
+                                    sel?.choice === "edited"
+                                      ? "bg-sky-600 border-sky-500 text-white"
+                                      : "bg-[#0B0F17] border-slate-700 text-slate-300 hover:border-slate-500"
+                                  }`}
+                                >
+                                  Edit
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setFieldResolution(field.column, {
+                                      choice: "route_re_research",
+                                    })
+                                  }
+                                  className={`px-2.5 py-1 text-[11px] font-medium rounded border transition-colors cursor-pointer ${
+                                    sel?.choice === "route_re_research"
+                                      ? "bg-amber-600 border-amber-500 text-white"
+                                      : "bg-[#0B0F17] border-slate-700 text-slate-300 hover:border-slate-500"
+                                  }`}
+                                >
+                                  <RotateCcw className="w-3 h-3 inline mr-1" />
+                                  Re-Research
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    onEscalateToGemini(activeRecord.id, field.column)
+                                  }
+                                  className="px-2.5 py-1 text-[11px] font-medium rounded border bg-sky-950/50 border-sky-800 text-sky-300 hover:bg-sky-900/60 transition-colors cursor-pointer"
+                                >
+                                  <ArrowRight className="w-3 h-3 inline mr-1" />
+                                  Escalate to Gemini
+                                </button>
+                              </div>
+                            )}
                           </div>
 
                           <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs">

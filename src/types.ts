@@ -118,6 +118,8 @@ export interface InstitutionRecord {
   priorNote: string;
   flaggedFields: string[];
   manualFlaggedFields: string[];
+  lockedFields: string[];
+  columnState: Record<string, ColumnStateEntry>;
   priorFieldVerdicts: Record<string, PriorFieldVerdict>;
   triageState: TriageState;
   researcherHint: string;
@@ -164,6 +166,9 @@ export interface NeonStatusPayload {
     firecrawlKeyVar: string | null;
     tavilyKeyVar: string | null;
     geminiKeyVar: string | null;
+    s3Configured?: boolean;
+    s3Bucket?: string | null;
+    s3PublicBaseUrl?: string | null;
     detectedKeyNames: string[];
   };
   evidence: {
@@ -179,6 +184,8 @@ export interface NeonStatusPayload {
     authMode: 'neon_auth_session' | 'static_jwt' | 'unauthenticated';
     counts: Record<string, number | null>;
     tablesAccessible: Record<string, boolean>;
+    lockSchemaReady?: boolean;
+    lockSchemaError?: string;
     error?: string;
   };
   session?: {
@@ -194,7 +201,8 @@ export interface SyncDiffField {
     | 'auto_fill'
     | 'auto_upgrade'
     | 'conflict'
-    | 'canonical_kept';
+    | 'canonical_kept'
+    | 'locked';
   canonicalValue: unknown;
   stagedValue: unknown;
   recommendedValue: unknown;
@@ -302,4 +310,178 @@ export interface DatasetMeta {
   importedAt: string;
   neonQueue?: NeonQueueName;
 }
+
+export interface GeoObject {
+  maps_url?: string | null;
+  place_id?: string | null;
+  plus_code?: string | null;
+  lat?: number | null;
+  lng?: number | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  formatted_address?: string | null;
+  business_status?: string | null;
+  source_url?: string | null;
+  observed_at?: string | null;
+  lane?: string | null;
+  [key: string]: unknown;
+}
+
+export type ColumnLifecycleStage =
+  | 'pending'
+  | 'staged_synced'
+  | 'researched'
+  | 'hosted'
+  | 'verified'
+  | 'locked';
+
+export interface ColumnStateEntry {
+  stage: ColumnLifecycleStage;
+  source?: string;
+  evidence_url?: string;
+  original_url?: string;
+  content_hash?: string;
+  locked_at?: string;
+  locked_by?: string;
+  unlocked_at?: string;
+  unlock_reason?: string;
+  updated_at?: string;
+}
+
+export type GeoLogoCohort =
+  | 'staged_sync'
+  | 'needs_research'
+  | 'logos'
+  | 'verify_lock'
+  | 'locked_archive';
+
+export type GeoValidationStatus =
+  | 'pass'
+  | 'county_mismatch'
+  | 'town_only'
+  | 'invalid_coords'
+  | 'missing';
+
+export interface GeoSyncCandidate {
+  source: 'neon_staging' | 'local_dossier' | 'both';
+  geo: GeoObject;
+  proposedLocation: string | null;
+  locationAction: 'keep_canonical' | 'backfill_empty' | 'replace_dirty' | 'none';
+  validationStatus: GeoValidationStatus;
+  validationNotes: string[];
+  distanceFromCountyKm?: number | null;
+}
+
+export interface GeoGroundingLink {
+  uri: string;
+  title: string;
+  kind: 'maps' | 'web';
+}
+
+export interface GeoResearchCandidate {
+  institutionId: string;
+  geo: GeoObject;
+  proposedLocation: string | null;
+  locationAction: 'keep_canonical' | 'backfill_empty' | 'replace_dirty' | 'none';
+  validationStatus: GeoValidationStatus;
+  validationNotes: string[];
+  groundingLinks: GeoGroundingLink[];
+  rawSummary: string;
+  modelUsed: string;
+  passUsed: 'google_maps' | 'google_search_fallback' | 'mixed';
+}
+
+export interface LogoCandidateItem {
+  url: string;
+  source: 'canonical' | 'neon_staging' | 'local_dossier' | 'website_scrape' | 'manual';
+  rejectedReason?: string;
+}
+
+export interface LogoOptimizationPreview {
+  institutionId: string;
+  sourceUrl: string;
+  format: 'webp' | 'svg';
+  mimeType: string;
+  originalBytes: number;
+  optimizedBytes: number;
+  width: number | null;
+  height: number | null;
+  hasAlpha: boolean;
+  contentHash: string;
+  targetKey: string;
+  targetPublicUrl: string;
+  previewDataUrl: string;
+}
+
+export interface ColumnVerifyCheck {
+  column: 'geo' | 'location' | 'logo_url';
+  passed: boolean;
+  alreadyLocked: boolean;
+  status: 'confirmed' | 'contradicted' | 'unverified';
+  rationale: string;
+  evidenceUrl?: string;
+}
+
+export interface GeoLogoRowItem {
+  id: string;
+  name: string;
+  county: string;
+  town: string;
+  website: string;
+  location: string;
+  geo: GeoObject;
+  logo_url: string;
+  locked_fields: string[];
+  column_state_jsonb: Record<string, ColumnStateEntry>;
+  verified_fields_jsonb: Record<string, unknown>;
+  hasCanonicalGeo: boolean;
+  hasMapsUrl: boolean;
+  hasGeoCoords: boolean;
+  isGeoComplete: boolean;
+  geoCompleteness: 'complete' | 'partial_no_coords' | 'partial_no_maps_url' | 'missing';
+  hasCleanLocation: boolean;
+  isLogoSelfHosted: boolean;
+  geoLocked: boolean;
+  locationLocked: boolean;
+  logoLocked: boolean;
+  stagedCandidate: GeoSyncCandidate | null;
+  logoCandidates: LogoCandidateItem[];
+  cohorts: GeoLogoCohort[];
+}
+
+export interface GeoLogoOverviewPayload {
+  readiness: {
+    neonConnected: boolean;
+    lockSchemaReady: boolean;
+    lockSchemaError?: string;
+    migrationSql: string;
+    s3Configured: boolean;
+    s3Bucket: string | null;
+    s3PublicBaseUrl: string | null;
+    s3MissingVars: string[];
+    geminiConfigured: boolean;
+  };
+  metrics: {
+    totalInstitutions: number;
+    geoCompleteCount: number;
+    geoPartialCount: number;
+    geoSyncedCount: number;
+    mapsUrlCount: number;
+    geoCoordsCount: number;
+    missingGeoCount: number;
+    stagedReadyCount: number;
+    locationFilledCount: number;
+    locationCleanCount: number;
+    logoPresentCount: number;
+    logosSelfHostedCount: number;
+    geoLockedCount: number;
+    locationLockedCount: number;
+    logoLockedCount: number;
+    allThreeLockedCount: number;
+  };
+  cohortCounts: Record<GeoLogoCohort, number>;
+  rows: GeoLogoRowItem[];
+  sourceMode: 'neon' | 'local_dossiers_only';
+}
+
 

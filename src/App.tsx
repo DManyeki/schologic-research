@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { TopBar, type WorkspaceTab } from "./components/TopBar";
 import { ImportSchemaView } from "./components/ImportSchemaView";
+import { GeoLogosView } from "./components/GeoLogosView";
 import { ConflictsSyncView } from "./components/ConflictsSyncView";
 import {
   QueueSidebar,
@@ -635,9 +636,16 @@ export default function App() {
     ).trim();
     if (!instId) return;
 
+    const lockedSet = new Set(
+      (updatedRecord.lockedFields ?? []).map((f) => f.toLowerCase())
+    );
     const updates: Record<string, unknown> = {};
     for (const m of mappings) {
-      if (m.verifyEnabled && m.key in updatedRecord.raw) {
+      if (
+        m.verifyEnabled &&
+        m.key in updatedRecord.raw &&
+        !lockedSet.has(m.key.toLowerCase())
+      ) {
         updates[m.key] = updatedRecord.raw[m.key];
       }
     }
@@ -1482,6 +1490,14 @@ export default function App() {
           }}
           onProceedToConflicts={() => setActiveTab("conflicts")}
           onResetWorkspace={handleResetWorkspace}
+        />
+      )}
+
+      {activeTab === "geo_logos" && (
+        <GeoLogosView
+          neonAuthHeader={neonAuthHeader}
+          onGoToConnect={() => setActiveTab("import")}
+          onRefreshNeonStatus={() => refreshNeonStatus()}
         />
       )}
 

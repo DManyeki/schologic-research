@@ -1,4 +1,5 @@
 import crypto from "crypto";
+import { ListBucketsCommand, S3Client } from "@aws-sdk/client-s3";
 
 export type PipelineQueueName =
   | "research"
@@ -48,6 +49,189 @@ function pickEnv(candidates: string[]): EnvSlotResult {
   return { varName: null, value: "" };
 }
 
+export const LOCK_SCHEMA_MIGRATION_SQL = `ALTER TABLE public.institutions
+  ADD COLUMN IF NOT EXISTS locked_fields text[] NOT NULL DEFAULT '{}'::text[],
+  ADD COLUMN IF NOT EXISTS column_state_jsonb jsonb NOT NULL DEFAULT '{}'::jsonb;
+
+CREATE INDEX IF NOT EXISTS idx_institutions_locked_fields_gin
+  ON public.institutions USING gin (locked_fields);`;
+
+export interface S3BucketConfig {
+  configured: boolean;
+  endpoint: string;
+  bucket: string;
+  region: string;
+  accessKeyId: string;
+  secretAccessKey: string;
+  publicBaseUrl: string;
+  forcePathStyle: boolean;
+  missingVars: string[];
+  discoveryError?: string;
+}
+
+let cachedDiscoveredBucket: {
+  cacheKey: string;
+  bucket: string;
+  error?: string;
+} | null = null;
+
+function shouldForcePathStyle(endpoint: string): boolean {
+  const override = pickEnv(["AWS_S3_FORCE_PATH_STYLE", "S3_FORCE_PATH_STYLE"]).value.toLowerCase();
+  if (override === "true" || override === "1") return true;
+  if (override === "false" || override === "0") return false;
+  return !/amazonaws\.com|storage\.tigris\.dev|storageapi\.dev/i.test(endpoint);
+}
+
+export function getS3BucketConfig(): S3BucketConfig {
+  const rawEndpoint = pickEnv([
+    "AWS_ENDPOINT_URL_S3",
+    "S3_ENDPOINT",
+    "R2_ENDPOINT",
+    "TIGRIS_ENDPOINT",
+    "BUCKET_ENDPOINT",
+  ]).value;
+  let endpoint = rawEndpoint.replace(/\/+$/, "");
+
+  let bucket = pickEnv([
+    "AWS_S3_BUCKET",
+    "S3_BUCKET",
+    "S3_BUCKET_NAME",
+    "BUCKET_NAME",
+    "R2_BUCKET",
+    "TIGRIS_BUCKET",
+  ]).value;
+
+  // If AWS_ENDPOINT_URL_S3 includes a bucket path (e.g. https://host/my-bucket), extract it automatically
+  if (endpoint && !bucket) {
+    try {
+      const parsed = new URL(endpoint);
+      const pathSegments = parsed.pathname.split("/").filter(Boolean);
+      if (pathSegments.length > 0) {
+        bucket = pathSegments[0];
+        endpoint = parsed.origin;
+      }
+    } catch {
+      // Keep raw endpoint string if not parseable yet
+    }
+  }
+
+  const region =
+    pickEnv(["AWS_REGION", "S3_REGION", "R2_REGION", "TIGRIS_REGION"]).value ||
+    "eu-central-1";
+  const accessKeyId = pickEnv([
+    "AWS_ACCESS_KEY_ID",
+    "S3_ACCESS_KEY_ID",
+    "R2_ACCESS_KEY_ID",
+    "TIGRIS_ACCESS_KEY_ID",
+  ]).value;
+  const secretAccessKey = pickEnv([
+    "AWS_SECRET_ACCESS_KEY",
+    "S3_SECRET_ACCESS_KEY",
+    "R2_SECRET_ACCESS_KEY",
+    "TIGRIS_SECRET_ACCESS_KEY",
+  ]).value;
+
+  const cacheKey = `${endpoint}|${accessKeyId}|${region}`;
+  let discoveryError: string | undefined;
+  if (!bucket && cachedDiscoveredBucket && cachedDiscoveredBucket.cacheKey === cacheKey) {
+    bucket = cachedDiscoveredBucket.bucket;
+    discoveryError = cachedDiscoveredBucket.error;
+  }
+
+  const explicitPublicBaseUrl = pickEnv([
+    "AWS_S3_PUBLIC_BASE_URL",
+    "S3_PUBLIC_BASE_URL",
+    "BUCKET_PUBLIC_URL",
+    "R2_PUBLIC_URL",
+    "R2_PUBLIC_BASE_URL",
+    "LOGO_PUBLIC_BASE_URL",
+  ]).value.replace(/\/+$/, "");
+
+  const forcePathStyle = shouldForcePathStyle(endpoint);
+
+  let publicBaseUrl = explicitPublicBaseUrl;
+  if (!publicBaseUrl && endpoint && bucket) {
+    try {
+      const parsed = new URL(endpoint);
+      if (!forcePathStyle && !parsed.hostname.startsWith(`${bucket}.`)) {
+        publicBaseUrl = `${parsed.protocol}//${bucket}.${parsed.host}`;
+      } else {
+        publicBaseUrl = `${endpoint}/${bucket}`;
+      }
+    } catch {
+      publicBaseUrl = `${endpoint}/${bucket}`;
+    }
+  }
+
+  const missingVars: string[] = [];
+  if (!endpoint) missingVars.push("AWS_ENDPOINT_URL_S3");
+  if (!accessKeyId) missingVars.push("AWS_ACCESS_KEY_ID");
+  if (!secretAccessKey) missingVars.push("AWS_SECRET_ACCESS_KEY");
+
+  return {
+    configured: missingVars.length === 0,
+    endpoint,
+    bucket,
+    region,
+    accessKeyId,
+    secretAccessKey,
+    publicBaseUrl,
+    forcePathStyle,
+    missingVars,
+    ...(discoveryError ? { discoveryError } : {}),
+  };
+}
+
+export function createS3Client(cfg: S3BucketConfig): S3Client {
+  return new S3Client({
+    region: cfg.region || "eu-central-1",
+    endpoint: cfg.endpoint,
+    credentials: {
+      accessKeyId: cfg.accessKeyId,
+      secretAccessKey: cfg.secretAccessKey,
+    },
+    forcePathStyle: cfg.forcePathStyle,
+  });
+}
+
+export async function resolveS3BucketConfig(): Promise<S3BucketConfig> {
+  const cfg = getS3BucketConfig();
+  if (!cfg.configured || cfg.bucket) {
+    return cfg;
+  }
+
+  const cacheKey = `${cfg.endpoint}|${cfg.accessKeyId}|${cfg.region}`;
+  if (cachedDiscoveredBucket && cachedDiscoveredBucket.cacheKey === cacheKey) {
+    return cfg;
+  }
+
+  try {
+    const client = createS3Client(cfg);
+    const out = await client.send(new ListBucketsCommand({}));
+    const firstBucket = out.Buckets?.find((b) => Boolean(b.Name?.trim()))?.Name?.trim() || "";
+    if (firstBucket) {
+      cachedDiscoveredBucket = { cacheKey, bucket: firstBucket };
+    } else {
+      cachedDiscoveredBucket = {
+        cacheKey,
+        bucket: "",
+        error: "No buckets returned by ListBuckets. Set AWS_S3_BUCKET if needed.",
+      };
+    }
+  } catch (err) {
+    cachedDiscoveredBucket = {
+      cacheKey,
+      bucket: "",
+      error:
+        err instanceof Error
+          ? `Bucket auto-discovery failed (${err.message}). Set AWS_S3_BUCKET or include /<bucket> in AWS_ENDPOINT_URL_S3.`
+          : "Bucket auto-discovery failed. Set AWS_S3_BUCKET.",
+    };
+  }
+
+  return getS3BucketConfig();
+}
+
 export function inspectPipelineEnvVars(): {
   neonUrlVar: string | null;
   neonAuthUrlVar: string | null;
@@ -56,6 +240,9 @@ export function inspectPipelineEnvVars(): {
   firecrawlKeyVar: string | null;
   tavilyKeyVar: string | null;
   geminiKeyVar: string | null;
+  s3Configured: boolean;
+  s3Bucket: string | null;
+  s3PublicBaseUrl: string | null;
   detectedKeyNames: string[];
 } {
   const neonUrl = pickEnv([
@@ -94,12 +281,15 @@ export function inspectPipelineEnvVars(): {
     "GEMINI_API_KEY2",
     "GEMINI_API_KEY",
     "gemini_api_key",
+    "GOOGLE_API_KEY",
+    "API_KEY",
   ]);
+  const s3Cfg = getS3BucketConfig();
 
   const detectedKeyNames = Object.keys(process.env)
     .filter(
       (k) =>
-        /(neon|data_api|firecrawl|tavily|command_?code|bucket|r2_|gemini)/i.test(
+        /(neon|data_api|firecrawl|tavily|command_?code|bucket|r2_|s3_|tigris|gemini|aws_)/i.test(
           k
         ) && Boolean(process.env[k]?.trim())
     )
@@ -113,6 +303,9 @@ export function inspectPipelineEnvVars(): {
     firecrawlKeyVar: fcKey.varName,
     tavilyKeyVar: tavilyKey.varName,
     geminiKeyVar: geminiKey.varName,
+    s3Configured: s3Cfg.configured,
+    s3Bucket: s3Cfg.bucket || null,
+    s3PublicBaseUrl: s3Cfg.publicBaseUrl || null,
     detectedKeyNames,
   };
 }
@@ -693,6 +886,33 @@ const QUEUE_FILTERS: Record<PipelineQueueName, Record<string, string>> = {
   },
 };
 
+export async function probeLockSchemaReady(
+  sessionToken?: string | null
+): Promise<{ ready: boolean; error?: string }> {
+  try {
+    const res = await neonRequest<unknown[]>("institutions", {
+      method: "GET",
+      query: {
+        select: "id,locked_fields,column_state_jsonb",
+        limit: "1",
+      },
+      sessionToken,
+    });
+    if (res.ok) {
+      return { ready: true };
+    }
+    return {
+      ready: false,
+      error: res.error || "Lock columns locked_fields / column_state_jsonb not found.",
+    };
+  } catch (err) {
+    return {
+      ready: false,
+      error: err instanceof Error ? err.message : "Unable to probe lock schema.",
+    };
+  }
+}
+
 export async function getNeonQueueCounts(
   sessionToken?: string | null
 ): Promise<{
@@ -701,6 +921,8 @@ export async function getNeonQueueCounts(
   authMode: "neon_auth_session" | "static_jwt" | "unauthenticated";
   counts: Record<string, number | null>;
   tablesAccessible: Record<string, boolean>;
+  lockSchemaReady: boolean;
+  lockSchemaError?: string;
   error?: string;
 }> {
   let cfgHost = "";
@@ -715,6 +937,7 @@ export async function getNeonQueueCounts(
       authMode: "unauthenticated",
       counts: {},
       tablesAccessible: {},
+      lockSchemaReady: false,
       error: err instanceof Error ? err.message : "Neon Data API not configured.",
     };
   }
@@ -764,18 +987,21 @@ export async function getNeonQueueCounts(
     institutions: counts.all !== null,
   };
 
-  for (const tbl of [
-    "institution_research_staging",
-    "source_evidence",
-    "research_runs",
-  ]) {
-    const probe = await neonRequest<unknown[]>(tbl, {
-      method: "GET",
-      query: { select: "*", limit: "1" },
-      sessionToken,
-    });
-    tablesAccessible[tbl] = probe.ok;
-  }
+  const [lockProbe] = await Promise.all([
+    tablesAccessible.institutions
+      ? probeLockSchemaReady(sessionToken)
+      : Promise.resolve({ ready: false, error: undefined }),
+    ...["institution_research_staging", "source_evidence", "research_runs"].map(
+      async (tbl) => {
+        const probe = await neonRequest<unknown[]>(tbl, {
+          method: "GET",
+          query: { select: "*", limit: "1" },
+          sessionToken,
+        });
+        tablesAccessible[tbl] = probe.ok;
+      }
+    ),
+  ]);
 
   return {
     connected: tablesAccessible.institutions,
@@ -783,6 +1009,8 @@ export async function getNeonQueueCounts(
     authMode,
     counts,
     tablesAccessible,
+    lockSchemaReady: lockProbe.ready,
+    ...(lockProbe.error ? { lockSchemaError: lockProbe.error } : {}),
     ...(firstError && !tablesAccessible.institutions
       ? { error: firstError }
       : {}),
@@ -923,6 +1151,37 @@ export async function fetchInstitutionBundle(
   };
 }
 
+export async function fetchInstitutionRow(
+  institutionId: string,
+  sessionToken?: string | null
+): Promise<Record<string, unknown> | null> {
+  const cleanId = String(institutionId || "").trim();
+  if (!/^[A-Za-z0-9._-]{2,120}$/.test(cleanId)) {
+    throw new Error("Invalid institution ID format.");
+  }
+
+  const instRes = await neonRequest<Array<Record<string, unknown>>>(
+    "institutions",
+    {
+      query: { select: "*", id: `eq.${cleanId}`, limit: "1" },
+      sessionToken,
+    }
+  );
+
+  if (!instRes.ok) {
+    throw new Error(instRes.error || "Failed to load institution from Neon.");
+  }
+  return instRes.data?.[0] ?? null;
+}
+
+export function isNeonSchemaCacheLockColumnError(message: string): boolean {
+  const lower = String(message || "").toLowerCase();
+  return (
+    (lower.includes("schema cache") || lower.includes("pgrst204")) &&
+    (lower.includes("column_state_jsonb") || lower.includes("locked_fields"))
+  );
+}
+
 export async function patchInstitutionInNeon(
   institutionId: string,
   patch: Record<string, unknown>,
@@ -948,6 +1207,43 @@ export async function patchInstitutionInNeon(
     throw new Error(res.error || "Failed to update institution in Neon.");
   }
   return res.data?.[0] ?? {};
+}
+
+export async function patchInstitutionResilient(
+  institutionId: string,
+  patch: Record<string, unknown>,
+  sessionToken?: string | null,
+  options?: { allowDropColumnState?: boolean }
+): Promise<{
+  institution: Record<string, unknown>;
+  droppedColumnState: boolean;
+}> {
+  try {
+    const institution = await patchInstitutionInNeon(
+      institutionId,
+      patch,
+      sessionToken
+    );
+    return { institution, droppedColumnState: false };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    if (isNeonSchemaCacheLockColumnError(msg)) {
+      if (options?.allowDropColumnState && "column_state_jsonb" in patch) {
+        const retryPatch = { ...patch };
+        delete retryPatch.column_state_jsonb;
+        const institution = await patchInstitutionInNeon(
+          institutionId,
+          retryPatch,
+          sessionToken
+        );
+        return { institution, droppedColumnState: true };
+      }
+      throw new Error(
+        `Neon Data API schema cache does not yet allow updating locked_fields / column_state_jsonb (${msg}). Run "NOTIFY pgrst, 'reload schema';" (and if needed "GRANT SELECT, UPDATE ON public.institutions TO authenticated;") in the Neon SQL Editor, then retry.`
+      );
+    }
+    throw err;
+  }
 }
 
 export async function upsertStagingInNeon(
@@ -982,6 +1278,78 @@ export async function upsertStagingInNeon(
     );
   }
   return res.data?.[0] ?? {};
+}
+
+export async function fetchAllInstitutionsWithStaging(
+  sessionToken?: string | null,
+  maxRows = 5000
+): Promise<{
+  rows: Array<Record<string, unknown>>;
+  stagingById: Record<string, Record<string, unknown>>;
+  lockSchemaReady: boolean;
+  lockSchemaError?: string;
+}> {
+  const lockProbe = await probeLockSchemaReady(sessionToken);
+  const selectCols = lockProbe.ready
+    ? "id,name,county,town,region,website,location,geo,logo_url,locked_fields,column_state_jsonb,verified_fields_jsonb,target_fields,verification_status,sync_status,sources,updated_at"
+    : "id,name,county,town,region,website,location,geo,logo_url,verified_fields_jsonb,target_fields,verification_status,sync_status,sources,updated_at";
+
+  const rows: Array<Record<string, unknown>> = [];
+  const pageSize = 250;
+  let offset = 0;
+
+  while (rows.length < maxRows) {
+    const res = await neonRequest<Array<Record<string, unknown>>>("institutions", {
+      method: "GET",
+      query: {
+        select: selectCols,
+        duplicate_of: "is.null",
+        order: "name.asc,id.asc",
+        limit: String(Math.min(pageSize, maxRows - rows.length)),
+        offset: String(offset),
+      },
+      sessionToken,
+    });
+    if (!res.ok) {
+      throw new Error(res.error || "Failed to fetch institutions from Neon.");
+    }
+    const batch = Array.isArray(res.data) ? res.data : [];
+    rows.push(...batch);
+    if (batch.length < pageSize) break;
+    offset += batch.length;
+  }
+
+  const stagingById: Record<string, Record<string, unknown>> = {};
+  let stgOffset = 0;
+  while (stgOffset < maxRows) {
+    const stgRes = await neonRequest<Array<Record<string, unknown>>>(
+      "institution_research_staging",
+      {
+        method: "GET",
+        query: {
+          select: "*",
+          order: "institution_id.asc",
+          limit: String(pageSize),
+          offset: String(stgOffset),
+        },
+        sessionToken,
+      }
+    );
+    if (!stgRes.ok || !Array.isArray(stgRes.data)) break;
+    for (const s of stgRes.data) {
+      const iid = String(s.institution_id || "").trim();
+      if (iid) stagingById[iid] = s;
+    }
+    if (stgRes.data.length < pageSize) break;
+    stgOffset += stgRes.data.length;
+  }
+
+  return {
+    rows,
+    stagingById,
+    lockSchemaReady: lockProbe.ready,
+    lockSchemaError: lockProbe.error,
+  };
 }
 
 export async function insertResearchRunInNeon(

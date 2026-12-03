@@ -1,6 +1,6 @@
 import React from "react";
 
-export type WorkspaceTab = "import" | "conflicts" | "triage" | "export";
+export type WorkspaceTab = "import" | "geo_logos" | "conflicts" | "triage" | "export";
 
 interface TopBarProps {
   activeTab: WorkspaceTab;
@@ -21,9 +21,10 @@ export const TopBar: React.FC<TopBarProps> = ({
 }) => {
   const navItems: Array<{ id: WorkspaceTab; label: string; count?: number }> = [
     { id: "import", label: "1. Connect & Queue" },
-    { id: "conflicts", label: "2. Research & Conflicts", count: conflictCount },
-    { id: "triage", label: "3. Gemini Verifier" },
-    { id: "export", label: "4. Export" },
+    { id: "geo_logos", label: "2. Geo & Logos" },
+    { id: "conflicts", label: "3. Research & Conflicts", count: conflictCount },
+    { id: "triage", label: "4. Gemini Verifier" },
+    { id: "export", label: "5. Export" },
   ];
 
   return (

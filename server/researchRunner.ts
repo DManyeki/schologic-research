@@ -3,6 +3,7 @@ import { readInstitutionDossier } from "./evidenceStore.ts";
 import {
   computeStagingDiffAndConflicts,
   flatten4RootToColumns,
+  parseLockedFields,
   validate4RootPayload,
   type SyncDiffField,
 } from "./pipelineEngine.ts";
@@ -154,6 +155,7 @@ function buildCompactSnapshot(inst: Record<string, unknown>): Record<string, unk
     "sync_status",
     "verification_status",
     "target_fields",
+    "locked_fields",
     "conflict",
   ];
   for (const k of keep) {
@@ -254,8 +256,14 @@ CRITICAL RULES:
 - has_elearning & has_distance_learning MUST be ["verified"|"implied"|"none", "<reasoning>"].
 - For courses: map Craft->Certificate, Level 3->Artisan, Level 4->Certificate, Level 5->Diploma, Level 6->Higher Diploma. University senate exams -> "internal". Never drop stored courses.`;
 
+  const lockedFields = parseLockedFields(inst);
+  const lockedInstruction =
+    lockedFields.length > 0
+      ? `\n- LOCKED COLUMNS (DO NOT MODIFY): [${lockedFields.join(", ")}]. Copy existing canonical values or leave null; locked columns are protected from re-research.`
+      : "";
+
   const userPrompt = `INSTITUTION SNAPSHOT:
-${JSON.stringify(snapshot, null, 2)}
+${JSON.stringify(snapshot, null, 2)}${lockedInstruction}
 
 PRE-FETCHED DOSSIER (data/evidence/institutions/${instId}/dossier.json):
 ${dossierBlock}
@@ -356,6 +364,10 @@ Return valid JSON only.`;
 
   const { columns: flattenedColumns, sourcesByColumn } =
     flatten4RootToColumns(payload4Root);
+
+  for (const lf of lockedFields) {
+    delete flattenedColumns[lf];
+  }
 
   const diff = computeStagingDiffAndConflicts(inst, flattenedColumns);
 

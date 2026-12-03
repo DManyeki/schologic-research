@@ -15,12 +15,15 @@ import {
   authenticateWithNeonAuth,
   extractBearerSessionToken,
   fetchInstitutionBundle,
+  fetchInstitutionRow,
   fetchQueueInstitutions,
   getNeonQueueCounts,
   getSessionUserInfo,
   insertResearchRunInNeon,
   inspectPipelineEnvVars,
   patchInstitutionInNeon,
+  patchInstitutionResilient,
+  probeLockSchemaReady,
   probeNeonAuthCapabilities,
   revokeNeonSession,
   upsertStagingInNeon,
@@ -34,9 +37,27 @@ import {
 import {
   computeStagingDiffAndConflicts,
   evaluateDeterministicVerification,
+  filterUnlockedUpdates,
+  mergeVerifiedFieldsPreservingLocked,
+  parseColumnState,
+  parseLockedFields,
   PROFILE_COLUMNS,
+  stripLockedFromTargetFields,
 } from "./server/pipelineEngine.ts";
 import { runStage1Research } from "./server/researchRunner.ts";
+import {
+  buildGeoLogoOverview,
+  isCleanLocationString,
+  normalizeGeoPayload,
+  researchGeoWithGemini,
+} from "./server/geoLogoPipeline.ts";
+import {
+  discoverLogosFromWebsite,
+  fetchAndOptimizeRemoteLogo,
+  optimizeLogoBuffer,
+  uploadOptimizedLogoToBucket,
+  verifyTargetColumnsLive,
+} from "./server/logoService.ts";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -64,6 +85,8 @@ function getApiKeyCandidates(): ApiKeyCandidate[] {
     { label: "GEMINI_API_KEY2", value: process.env.GEMINI_API_KEY2 },
     { label: "GEMINI_API_KEY", value: process.env.GEMINI_API_KEY },
     { label: "gemini_api_key", value: process.env.gemini_api_key },
+    { label: "GOOGLE_API_KEY", value: process.env.GOOGLE_API_KEY },
+    { label: "API_KEY", value: process.env.API_KEY },
   ];
   const seen = new Set<string>();
   const out: ApiKeyCandidate[] = [];
@@ -1060,19 +1083,24 @@ app.post("/api/pipeline/sync-apply", async (req, res) => {
       return;
     }
 
-    const patch: Record<string, unknown> = {};
-    for (const col of PROFILE_COLUMNS) {
-      if (col in body.updates) {
-        patch[col] = body.updates[col];
-      }
-    }
+    const lockedFields = parseLockedFields(bundle.institution);
+    const { allowed: unlockedUpdates, skippedLocked } = filterUnlockedUpdates(
+      bundle.institution,
+      body.updates,
+      PROFILE_COLUMNS
+    );
+
+    const patch: Record<string, unknown> = { ...unlockedUpdates };
 
     const remainingConflicts = Array.isArray(body.remainingConflicts)
       ? body.remainingConflicts
       : [];
-    const routeFields = Array.isArray(body.routeToReResearchFields)
-      ? body.routeToReResearchFields
-      : [];
+    const routeFields = stripLockedFromTargetFields(
+      Array.isArray(body.routeToReResearchFields)
+        ? body.routeToReResearchFields
+        : [],
+      lockedFields
+    );
 
     patch.conflict = remainingConflicts;
     if (routeFields.length > 0) {
@@ -1084,7 +1112,9 @@ app.post("/api/pipeline/sync-apply", async (req, res) => {
       patch.sync_status = "conflict";
     } else {
       patch.sync_status = "applied";
-      patch.verification_status = "unverified";
+      if (Object.keys(unlockedUpdates).length > 0) {
+        patch.verification_status = "unverified";
+      }
       patch.target_fields = [];
     }
     patch.last_writer = "sync";
@@ -1092,10 +1122,14 @@ app.post("/api/pipeline/sync-apply", async (req, res) => {
     const prevLog = Array.isArray(bundle.institution.changelog_jsonb)
       ? (bundle.institution.changelog_jsonb as Array<Record<string, unknown>>)
       : [];
-    if (body.changelogEntry) {
+    if (body.changelogEntry || skippedLocked.length > 0) {
       patch.changelog_jsonb = [
         ...prevLog.slice(-24),
-        { ...body.changelogEntry, applied_at: new Date().toISOString() },
+        {
+          ...(body.changelogEntry ?? { actor: "veritashe:sync" }),
+          ...(skippedLocked.length > 0 ? { skipped_locked: skippedLocked } : {}),
+          applied_at: new Date().toISOString(),
+        },
       ];
     }
 
@@ -1104,7 +1138,7 @@ app.post("/api/pipeline/sync-apply", async (req, res) => {
       patch,
       sessionToken
     );
-    res.json({ success: true, institution: updated });
+    res.json({ success: true, institution: updated, skippedLocked });
   } catch (err) {
     res.status(500).json({
       error:
@@ -1136,18 +1170,24 @@ app.post("/api/pipeline/verify-deterministic", async (req, res) => {
     }
 
     const verification = evaluateDeterministicVerification(inst);
+    const lockedFields = parseLockedFields(inst);
 
     let updated: Record<string, unknown> | null = null;
     if (body.saveToNeon && verification.institutionId) {
-      const flaggedTargets = [
-        ...verification.contradictedFields,
-        ...verification.unverifiedFields,
-      ];
+      const flaggedTargets = stripLockedFromTargetFields(
+        [...verification.contradictedFields, ...verification.unverifiedFields],
+        lockedFields
+      );
+      const mergedVerified = mergeVerifiedFieldsPreservingLocked(
+        inst.verified_fields_jsonb,
+        verification.fieldVerdicts,
+        lockedFields
+      );
       updated = await patchInstitutionInNeon(
         verification.institutionId,
         {
           verification_status: verification.recommendedVerificationStatus,
-          verified_fields_jsonb: verification.fieldVerdicts,
+          verified_fields_jsonb: mergedVerified,
           target_fields:
             verification.recommendedVerificationStatus === "verified"
               ? []
@@ -1194,17 +1234,23 @@ app.post("/api/neon/commit-verification", async (req, res) => {
       return;
     }
 
-    const patch: Record<string, unknown> = {};
-    for (const col of PROFILE_COLUMNS) {
-      if (col in (body.updates ?? {})) {
-        patch[col] = body.updates[col];
-      }
-    }
+    const lockedFields = parseLockedFields(bundle.institution);
+    const { allowed: unlockedUpdates, skippedLocked } = filterUnlockedUpdates(
+      bundle.institution,
+      body.updates ?? {},
+      PROFILE_COLUMNS
+    );
+
+    const patch: Record<string, unknown> = { ...unlockedUpdates };
     if (body.verificationStatus) {
       patch.verification_status = body.verificationStatus;
     }
     if (body.verifiedFieldsJsonb) {
-      patch.verified_fields_jsonb = body.verifiedFieldsJsonb;
+      patch.verified_fields_jsonb = mergeVerifiedFieldsPreservingLocked(
+        bundle.institution.verified_fields_jsonb,
+        body.verifiedFieldsJsonb,
+        lockedFields
+      );
     }
     if (body.validation) {
       patch.validation = body.validation;
@@ -1213,17 +1259,24 @@ app.post("/api/neon/commit-verification", async (req, res) => {
       patch.sources = body.sources;
     }
     if (Array.isArray(body.targetFields)) {
-      patch.target_fields = body.targetFields;
+      patch.target_fields = stripLockedFromTargetFields(
+        body.targetFields,
+        lockedFields
+      );
     }
     patch.last_writer = "verify";
 
-    if (body.changelogEntry) {
+    if (body.changelogEntry || skippedLocked.length > 0) {
       const prevLog = Array.isArray(bundle.institution.changelog_jsonb)
         ? (bundle.institution.changelog_jsonb as Array<Record<string, unknown>>)
         : [];
       patch.changelog_jsonb = [
         ...prevLog.slice(-24),
-        { ...body.changelogEntry, saved_at: new Date().toISOString() },
+        {
+          ...(body.changelogEntry ?? { actor: "veritashe:verify" }),
+          ...(skippedLocked.length > 0 ? { skipped_locked: skippedLocked } : {}),
+          saved_at: new Date().toISOString(),
+        },
       ];
     }
 
@@ -1232,13 +1285,844 @@ app.post("/api/neon/commit-verification", async (req, res) => {
       patch,
       sessionToken
     );
-    res.json({ success: true, institution: updated });
+    res.json({ success: true, institution: updated, skippedLocked });
   } catch (err) {
     res.status(500).json({
       error:
         err instanceof Error
           ? err.message
           : "Failed to commit verification to Neon.",
+    });
+  }
+});
+
+// ============================================================================
+// Column-Scoped Geo, Location & Self-Hosted Logo Pipeline Endpoints
+// ============================================================================
+
+app.get("/api/geo-logo/overview", async (req, res) => {
+  try {
+    const sessionToken = extractBearerSessionToken(req.headers.authorization);
+    const geminiConfigured = getApiKeyCandidates().length > 0;
+    const overview = await buildGeoLogoOverview({
+      sessionToken,
+      geminiConfigured,
+    });
+    res.json(overview);
+  } catch (err) {
+    res.status(500).json({
+      error:
+        err instanceof Error
+          ? err.message
+          : "Failed to build Geo & Logo pipeline overview.",
+    });
+  }
+});
+
+app.post("/api/geo-logo/sync-staged", async (req, res) => {
+  try {
+    const sessionToken = extractBearerSessionToken(req.headers.authorization);
+    const body = (req.body ?? {}) as {
+      items?: Array<{
+        institutionId: string;
+        geo?: Record<string, unknown>;
+        location?: string | null;
+        applyLocation?: boolean;
+        source?: string;
+      }>;
+    };
+
+    const items = Array.isArray(body.items) ? body.items : [];
+    if (items.length === 0) {
+      res.status(400).json({ error: "items array is required." });
+      return;
+    }
+
+    const lockProbe = await probeLockSchemaReady(sessionToken);
+    const nowIso = new Date().toISOString();
+    const results: Array<{
+      institutionId: string;
+      institutionName?: string;
+      ok: boolean;
+      updatedColumns: string[];
+      skippedLocked: string[];
+      mapsUrl?: string | null;
+      lat?: number | null;
+      lng?: number | null;
+      location?: string | null;
+      error?: string;
+    }> = [];
+
+    let canWriteColumnState = lockProbe.ready;
+    let schemaCacheFallbackCount = 0;
+
+    for (const item of items.slice(0, 100)) {
+      try {
+        const instRow = await fetchInstitutionRow(
+          item.institutionId,
+          sessionToken
+        );
+        if (!instRow) {
+          results.push({
+            institutionId: item.institutionId,
+            ok: false,
+            updatedColumns: [],
+            skippedLocked: [],
+            error: "Institution not found in Neon.",
+          });
+          continue;
+        }
+
+        const instName = String(instRow.name ?? item.institutionId).trim();
+        const lockedFields = parseLockedFields(instRow);
+        const lockedSet = new Set(lockedFields);
+        const colState = parseColumnState(instRow);
+        const county = String(instRow.county ?? "").trim();
+
+        const patch: Record<string, unknown> = {};
+        const updatedColumns: string[] = [];
+        const skippedLocked: string[] = [];
+        let writtenMapsUrl: string | null = null;
+        let writtenLat: number | null = null;
+        let writtenLng: number | null = null;
+        let writtenLocation: string | null = null;
+
+        if (item.geo && Object.keys(item.geo).length > 0) {
+          if (lockedSet.has("geo")) {
+            skippedLocked.push("geo");
+          } else {
+            const normGeo = normalizeGeoPayload(item.geo, item.source || "staged_sync");
+            patch.geo = normGeo;
+            updatedColumns.push("geo");
+            writtenMapsUrl = normGeo.maps_url ?? null;
+            writtenLat = typeof normGeo.lat === "number" ? normGeo.lat : null;
+            writtenLng = typeof normGeo.lng === "number" ? normGeo.lng : null;
+            colState.geo = {
+              ...(colState.geo ?? {}),
+              stage: "staged_synced",
+              source: item.source || "staged_sync",
+              evidence_url: normGeo.maps_url || normGeo.source_url || undefined,
+              updated_at: nowIso,
+            };
+          }
+        }
+
+        if (item.applyLocation && item.location) {
+          if (lockedSet.has("location")) {
+            skippedLocked.push("location");
+          } else if (isCleanLocationString(item.location, county)) {
+            writtenLocation = item.location.trim();
+            patch.location = writtenLocation;
+            updatedColumns.push("location");
+            colState.location = {
+              ...(colState.location ?? {}),
+              stage: "staged_synced",
+              source: item.source || "staged_sync",
+              updated_at: nowIso,
+            };
+          }
+        }
+
+        if (updatedColumns.length === 0) {
+          results.push({
+            institutionId: item.institutionId,
+            institutionName: instName,
+            ok: true,
+            updatedColumns: [],
+            skippedLocked,
+          });
+          continue;
+        }
+
+        if (canWriteColumnState) {
+          patch.column_state_jsonb = colState;
+        }
+        const prevLog = Array.isArray(instRow.changelog_jsonb)
+          ? (instRow.changelog_jsonb as Array<Record<string, unknown>>)
+          : [];
+        patch.changelog_jsonb = [
+          ...prevLog.slice(-24),
+          {
+            field: updatedColumns.join(","),
+            action: "geo_staged_sync",
+            timestamp: nowIso,
+            decided_by: "veritashe:geo_staged_sync",
+            updated_columns: updatedColumns,
+            source: item.source || "staged_sync",
+          },
+        ];
+
+        const writeRes = await patchInstitutionResilient(
+          item.institutionId,
+          patch,
+          sessionToken,
+          { allowDropColumnState: true }
+        );
+        if (writeRes.droppedColumnState) {
+          canWriteColumnState = false;
+          schemaCacheFallbackCount += 1;
+        }
+        results.push({
+          institutionId: item.institutionId,
+          institutionName: instName,
+          ok: true,
+          updatedColumns,
+          skippedLocked,
+          mapsUrl: writtenMapsUrl,
+          lat: writtenLat,
+          lng: writtenLng,
+          location: writtenLocation,
+        });
+      } catch (err) {
+        results.push({
+          institutionId: item.institutionId,
+          ok: false,
+          updatedColumns: [],
+          skippedLocked: [],
+          error: err instanceof Error ? err.message : "Sync failed.",
+        });
+      }
+    }
+
+    const firstFailure = results.find((r) => !r.ok && r.error);
+    const syncedRows = results.filter((r) => r.ok && r.updatedColumns.length > 0);
+    res.json({
+      success: true,
+      syncedCount: syncedRows.length,
+      geoUpdatedCount: syncedRows.filter((r) => r.updatedColumns.includes("geo")).length,
+      locationUpdatedCount: syncedRows.filter((r) => r.updatedColumns.includes("location")).length,
+      sampleError: firstFailure?.error ?? null,
+      schemaCacheNote:
+        schemaCacheFallbackCount > 0
+          ? "Synced geo/location cleanly, but Neon Data API schema cache skipped column_state_jsonb. Run \"GRANT SELECT, UPDATE ON public.institutions TO authenticated; NOTIFY pgrst, 'reload schema';\" in the Neon SQL Editor before locking columns."
+          : null,
+      results,
+    });
+  } catch (err) {
+    res.status(500).json({
+      error:
+        err instanceof Error ? err.message : "Failed to sync staged geo rows.",
+    });
+  }
+});
+
+app.post("/api/geo-logo/research-geo", async (req, res) => {
+  try {
+    const body = (req.body ?? {}) as {
+      institution?: {
+        id: string;
+        name: string;
+        county?: string;
+        town?: string;
+        website?: string;
+        location?: string;
+      };
+      model?: string;
+      researcherHint?: string;
+    };
+
+    if (!body.institution?.id || !body.institution?.name) {
+      res.status(400).json({ error: "institution.id and institution.name are required." });
+      return;
+    }
+
+    const candidates = getApiKeyCandidates();
+    if (candidates.length === 0) {
+      res.status(401).json({
+        error: "GEMINI_API_KEY is not configured in Settings > Secrets.",
+      });
+      return;
+    }
+
+    const selectedModel =
+      body.model && ALLOWED_MODELS.has(body.model)
+        ? body.model
+        : "gemini-4-hydrogen";
+
+    const ai = createGeminiClient(candidates[0].key);
+    const result = await researchGeoWithGemini({
+      ai,
+      model: selectedModel,
+      institution: {
+        id: body.institution.id,
+        name: body.institution.name,
+        county: body.institution.county ?? "",
+        town: body.institution.town ?? "",
+        website: body.institution.website ?? "",
+        location: body.institution.location ?? "",
+      },
+      researcherHint: body.researcherHint,
+    });
+
+    res.json({ candidate: result });
+  } catch (err) {
+    res.status(500).json({
+      error:
+        err instanceof Error ? err.message : "Grounded Maps/Geo research failed.",
+    });
+  }
+});
+
+app.post("/api/geo-logo/apply-geo", async (req, res) => {
+  try {
+    const sessionToken = extractBearerSessionToken(req.headers.authorization);
+    const body = (req.body ?? {}) as {
+      institutionId: string;
+      geo?: Record<string, unknown>;
+      location?: string | null;
+      applyLocation?: boolean;
+      source?: string;
+      evidenceUrl?: string;
+    };
+
+    if (!body.institutionId) {
+      res.status(400).json({ error: "institutionId is required." });
+      return;
+    }
+
+    const instRow = await fetchInstitutionRow(body.institutionId, sessionToken);
+    if (!instRow) {
+      res.status(404).json({ error: "Institution not found in Neon." });
+      return;
+    }
+
+    const lockedSet = new Set(parseLockedFields(instRow));
+    const colState = parseColumnState(instRow);
+    const county = String(instRow.county ?? "").trim();
+    const lockProbe = await probeLockSchemaReady(sessionToken);
+    const nowIso = new Date().toISOString();
+
+    const patch: Record<string, unknown> = {};
+    const updatedColumns: string[] = [];
+    const skippedLocked: string[] = [];
+
+    if (body.geo && Object.keys(body.geo).length > 0) {
+      if (lockedSet.has("geo")) {
+        skippedLocked.push("geo");
+      } else {
+        const normGeo = normalizeGeoPayload(body.geo, body.source || "gemini_maps");
+        patch.geo = normGeo;
+        updatedColumns.push("geo");
+        colState.geo = {
+          ...(colState.geo ?? {}),
+          stage: "researched",
+          source: body.source || "gemini_maps",
+          evidence_url: body.evidenceUrl || normGeo.maps_url || undefined,
+          updated_at: nowIso,
+        };
+      }
+    }
+
+    if (body.applyLocation && body.location !== undefined && body.location !== null) {
+      if (lockedSet.has("location")) {
+        skippedLocked.push("location");
+      } else {
+        if (!isCleanLocationString(body.location, county)) {
+          res.status(400).json({
+            error: `Location "${body.location}" violates schema rules (cannot be a Plus Code or equal county "${county}").`,
+          });
+          return;
+        }
+        patch.location = body.location.trim();
+        updatedColumns.push("location");
+        colState.location = {
+          ...(colState.location ?? {}),
+          stage: "researched",
+          source: body.source || "gemini_maps",
+          evidence_url: body.evidenceUrl || undefined,
+          updated_at: nowIso,
+        };
+      }
+    }
+
+    if (updatedColumns.length === 0) {
+      res.json({
+        success: true,
+        institution: instRow,
+        updatedColumns,
+        skippedLocked,
+      });
+      return;
+    }
+
+    if (lockProbe.ready) {
+      patch.column_state_jsonb = colState;
+    }
+    const prevLog = Array.isArray(instRow.changelog_jsonb)
+      ? (instRow.changelog_jsonb as Array<Record<string, unknown>>)
+      : [];
+    patch.changelog_jsonb = [
+      ...prevLog.slice(-24),
+      {
+        field: updatedColumns.join(","),
+        action: "geo_apply",
+        timestamp: nowIso,
+        decided_by: "veritashe:geo_apply",
+        updated_columns: updatedColumns,
+        source: body.source || "gemini_maps",
+      },
+    ];
+
+    const writeRes = await patchInstitutionResilient(
+      body.institutionId,
+      patch,
+      sessionToken,
+      { allowDropColumnState: true }
+    );
+    res.json({
+      success: true,
+      institution: writeRes.institution,
+      updatedColumns,
+      skippedLocked,
+    });
+  } catch (err) {
+    res.status(500).json({
+      error: err instanceof Error ? err.message : "Failed to save geo/location.",
+    });
+  }
+});
+
+app.post("/api/geo-logo/discover-logos", async (req, res) => {
+  try {
+    const body = (req.body ?? {}) as { website?: string };
+    if (!body.website?.trim()) {
+      res.json({ candidates: [] });
+      return;
+    }
+    const candidates = await discoverLogosFromWebsite(body.website);
+    res.json({ candidates });
+  } catch (err) {
+    res.status(500).json({
+      error:
+        err instanceof Error ? err.message : "Logo discovery from website failed.",
+    });
+  }
+});
+
+app.post("/api/geo-logo/preview-logo", async (req, res) => {
+  try {
+    const body = (req.body ?? {}) as {
+      institutionId?: string;
+      sourceUrl?: string;
+      uploadedDataUrl?: string;
+    };
+    const instId = String(body.institutionId ?? "").trim();
+    if (!instId) {
+      res.status(400).json({ error: "institutionId is required." });
+      return;
+    }
+
+    if (body.uploadedDataUrl && body.uploadedDataUrl.startsWith("data:")) {
+      const m = body.uploadedDataUrl.match(/^data:([^;]+);base64,(.+)$/);
+      if (!m) {
+        res.status(400).json({ error: "Invalid uploaded image data URL." });
+        return;
+      }
+      const rawBuffer = Buffer.from(m[2], "base64");
+      const { preview } = await optimizeLogoBuffer({
+        institutionId: instId,
+        sourceUrl: "manual-upload",
+        rawBuffer,
+        contentType: m[1].toLowerCase(),
+      });
+      res.json({ preview });
+      return;
+    }
+
+    if (!body.sourceUrl?.trim()) {
+      res.status(400).json({ error: "sourceUrl or uploadedDataUrl is required." });
+      return;
+    }
+
+    const { preview } = await fetchAndOptimizeRemoteLogo({
+      institutionId: instId,
+      sourceUrl: body.sourceUrl.trim(),
+    });
+    res.json({ preview });
+  } catch (err) {
+    res.status(400).json({
+      error:
+        err instanceof Error ? err.message : "Failed to fetch or optimize logo.",
+    });
+  }
+});
+
+app.post("/api/geo-logo/host-logo", async (req, res) => {
+  try {
+    const sessionToken = extractBearerSessionToken(req.headers.authorization);
+    const body = (req.body ?? {}) as {
+      institutionId?: string;
+      sourceUrl?: string;
+      uploadedDataUrl?: string;
+    };
+    const instId = String(body.institutionId ?? "").trim();
+    if (!instId) {
+      res.status(400).json({ error: "institutionId is required." });
+      return;
+    }
+
+    const instRow = await fetchInstitutionRow(instId, sessionToken);
+    if (!instRow) {
+      res.status(404).json({ error: "Institution not found in Neon." });
+      return;
+    }
+
+    const lockedSet = new Set(parseLockedFields(instRow));
+    if (lockedSet.has("logo_url")) {
+      res.status(409).json({
+        error: "logo_url is permanently locked for this institution. Unlock it first to replace.",
+      });
+      return;
+    }
+
+    let optimized: Awaited<ReturnType<typeof optimizeLogoBuffer>>;
+    if (body.uploadedDataUrl && body.uploadedDataUrl.startsWith("data:")) {
+      const m = body.uploadedDataUrl.match(/^data:([^;]+);base64,(.+)$/);
+      if (!m) {
+        res.status(400).json({ error: "Invalid uploaded image data URL." });
+        return;
+      }
+      optimized = await optimizeLogoBuffer({
+        institutionId: instId,
+        sourceUrl: "manual-upload",
+        rawBuffer: Buffer.from(m[2], "base64"),
+        contentType: m[1].toLowerCase(),
+      });
+    } else if (body.sourceUrl?.trim()) {
+      optimized = await fetchAndOptimizeRemoteLogo({
+        institutionId: instId,
+        sourceUrl: body.sourceUrl.trim(),
+      });
+    } else {
+      res.status(400).json({ error: "sourceUrl or uploadedDataUrl is required." });
+      return;
+    }
+
+    const uploaded = await uploadOptimizedLogoToBucket({
+      key: optimized.preview.targetKey,
+      buffer: optimized.optimizedBuffer,
+      mimeType: optimized.preview.mimeType,
+    });
+
+    const lockProbe = await probeLockSchemaReady(sessionToken);
+    const colState = parseColumnState(instRow);
+    const nowIso = new Date().toISOString();
+
+    colState.logo_url = {
+      ...(colState.logo_url ?? {}),
+      stage: "hosted",
+      source: "s3_hosted",
+      original_url: optimized.preview.sourceUrl,
+      evidence_url: uploaded.publicUrl,
+      content_hash: optimized.preview.contentHash,
+      updated_at: nowIso,
+    };
+
+    const prevLog = Array.isArray(instRow.changelog_jsonb)
+      ? (instRow.changelog_jsonb as Array<Record<string, unknown>>)
+      : [];
+    const patch: Record<string, unknown> = {
+      logo_url: uploaded.publicUrl,
+      changelog_jsonb: [
+        ...prevLog.slice(-24),
+        {
+          field: "logo_url",
+          action: "logo_host_s3",
+          timestamp: nowIso,
+          decided_by: "veritashe:logo_host",
+          old_val: instRow.logo_url ?? null,
+          new_val: uploaded.publicUrl,
+          original_url: optimized.preview.sourceUrl,
+          format: optimized.preview.format,
+          bytes: optimized.preview.optimizedBytes,
+        },
+      ],
+    };
+    if (lockProbe.ready) {
+      patch.column_state_jsonb = colState;
+    }
+
+    const writeRes = await patchInstitutionResilient(instId, patch, sessionToken, {
+      allowDropColumnState: true,
+    });
+    res.json({
+      success: true,
+      uploaded,
+      preview: {
+        ...optimized.preview,
+        targetPublicUrl: uploaded.publicUrl,
+      },
+      institution: writeRes.institution,
+    });
+  } catch (err) {
+    res.status(500).json({
+      error:
+        err instanceof Error
+          ? err.message
+          : "Failed to optimize and upload logo to S3-compatible bucket.",
+    });
+  }
+});
+
+app.post("/api/geo-logo/verify-and-lock", async (req, res) => {
+  try {
+    const sessionToken = extractBearerSessionToken(req.headers.authorization);
+    const body = (req.body ?? {}) as {
+      institutionIds?: string[];
+      columns?: Array<"geo" | "location" | "logo_url">;
+      lockPassing?: boolean;
+    };
+
+    const institutionIds = Array.isArray(body.institutionIds)
+      ? body.institutionIds.slice(0, 80)
+      : [];
+    const validCols = (
+      Array.isArray(body.columns) ? body.columns : ["geo", "location", "logo_url"]
+    ).filter(
+      (c): c is "geo" | "location" | "logo_url" =>
+        c === "geo" || c === "location" || c === "logo_url"
+    );
+
+    if (institutionIds.length === 0 || validCols.length === 0) {
+      res.status(400).json({
+        error: "institutionIds and at least one target column are required.",
+      });
+      return;
+    }
+
+    const lockProbe = await probeLockSchemaReady(sessionToken);
+    if (body.lockPassing && !lockProbe.ready) {
+      res.status(409).json({
+        error:
+          "Dedicated lock columns (locked_fields, column_state_jsonb) are not yet added to public.institutions. Run the Schema Migration SQL in Neon first.",
+      });
+      return;
+    }
+
+    const sessInfo = getSessionUserInfo(sessionToken);
+    const actorLabel = sessInfo.user?.email || "veritashe:operator";
+    const nowIso = new Date().toISOString();
+
+    const results: Array<{
+      institutionId: string;
+      ok: boolean;
+      checks: Awaited<ReturnType<typeof verifyTargetColumnsLive>>;
+      newlyLocked: string[];
+      error?: string;
+    }> = [];
+
+    for (const instId of institutionIds) {
+      try {
+        const instRow = await fetchInstitutionRow(instId, sessionToken);
+        if (!instRow) {
+          results.push({
+            institutionId: instId,
+            ok: false,
+            checks: [],
+            newlyLocked: [],
+            error: "Institution not found in Neon.",
+          });
+          continue;
+        }
+
+        const checks = await verifyTargetColumnsLive({
+          institution: instRow,
+          columns: validCols,
+        });
+
+        const existingLocked = parseLockedFields(instRow);
+        const nextLockedSet = new Set(existingLocked);
+        const colState = parseColumnState(instRow);
+        const nextVerdicts: Record<string, unknown> = {};
+        const newlyLocked: string[] = [];
+
+        for (const chk of checks) {
+          if (chk.alreadyLocked) continue;
+          nextVerdicts[chk.column] = {
+            status: chk.status,
+            verdict: chk.status,
+            rationale: chk.rationale,
+            ...(chk.evidenceUrl ? { source_url: chk.evidenceUrl, url_checked: chk.evidenceUrl } : {}),
+            verified_at: nowIso,
+          };
+
+          if (chk.passed && body.lockPassing) {
+            nextLockedSet.add(chk.column);
+            newlyLocked.push(chk.column);
+            colState[chk.column] = {
+              ...(colState[chk.column] ?? {}),
+              stage: "locked",
+              ...(chk.evidenceUrl ? { evidence_url: chk.evidenceUrl } : {}),
+              locked_at: nowIso,
+              locked_by: actorLabel,
+              updated_at: nowIso,
+            };
+          } else if (chk.passed) {
+            colState[chk.column] = {
+              ...(colState[chk.column] ?? {}),
+              stage: "verified",
+              ...(chk.evidenceUrl ? { evidence_url: chk.evidenceUrl } : {}),
+              updated_at: nowIso,
+            };
+          }
+        }
+
+        if (Object.keys(nextVerdicts).length > 0 || newlyLocked.length > 0) {
+          const nextLockedArr = Array.from(nextLockedSet);
+          const mergedVerified = mergeVerifiedFieldsPreservingLocked(
+            instRow.verified_fields_jsonb,
+            nextVerdicts,
+            existingLocked
+          );
+
+          const prevTargets = Array.isArray(instRow.target_fields)
+            ? (instRow.target_fields as string[])
+            : [];
+          const nextTargets = stripLockedFromTargetFields(
+            prevTargets,
+            nextLockedArr
+          );
+
+          const prevLog = Array.isArray(instRow.changelog_jsonb)
+            ? (instRow.changelog_jsonb as Array<Record<string, unknown>>)
+            : [];
+
+          const patch: Record<string, unknown> = {
+            verified_fields_jsonb: mergedVerified,
+            target_fields: nextTargets,
+            changelog_jsonb: [
+              ...prevLog.slice(-24),
+              {
+                field: validCols.join(","),
+                action: body.lockPassing ? "verify_and_lock_columns" : "verify_columns",
+                timestamp: nowIso,
+                decided_by: actorLabel,
+                columns: validCols,
+                newly_locked: newlyLocked,
+              },
+            ],
+          };
+
+          if (lockProbe.ready) {
+            if (body.lockPassing) {
+              patch.locked_fields = nextLockedArr;
+            }
+            patch.column_state_jsonb = colState;
+          }
+
+          await patchInstitutionResilient(instId, patch, sessionToken, {
+            allowDropColumnState: !body.lockPassing,
+          });
+        }
+
+        results.push({
+          institutionId: instId,
+          ok: true,
+          checks,
+          newlyLocked,
+        });
+      } catch (err) {
+        results.push({
+          institutionId: instId,
+          ok: false,
+          checks: [],
+          newlyLocked: [],
+          error: err instanceof Error ? err.message : "Verification failed.",
+        });
+      }
+    }
+
+    const firstFailure = results.find((r) => !r.ok && r.error);
+    res.json({
+      success: true,
+      totalLockedColumns: results.reduce((acc, r) => acc + r.newlyLocked.length, 0),
+      sampleError: firstFailure?.error ?? null,
+      results,
+    });
+  } catch (err) {
+    res.status(500).json({
+      error:
+        err instanceof Error ? err.message : "Column verification and locking failed.",
+    });
+  }
+});
+
+app.post("/api/geo-logo/unlock-column", async (req, res) => {
+  try {
+    const sessionToken = extractBearerSessionToken(req.headers.authorization);
+    const body = (req.body ?? {}) as {
+      institutionId?: string;
+      column?: string;
+      reason?: string;
+    };
+
+    const instId = String(body.institutionId ?? "").trim();
+    const col = String(body.column ?? "").trim();
+    const reason = String(body.reason ?? "").trim() || "Manual operator unlock";
+
+    if (!instId || !col) {
+      res.status(400).json({ error: "institutionId and column are required." });
+      return;
+    }
+
+    const lockProbe = await probeLockSchemaReady(sessionToken);
+    if (!lockProbe.ready) {
+      res.status(409).json({
+        error: "Lock schema columns are not present in Neon.",
+      });
+      return;
+    }
+
+    const instRow = await fetchInstitutionRow(instId, sessionToken);
+    if (!instRow) {
+      res.status(404).json({ error: "Institution not found in Neon." });
+      return;
+    }
+
+    const nextLocked = parseLockedFields(instRow).filter(
+      (f) => f !== col
+    );
+    const colState = parseColumnState(instRow);
+    const nowIso = new Date().toISOString();
+    const sessInfo = getSessionUserInfo(sessionToken);
+    const actorLabel = sessInfo.user?.email || "veritashe:operator";
+
+    colState[col] = {
+      ...(colState[col] ?? {}),
+      stage: "pending",
+      unlocked_at: nowIso,
+      unlock_reason: reason,
+      updated_at: nowIso,
+    };
+
+    const prevLog = Array.isArray(instRow.changelog_jsonb)
+      ? (instRow.changelog_jsonb as Array<Record<string, unknown>>)
+      : [];
+
+    const writeRes = await patchInstitutionResilient(
+      instId,
+      {
+        locked_fields: nextLocked,
+        column_state_jsonb: colState,
+        changelog_jsonb: [
+          ...prevLog.slice(-24),
+          {
+            field: col,
+            action: "unlock_column",
+            timestamp: nowIso,
+            decided_by: actorLabel,
+            reason,
+          },
+        ],
+      },
+      sessionToken,
+      { allowDropColumnState: false }
+    );
+
+    res.json({ success: true, institution: writeRes.institution });
+  } catch (err) {
+    res.status(500).json({
+      error: err instanceof Error ? err.message : "Failed to unlock column.",
     });
   }
 });
