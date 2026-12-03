@@ -1,6 +1,10 @@
 import { GoogleGenAI } from "@google/genai";
 import { readInstitutionDossier } from "./evidenceStore.ts";
 import {
+  normalizeCommandCodeModelId,
+  resolveCommandCodeChatCompletionsUrl,
+} from "./geoLogoPipeline.ts";
+import {
   computeStagingDiffAndConflicts,
   flatten4RootToColumns,
   parseLockedFields,
@@ -309,19 +313,19 @@ Return valid JSON only.`;
         "COMMANDCODE_API_KEY is not configured in Settings > Secrets."
       );
     }
-    const baseUrl = (
-      process.env.COMMANDCODE_BASE_URL?.trim() ||
-      "https://api.commandcode.ai/provider/v1"
-    ).replace(/\/+$/, "");
+    const endpointUrl = resolveCommandCodeChatCompletionsUrl(
+      process.env.COMMANDCODE_BASE_URL
+    );
+    const normalizedModel = normalizeCommandCodeModelId(chosenModel);
 
-    const resp = await fetch(`${baseUrl}/chat/completions`, {
+    const resp = await fetch(endpointUrl, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${ccKey}`,
       },
       body: JSON.stringify({
-        model: chosenModel,
+        model: normalizedModel,
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: userPrompt },
@@ -334,7 +338,7 @@ Return valid JSON only.`;
     const textBody = await resp.text();
     if (!resp.ok) {
       throw new Error(
-        `Command Code API HTTP ${resp.status}: ${textBody.slice(0, 300)}`
+        `Command Code API HTTP ${resp.status} (${endpointUrl}): ${textBody.slice(0, 300)}`
       );
     }
     const parsed = JSON.parse(textBody) as {

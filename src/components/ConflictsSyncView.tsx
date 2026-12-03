@@ -49,8 +49,8 @@ const STAGE1_MODELS = [
     label: "Command Code · stealth/glyph-cluster:free",
   },
   {
-    id: "deepseek-v4.1-flash",
-    label: "Command Code · deepseek-v4.1-flash",
+    id: "deepseek/deepseek-v4.1-flash",
+    label: "Command Code · deepseek/deepseek-v4.1-flash",
   },
   {
     id: "gemini-3.5-flash-lite",

@@ -2,11 +2,14 @@ import fs from "fs";
 import path from "path";
 import { GoogleGenAI, Type } from "@google/genai";
 import type {
+  CandidateResolutionStatus,
   ColumnStateEntry,
+  GeoCandidateOption,
   GeoGroundingLink,
   GeoLogoCohort,
   GeoLogoOverviewPayload,
   GeoLogoRowItem,
+  GeoLogoTargetField,
   GeoObject,
   GeoResearchCandidate,
   GeoSyncCandidate,
@@ -627,17 +630,527 @@ export function loadLocalDossierIndex(
   return byId;
 }
 
-export function buildGeoSyncCandidate(params: {
+export const GEO_RESEARCH_ALLOWED_MODELS = new Set([
+  "deepseek/deepseek-v4.1-flash",
+  "deepseek-v4.1-flash",
+  "stealth/glyph-cluster:free",
+  "gemini-4-hydrogen",
+]);
+
+export const DEFAULT_GEO_RESEARCH_MODEL = "deepseek/deepseek-v4.1-flash";
+
+export function normalizeCommandCodeModelId(model: string): string {
+  const trimmed = model.trim();
+  if (trimmed === "deepseek-v4.1-flash") {
+    return "deepseek/deepseek-v4.1-flash";
+  }
+  return trimmed;
+}
+
+/**
+ * Resolves any COMMANDCODE_BASE_URL (or default) cleanly to the `/chat/completions` endpoint.
+ * Prevents duplicate `/chat/completions`, fixes `/responses` or `/messages` overrides,
+ * and ensures `api.commandcode.ai` always routes through `/provider/v1/chat/completions`.
+ */
+export function resolveCommandCodeChatCompletionsUrl(rawBaseUrl?: string): string {
+  const fallback = "https://api.commandcode.ai/provider/v1/chat/completions";
+  const raw = (rawBaseUrl ?? process.env.COMMANDCODE_BASE_URL ?? "").trim();
+  if (!raw) return fallback;
+
+  let parsed: URL;
+  try {
+    parsed = new URL(raw);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+      return fallback;
+    }
+  } catch {
+    return fallback;
+  }
+
+  const host = parsed.hostname.toLowerCase();
+  let pathname = parsed.pathname.replace(/\/+$/, "");
+
+  if (host === "api.commandcode.ai") {
+    if (
+      !pathname ||
+      pathname === "/provider" ||
+      pathname === "/v1" ||
+      pathname === "/chat/completions" ||
+      pathname === "/v1/chat/completions"
+    ) {
+      parsed.pathname = "/provider/v1/chat/completions";
+      return parsed.toString();
+    }
+  }
+
+  if (pathname.endsWith("/chat/completions")) {
+    parsed.pathname = pathname;
+    return parsed.toString();
+  }
+
+  if (/\/(responses|messages|models)$/i.test(pathname)) {
+    pathname = pathname.replace(/\/(responses|messages|models)$/i, "");
+  }
+
+  parsed.pathname = `${pathname}/chat/completions`;
+  return parsed.toString();
+}
+
+export function getCommandCodeApiKey(): string {
+  for (const name of [
+    "COMMANDCODE_API_KEY",
+    "COMMAND_CODE_API_KEY",
+    "COMMANDCODE_KEY",
+    "commandcode_api_key",
+  ]) {
+    const val = process.env[name]?.trim();
+    if (val) return val;
+  }
+  return "";
+}
+
+export function getAvailableSearchProvider(): "firecrawl" | "tavily" | "none" {
+  if (process.env.FIRECRAWL_API_KEY?.trim()) return "firecrawl";
+  if (process.env.TAVILY_API_KEY?.trim()) return "tavily";
+  return "none";
+}
+
+function isSafeExternalUrl(raw: unknown): raw is string {
+  if (typeof raw !== "string") return false;
+  try {
+    const u = new URL(raw.trim());
+    return u.protocol === "https:" || u.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Strictly executes AT MOST ONE external search call per institution.
+ * Uses Firecrawl when configured, falling back to Tavily only if Firecrawl is absent or fails.
+ */
+async function runSingleExternalSearch(query: string): Promise<{
+  provider: "firecrawl" | "tavily" | "none";
+  query: string;
+  hits: Array<{ title: string; url: string; snippet: string }>;
+}> {
+  const cleanQuery = query.replace(/\s+/g, " ").trim().slice(0, 260);
+  if (!cleanQuery) {
+    return { provider: "none", query: "", hits: [] };
+  }
+
+  const fcKey = process.env.FIRECRAWL_API_KEY?.trim();
+  if (fcKey) {
+    try {
+      const resp = await fetch("https://api.firecrawl.dev/v1/search", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${fcKey}`,
+        },
+        body: JSON.stringify({ query: cleanQuery, limit: 6 }),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (resp.ok) {
+        const data = (await resp.json()) as {
+          data?: Array<{
+            title?: string;
+            url?: string;
+            description?: string;
+            markdown?: string;
+          }>;
+        };
+        const hits = (data.data ?? [])
+          .filter((r) => isSafeExternalUrl(r.url))
+          .slice(0, 6)
+          .map((r) => ({
+            title: String(r.title ?? "").trim() || String(r.url),
+            url: String(r.url).trim(),
+            snippet: String(r.description ?? r.markdown ?? "").slice(0, 650),
+          }));
+        return { provider: "firecrawl", query: cleanQuery, hits };
+      }
+    } catch {
+      // Fall through to Tavily only if Firecrawl request failed
+    }
+  }
+
+  const tavilyKey = process.env.TAVILY_API_KEY?.trim();
+  if (tavilyKey) {
+    try {
+      const resp = await fetch("https://api.tavily.com/search", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          api_key: tavilyKey,
+          query: cleanQuery,
+          max_results: 6,
+          include_answer: false,
+        }),
+        signal: AbortSignal.timeout(12000),
+      });
+      if (resp.ok) {
+        const data = (await resp.json()) as {
+          results?: Array<{ title?: string; url?: string; content?: string }>;
+        };
+        const hits = (data.results ?? [])
+          .filter((r) => isSafeExternalUrl(r.url))
+          .slice(0, 6)
+          .map((r) => ({
+            title: String(r.title ?? "").trim() || String(r.url),
+            url: String(r.url).trim(),
+            snippet: String(r.content ?? "").slice(0, 650),
+          }));
+        return { provider: "tavily", query: cleanQuery, hits };
+      }
+    } catch {
+      // Return empty hits on search timeout/error
+    }
+  }
+
+  return { provider: "none", query: cleanQuery, hits: [] };
+}
+
+function buildLocationProposal(params: {
+  canonicalLoc: string;
+  county: string;
+  town: string;
+  geo: GeoObject;
+  explicitLocation?: string | null;
+}): {
+  proposedLocation: string | null;
+  locationAction: GeoCandidateOption["locationAction"];
+} {
+  const { canonicalLoc, county, town, geo, explicitLocation } = params;
+  const geoDerivedLoc = extractCleanLocationFromGeo(geo, county, town);
+  const candidateLoc =
+    explicitLocation && isCleanLocationString(explicitLocation, county)
+      ? explicitLocation.trim()
+      : geoDerivedLoc;
+
+  if (!canonicalLoc.trim()) {
+    if (candidateLoc) {
+      return { proposedLocation: candidateLoc, locationAction: "backfill_empty" };
+    }
+    return { proposedLocation: null, locationAction: "none" };
+  }
+  if (!isCleanLocationString(canonicalLoc, county)) {
+    if (candidateLoc) {
+      return { proposedLocation: candidateLoc, locationAction: "replace_dirty" };
+    }
+    return { proposedLocation: null, locationAction: "none" };
+  }
+  return { proposedLocation: null, locationAction: "keep_canonical" };
+}
+
+function isGeoObjectComplete(geo: GeoObject): boolean {
+  return (
+    isValidMapsUrl(geo.maps_url) &&
+    isValidKenyaCoords(geo.lat ?? geo.latitude, geo.lng ?? geo.longitude)
+  );
+}
+
+function candidateRichnessScore(c: GeoCandidateOption): number {
+  let score = 0;
+  if (c.validationStatus === "pass") score += 100;
+  else if (c.validationStatus === "town_only") score += 30;
+  else if (c.validationStatus === "county_mismatch") score += 10;
+  if (isGeoObjectComplete(c.geo)) score += 40;
+  if (c.geo.place_id) score += 15;
+  if (c.geo.formatted_address) score += 10;
+  if (c.proposedLocation) score += 5;
+  if (c.source === "research_primary" || c.source === "both") score += 8;
+  return score;
+}
+
+function areGeoCandidatesSamePin(a: GeoCandidateOption, b: GeoCandidateOption): boolean {
+  if (a.geo.place_id && b.geo.place_id && a.geo.place_id === b.geo.place_id) {
+    return true;
+  }
+  const urlA = String(a.geo.maps_url ?? "").trim().toLowerCase();
+  const urlB = String(b.geo.maps_url ?? "").trim().toLowerCase();
+  if (urlA && urlB && urlA === urlB) {
+    return true;
+  }
+  const latA = a.geo.lat ?? a.geo.latitude;
+  const lngA = a.geo.lng ?? a.geo.longitude;
+  const latB = b.geo.lat ?? b.geo.latitude;
+  const lngB = b.geo.lng ?? b.geo.longitude;
+  if (isValidKenyaCoords(latA, lngA) && isValidKenyaCoords(latB, lngB)) {
+    const dist = haversineKm(Number(latA), Number(lngA), Number(latB), Number(lngB));
+    if (dist <= 0.15) return true;
+  }
+  return false;
+}
+
+export function deduplicateAndRankCandidates(
+  rawCandidates: GeoCandidateOption[]
+): GeoCandidateOption[] {
+  const deduped: GeoCandidateOption[] = [];
+
+  for (const cand of rawCandidates) {
+    const existingIdx = deduped.findIndex((ex) =>
+      areGeoCandidatesSamePin(ex, cand)
+    );
+    if (existingIdx === -1) {
+      deduped.push(cand);
+    } else {
+      const existing = deduped[existingIdx];
+      const existingScore = candidateRichnessScore(existing);
+      const candScore = candidateRichnessScore(cand);
+      const preferred = candScore > existingScore ? cand : existing;
+      const secondary = candScore > existingScore ? existing : cand;
+
+      const combinedSource =
+        (existing.source === "neon_staging" && cand.source === "local_dossier") ||
+        (existing.source === "local_dossier" && cand.source === "neon_staging")
+          ? "both"
+          : preferred.source;
+      const combinedLabel =
+        combinedSource === "both"
+          ? "Neon Staging + Local Dossier"
+          : preferred.label;
+
+      deduped[existingIdx] = {
+        ...preferred,
+        source: combinedSource,
+        label: combinedLabel,
+        geo: {
+          ...secondary.geo,
+          ...preferred.geo,
+        },
+        proposedLocation:
+          preferred.proposedLocation ?? secondary.proposedLocation,
+        locationAction:
+          preferred.proposedLocation
+            ? preferred.locationAction
+            : secondary.locationAction,
+      };
+    }
+  }
+
+  return deduped.sort((a, b) => {
+    const scoreDiff = candidateRichnessScore(b) - candidateRichnessScore(a);
+    if (scoreDiff !== 0) return scoreDiff;
+    const distA = a.distanceFromCountyKm ?? 9999;
+    const distB = b.distanceFromCountyKm ?? 9999;
+    return distA - distB;
+  });
+}
+
+export function resolveCandidateSelection(params: {
+  candidates: GeoCandidateOption[];
+  manualSelectedCandidateId?: string | null;
+}): {
+  selectedCandidateId: string | null;
+  candidateResolution: CandidateResolutionStatus;
+  hasMultipleCandidates: boolean;
+  chosen: GeoCandidateOption | null;
+} {
+  const { candidates, manualSelectedCandidateId } = params;
+  if (candidates.length === 0) {
+    return {
+      selectedCandidateId: null,
+      candidateResolution: "none",
+      hasMultipleCandidates: false,
+      chosen: null,
+    };
+  }
+
+  if (manualSelectedCandidateId) {
+    const manualMatch = candidates.find(
+      (c) => c.id === manualSelectedCandidateId
+    );
+    if (manualMatch) {
+      return {
+        selectedCandidateId: manualMatch.id,
+        candidateResolution: "resolved_manual",
+        hasMultipleCandidates: false,
+        chosen: manualMatch,
+      };
+    }
+  }
+
+  if (candidates.length === 1) {
+    return {
+      selectedCandidateId: candidates[0].id,
+      candidateResolution: "single_clear",
+      hasMultipleCandidates: false,
+      chosen: candidates[0],
+    };
+  }
+
+  const passingComplete = candidates.filter(
+    (c) => c.validationStatus === "pass" && isGeoObjectComplete(c.geo)
+  );
+
+  // If exactly ONE candidate cleanly passes with full maps_url + coords while alternates fail/partial, auto-pick it
+  if (passingComplete.length === 1) {
+    return {
+      selectedCandidateId: passingComplete[0].id,
+      candidateResolution: "single_clear",
+      hasMultipleCandidates: false,
+      chosen: passingComplete[0],
+    };
+  }
+
+  // Otherwise 2+ valid candidates OR 2+ ambiguous candidates require explicit manual selection
+  const fallbackFocus = passingComplete[0] ?? candidates[0];
+  return {
+    selectedCandidateId: fallbackFocus.id,
+    candidateResolution: "needs_selection",
+    hasMultipleCandidates: true,
+    chosen: fallbackFocus,
+  };
+}
+
+function extractSavedGeoResearch(stagingRow: Record<string, unknown> | null): {
+  savedCandidates: Array<Record<string, unknown>>;
+  selectedCandidateId: string | null;
+  groundingLinks: GeoGroundingLink[];
+  meta: GeoLogoRowItem["stagedResearchMeta"];
+} {
+  if (!stagingRow || typeof stagingRow.research_data !== "object" || !stagingRow.research_data) {
+    return {
+      savedCandidates: [],
+      selectedCandidateId: null,
+      groundingLinks: [],
+      meta: null,
+    };
+  }
+  const rd = stagingRow.research_data as Record<string, unknown>;
+  const gr =
+    rd.geo_research && typeof rd.geo_research === "object" && !Array.isArray(rd.geo_research)
+      ? (rd.geo_research as Record<string, unknown>)
+      : null;
+  if (!gr) {
+    return {
+      savedCandidates: [],
+      selectedCandidateId: null,
+      groundingLinks: [],
+      meta: null,
+    };
+  }
+
+  const savedCandidates = Array.isArray(gr.candidates)
+    ? (gr.candidates.filter(
+        (c) => c && typeof c === "object" && !Array.isArray(c)
+      ) as Array<Record<string, unknown>>)
+    : [];
+  const selectedCandidateId =
+    typeof gr.selected_candidate_id === "string" && gr.selected_candidate_id.trim()
+      ? gr.selected_candidate_id.trim()
+      : null;
+
+  const groundingLinks: GeoGroundingLink[] = Array.isArray(gr.grounding_links)
+    ? (gr.grounding_links as Array<Record<string, unknown>>)
+        .filter((l) => isSafeExternalUrl(l?.uri))
+        .map((l) => ({
+          uri: String(l.uri).trim(),
+          title: String(l.title ?? l.uri).trim(),
+          kind: l.kind === "maps" ? "maps" : "web",
+        }))
+    : [];
+
+  const meta: GeoLogoRowItem["stagedResearchMeta"] = {
+    modelUsed: typeof gr.model_used === "string" ? gr.model_used : undefined,
+    providerUsed:
+      typeof gr.provider_used === "string" ? gr.provider_used : undefined,
+    searchProviderUsed:
+      typeof gr.search_provider_used === "string"
+        ? gr.search_provider_used
+        : undefined,
+    researchedAt:
+      typeof gr.researched_at === "string" ? gr.researched_at : undefined,
+    targetedFields: Array.isArray(gr.targeted_fields)
+      ? (gr.targeted_fields.filter(
+          (f): f is GeoLogoTargetField =>
+            f === "geo" || f === "location" || f === "logo_url"
+        ) as GeoLogoTargetField[])
+      : undefined,
+    rawSummary: typeof gr.raw_summary === "string" ? gr.raw_summary : undefined,
+  };
+
+  return { savedCandidates, selectedCandidateId, groundingLinks, meta };
+}
+
+export function buildGeoCandidateCollection(params: {
   canonicalRow: Record<string, unknown>;
   stagingRow: Record<string, unknown> | null;
   dossierGeo: Record<string, unknown> | null;
-}): GeoSyncCandidate | null {
+}): {
+  geoCandidates: GeoCandidateOption[];
+  selectedCandidateId: string | null;
+  candidateResolution: CandidateResolutionStatus;
+  hasMultipleCandidates: boolean;
+  stagedCandidate: GeoSyncCandidate | null;
+  stagedGroundingLinks: GeoGroundingLink[];
+  stagedResearchMeta: GeoLogoRowItem["stagedResearchMeta"];
+} {
   const { canonicalRow, stagingRow, dossierGeo } = params;
   const county = String(canonicalRow.county ?? "").trim();
   const town = String(canonicalRow.town ?? "").trim();
   const instName = String(canonicalRow.name ?? "").trim();
+  const canonicalLoc = String(canonicalRow.location ?? "").trim();
+  const stagedLocRaw = String(stagingRow?.location ?? "").trim();
+  const dossierLocRaw = String(dossierGeo?.location ?? "").trim();
 
-  // Extract geo from Neon staging (either top-level staging.geo or nested staging.research_data.basic_info.geo)
+  const savedResearch = extractSavedGeoResearch(stagingRow);
+  const rawOptions: GeoCandidateOption[] = [];
+
+  // 1. Saved live-researched candidates persisted inside staging.research_data.geo_research.candidates
+  savedResearch.savedCandidates.slice(0, 4).forEach((sc, idx) => {
+    const rawGeo = parseGeoObject(sc.geo ?? sc);
+    if (Object.keys(rawGeo).length === 0) return;
+    const normGeo = normalizeGeoPayload(
+      rawGeo,
+      String(sc.provider ?? savedResearch.meta?.providerUsed ?? "research")
+    );
+    const val = validateGeoAgainstInstitution({
+      geo: normGeo,
+      county,
+      town,
+      institutionName: instName,
+      reportedCounty:
+        typeof sc.reported_county === "string" ? sc.reported_county : undefined,
+    });
+    const locProp = buildLocationProposal({
+      canonicalLoc,
+      county,
+      town,
+      geo: normGeo,
+      explicitLocation:
+        typeof sc.proposedLocation === "string"
+          ? sc.proposedLocation
+          : stagedLocRaw || null,
+    });
+    rawOptions.push({
+      id:
+        typeof sc.id === "string" && sc.id.trim()
+          ? sc.id.trim()
+          : `research_${idx + 1}`,
+      source: idx === 0 ? "research_primary" : "research_alt",
+      label:
+        typeof sc.label === "string" && sc.label.trim()
+          ? sc.label.trim()
+          : `Researched Candidate #${idx + 1}`,
+      geo: normGeo,
+      proposedLocation: locProp.proposedLocation,
+      locationAction: locProp.locationAction,
+      validationStatus: val.status,
+      validationNotes: val.notes,
+      distanceFromCountyKm: val.distanceFromCountyKm,
+      confidence:
+        sc.confidence === "high" ||
+        sc.confidence === "medium" ||
+        sc.confidence === "low"
+          ? sc.confidence
+          : undefined,
+      notes: typeof sc.notes === "string" ? sc.notes : undefined,
+    });
+  });
+
+  // 2. Top-level Neon staging geo (if present and not already captured verbatim)
   let stagingGeoRaw: Record<string, unknown> | null = null;
   if (stagingRow) {
     const direct = parseGeoObject(stagingRow.geo);
@@ -654,82 +1167,207 @@ export function buildGeoSyncCandidate(params: {
     }
   }
 
-  const hasStg = Boolean(stagingGeoRaw && Object.keys(stagingGeoRaw).length > 0);
-  const hasDos = Boolean(dossierGeo && Object.keys(dossierGeo).length > 0);
-  if (!hasStg && !hasDos) return null;
-
-  const stgNorm = hasStg ? normalizeGeoPayload(stagingGeoRaw!, "neon_staging") : null;
-  const dosNorm = hasDos ? normalizeGeoPayload(dossierGeo!, "local_dossier") : null;
-
-  // Prefer Neon staging if it has a valid maps_url or place_id; otherwise merge dossier details
-  let chosenGeo: GeoObject;
-  let source: "neon_staging" | "local_dossier" | "both";
-  if (stgNorm && dosNorm) {
-    source = "both";
-    const stgHasPlace = Boolean(stgNorm.place_id || isValidMapsUrl(stgNorm.maps_url));
-    chosenGeo = stgHasPlace
-      ? { ...dosNorm, ...stgNorm }
-      : { ...stgNorm, ...dosNorm };
-  } else if (stgNorm) {
-    source = "neon_staging";
-    chosenGeo = stgNorm;
-  } else {
-    source = "local_dossier";
-    chosenGeo = dosNorm!;
+  if (stagingGeoRaw && Object.keys(stagingGeoRaw).length > 0) {
+    const normGeo = normalizeGeoPayload(stagingGeoRaw, "neon_staging");
+    const val = validateGeoAgainstInstitution({
+      geo: normGeo,
+      county,
+      town,
+      institutionName: instName,
+      reportedCounty:
+        typeof stagingGeoRaw.county === "string"
+          ? stagingGeoRaw.county
+          : undefined,
+    });
+    const locProp = buildLocationProposal({
+      canonicalLoc,
+      county,
+      town,
+      geo: normGeo,
+      explicitLocation: stagedLocRaw || null,
+    });
+    rawOptions.push({
+      id: "neon_staging",
+      source: "neon_staging",
+      label: "Neon Staging",
+      geo: normGeo,
+      proposedLocation: locProp.proposedLocation,
+      locationAction: locProp.locationAction,
+      validationStatus: val.status,
+      validationNotes: val.notes,
+      distanceFromCountyKm: val.distanceFromCountyKm,
+    });
   }
 
-  const reportedCounty = String(
-    (source === "neon_staging" ? stagingGeoRaw?.county : dossierGeo?.county) ??
-      stagingGeoRaw?.county ??
-      dossierGeo?.county ??
-      ""
-  ).trim();
+  // 3. Local dossier places_geo candidate (kept independent — never silently merged over conflicting staging!)
+  if (dossierGeo && Object.keys(dossierGeo).length > 0) {
+    const normGeo = normalizeGeoPayload(dossierGeo, "local_dossier");
+    const val = validateGeoAgainstInstitution({
+      geo: normGeo,
+      county,
+      town,
+      institutionName: instName,
+      reportedCounty:
+        typeof dossierGeo.county === "string" ? dossierGeo.county : undefined,
+    });
+    const locProp = buildLocationProposal({
+      canonicalLoc,
+      county,
+      town,
+      geo: normGeo,
+      explicitLocation: dossierLocRaw || null,
+    });
+    rawOptions.push({
+      id: "local_dossier",
+      source: "local_dossier",
+      label: "Local Dossier",
+      geo: normGeo,
+      proposedLocation: locProp.proposedLocation,
+      locationAction: locProp.locationAction,
+      validationStatus: val.status,
+      validationNotes: val.notes,
+      distanceFromCountyKm: val.distanceFromCountyKm,
+    });
+  }
 
-  const validation = validateGeoAgainstInstitution({
-    geo: chosenGeo,
-    county,
-    town,
-    institutionName: instName,
-    reportedCounty: reportedCounty || undefined,
+  // 4. Canonical coordinates missing maps_url upgrade candidate
+  const canonicalGeo = parseGeoObject(canonicalRow.geo);
+  const canonicalHasCoords = isValidKenyaCoords(
+    canonicalGeo.lat ?? canonicalGeo.latitude,
+    canonicalGeo.lng ?? canonicalGeo.longitude
+  );
+  const canonicalHasMaps = isValidMapsUrl(canonicalGeo.maps_url);
+  if (rawOptions.length === 0 && canonicalHasCoords && !canonicalHasMaps) {
+    const upgradedGeo = normalizeGeoPayload(canonicalGeo, "sync");
+    const val = validateGeoAgainstInstitution({
+      geo: upgradedGeo,
+      county,
+      town,
+      institutionName: instName,
+    });
+    rawOptions.push({
+      id: "canonical_upgrade",
+      source: "canonical_upgrade",
+      label: "Canonical Coords Upgrade",
+      geo: upgradedGeo,
+      proposedLocation: null,
+      locationAction: "keep_canonical",
+      validationStatus: val.status,
+      validationNotes: [
+        "Canonical geo has coordinates without maps_url — ready to attach Google Maps link.",
+        ...val.notes,
+      ],
+      distanceFromCountyKm: val.distanceFromCountyKm,
+    });
+  }
+
+  const geoCandidates = deduplicateAndRankCandidates(rawOptions);
+  const resolution = resolveCandidateSelection({
+    candidates: geoCandidates,
+    manualSelectedCandidateId: savedResearch.selectedCandidateId,
   });
 
-  // Determine safe location backfill (never overwrite clean canonical location silently)
-  const canonicalLoc = String(canonicalRow.location ?? "").trim();
-  const stagedLocRaw = String(stagingRow?.location ?? "").trim();
-  const dossierLocRaw = String(dossierGeo?.location ?? "").trim();
-  const geoDerivedLoc = extractCleanLocationFromGeo(chosenGeo, county, town);
-  const candidateLoc = isCleanLocationString(stagedLocRaw, county)
-    ? stagedLocRaw
-    : isCleanLocationString(dossierLocRaw, county)
-    ? dossierLocRaw
-    : geoDerivedLoc;
-
-  let proposedLocation: string | null = null;
-  let locationAction: GeoSyncCandidate["locationAction"] = "none";
-
-  if (!canonicalLoc) {
-    if (candidateLoc) {
-      proposedLocation = candidateLoc;
-      locationAction = "backfill_empty";
-    }
-  } else if (!isCleanLocationString(canonicalLoc, county)) {
-    if (candidateLoc) {
-      proposedLocation = candidateLoc;
-      locationAction = "replace_dirty";
-    }
-  } else {
-    locationAction = "keep_canonical";
+  let stagedCandidate: GeoSyncCandidate | null = null;
+  if (resolution.chosen) {
+    const chosen = resolution.chosen;
+    const syncSource: GeoSyncCandidate["source"] =
+      chosen.source === "local_dossier"
+        ? "local_dossier"
+        : chosen.source === "both"
+        ? "both"
+        : "neon_staging";
+    stagedCandidate = {
+      source: syncSource,
+      geo: chosen.geo,
+      proposedLocation: chosen.proposedLocation,
+      locationAction: chosen.locationAction,
+      validationStatus: chosen.validationStatus,
+      validationNotes: chosen.validationNotes,
+      distanceFromCountyKm: chosen.distanceFromCountyKm,
+      selectedCandidateId: chosen.id,
+    };
+  } else if (stagedLocRaw && !isCleanLocationString(canonicalLoc, county) && isCleanLocationString(stagedLocRaw, county)) {
+    // Location-only staged backfill (no geo candidate yet)
+    stagedCandidate = {
+      source: "neon_staging",
+      geo: {},
+      proposedLocation: stagedLocRaw,
+      locationAction: canonicalLoc ? "replace_dirty" : "backfill_empty",
+      validationStatus: "missing",
+      validationNotes: ["Staged location available; geo coordinates still missing."],
+      distanceFromCountyKm: null,
+    };
   }
 
   return {
-    source,
-    geo: chosenGeo,
-    proposedLocation,
-    locationAction,
-    validationStatus: validation.status,
-    validationNotes: validation.notes,
-    distanceFromCountyKm: validation.distanceFromCountyKm,
+    geoCandidates,
+    selectedCandidateId: resolution.selectedCandidateId,
+    candidateResolution: resolution.candidateResolution,
+    hasMultipleCandidates: resolution.hasMultipleCandidates,
+    stagedCandidate,
+    stagedGroundingLinks: savedResearch.groundingLinks,
+    stagedResearchMeta: savedResearch.meta,
   };
+}
+
+export function computeGeoLogoResearchTargets(params: {
+  geoLocked: boolean;
+  locationLocked: boolean;
+  logoLocked: boolean;
+  isGeoComplete: boolean;
+  hasCleanLocation: boolean;
+  isLogoSelfHosted: boolean;
+  stagedCandidate: GeoSyncCandidate | null;
+  candidateResolution: CandidateResolutionStatus;
+  logoCandidates: LogoCandidateItem[];
+}): {
+  targets: GeoLogoTargetField[];
+  reasons: string[];
+} {
+  const targets: GeoLogoTargetField[] = [];
+  const reasons: string[] = [];
+
+  const stagedGeoComplete = Boolean(
+    params.stagedCandidate && isGeoObjectComplete(params.stagedCandidate.geo)
+  );
+  const stagedGeoPass =
+    stagedGeoComplete &&
+    params.stagedCandidate?.validationStatus === "pass" &&
+    params.candidateResolution !== "needs_selection";
+
+  if (!params.geoLocked && !params.isGeoComplete && !stagedGeoPass) {
+    targets.push("geo");
+    if (!params.stagedCandidate || params.stagedCandidate.validationStatus === "missing") {
+      reasons.push("geo: missing pin/coords");
+    } else if (params.stagedCandidate.validationStatus === "county_mismatch") {
+      reasons.push("geo: county mismatch");
+    } else if (params.stagedCandidate.validationStatus === "town_only") {
+      reasons.push("geo: town-only pin");
+    } else if (params.stagedCandidate.validationStatus === "invalid_coords") {
+      reasons.push("geo: invalid coords");
+    } else if (params.candidateResolution === "needs_selection") {
+      reasons.push("geo: unresolved multi-candidate");
+    } else {
+      reasons.push("geo: incomplete (missing maps_url or coords)");
+    }
+  }
+
+  const hasTrustedStagedLoc = Boolean(
+    params.stagedCandidate?.proposedLocation &&
+      params.stagedCandidate.validationStatus !== "county_mismatch"
+  );
+  if (!params.locationLocked && !params.hasCleanLocation && !hasTrustedStagedLoc) {
+    targets.push("location");
+    reasons.push("location: missing or dirty");
+  }
+
+  const hasCleanLogoCand = params.logoCandidates.some((c) => !c.rejectedReason);
+  if (!params.logoLocked && !params.isLogoSelfHosted && !hasCleanLogoCand) {
+    targets.push("logo_url");
+    reasons.push("logo_url: no clean logo candidate");
+  }
+
+  return { targets, reasons };
 }
 
 export function collectLogoCandidatesForRow(params: {
@@ -759,6 +1397,11 @@ export function collectLogoCandidatesForRow(params: {
   pushUrl(params.canonicalRow.logo_url, "canonical");
   if (params.stagingRow) {
     pushUrl(params.stagingRow.logo_url, "neon_staging");
+    const rd = params.stagingRow.research_data as Record<string, unknown> | undefined;
+    const gr = rd?.geo_research as Record<string, unknown> | undefined;
+    if (gr?.proposed_logo_url) {
+      pushUrl(gr.proposed_logo_url, "neon_staging");
+    }
   }
   for (const dl of params.dossierLogos) {
     pushUrl(dl, "local_dossier");
@@ -769,9 +1412,13 @@ export function collectLogoCandidatesForRow(params: {
 export async function buildGeoLogoOverview(params: {
   sessionToken?: string | null;
   geminiConfigured: boolean;
+  commandCodeConfigured?: boolean;
 }): Promise<GeoLogoOverviewPayload> {
   const s3Cfg = await resolveS3BucketConfig();
   const dossierIndex = loadLocalDossierIndex();
+  const commandCodeConfigured =
+    params.commandCodeConfigured ?? Boolean(getCommandCodeApiKey());
+  const searchProvider = getAvailableSearchProvider();
 
   let neonConnected = false;
   let lockSchemaReady = false;
@@ -793,7 +1440,6 @@ export async function buildGeoLogoOverview(params: {
     lockSchemaReady = false;
     lockSchemaError =
       err instanceof Error ? err.message : "Neon Data API not connected.";
-    // Provide read-only local dossier inspection so operator can review the 771 local dossiers immediately
     rawRows = Array.from(dossierIndex.values()).map((d) => ({
       id: d.id,
       name: d.name,
@@ -825,6 +1471,7 @@ export async function buildGeoLogoOverview(params: {
   let geoCoordsCount = 0;
   let missingGeoCount = 0;
   let stagedReadyCount = 0;
+  let multipleCandidatesCount = 0;
   let locationFilledCount = 0;
   let locationCleanCount = 0;
   let logoPresentCount = 0;
@@ -882,34 +1529,21 @@ export async function buildGeoLogoOverview(params: {
     const dossierEntry = dossierIndex.get(id);
     const stagingRow = stagingById[id] ?? null;
 
-    let stagedCandidate = buildGeoSyncCandidate({
+    const candidateCollection = buildGeoCandidateCollection({
       canonicalRow: row,
       stagingRow,
       dossierGeo: dossierEntry?.placesGeo ?? null,
     });
 
-    // If canonical geo already has valid coordinates but is missing maps_url, offer a clean maps_url backfill candidate
-    if (!stagedCandidate && hasGeoCoords && !hasMapsUrl) {
-      const upgradedGeo = normalizeGeoPayload(geo, "sync");
-      const valRes = validateGeoAgainstInstitution({
-        geo: upgradedGeo,
-        county,
-        town,
-        institutionName: name,
-      });
-      stagedCandidate = {
-        source: "neon_staging",
-        geo: upgradedGeo,
-        proposedLocation: null,
-        locationAction: "keep_canonical",
-        validationStatus: valRes.status,
-        validationNotes: [
-          "Canonical geo has coordinates without maps_url — ready to attach Google Maps link.",
-          ...valRes.notes,
-        ],
-        distanceFromCountyKm: valRes.distanceFromCountyKm,
-      };
-    }
+    const {
+      geoCandidates,
+      selectedCandidateId,
+      candidateResolution,
+      hasMultipleCandidates,
+      stagedCandidate,
+      stagedGroundingLinks,
+      stagedResearchMeta,
+    } = candidateCollection;
 
     const logoCandidates = collectLogoCandidatesForRow({
       canonicalRow: row,
@@ -917,29 +1551,58 @@ export async function buildGeoLogoOverview(params: {
       dossierLogos: dossierEntry?.logoCandidates ?? [],
     });
 
+    const { targets: researchTargets, reasons: researchTargetReasons } =
+      computeGeoLogoResearchTargets({
+        geoLocked,
+        locationLocked,
+        logoLocked,
+        isGeoComplete,
+        hasCleanLocation,
+        isLogoSelfHosted,
+        stagedCandidate,
+        candidateResolution,
+        logoCandidates,
+      });
+
     const cohorts: GeoLogoCohort[] = [];
 
-    // Cohort 1: Ready to sync from Neon staging or local dossier (unlocked geo/location, incomplete geo or missing/dirty location)
-    const stagedCompleteForGeo =
-      stagedCandidate !== null &&
-      isValidMapsUrl(stagedCandidate.geo.maps_url) &&
-      isValidKenyaCoords(stagedCandidate.geo.lat, stagedCandidate.geo.lng);
+    // Cohort 1: Staged & Dossier Sync — includes pre-existing staged/dossier candidates AND any institution researched into staging
+    const hasStagedLogoToReview = Boolean(
+      !logoLocked &&
+        !isLogoSelfHosted &&
+        stagedResearchMeta?.researchedAt &&
+        stagingRow?.logo_url
+    );
+    const hasResearchedStagingRecord = Boolean(
+      stagedResearchMeta?.researchedAt &&
+        ((!geoLocked && !isGeoComplete) ||
+          (!locationLocked && !hasCleanLocation) ||
+          hasStagedLogoToReview)
+    );
     if (
       (!geoLocked && !isGeoComplete && stagedCandidate !== null) ||
       (!locationLocked &&
         !hasCleanLocation &&
-        stagedCandidate?.proposedLocation)
+        Boolean(stagedCandidate?.proposedLocation)) ||
+      hasResearchedStagingRecord
     ) {
       cohorts.push("staged_sync");
       cohortCounts.staged_sync++;
     }
 
-    // Cohort 2: Needs live grounded Maps/Search research (unlocked geo/location, incomplete geo without clean complete staged candidate)
+    // Cohort 2: Needs live grounded Research (unlocked geo/location missing or mismatched/unresolved)
+    const stagedCompleteForGeo = Boolean(
+      stagedCandidate && isGeoObjectComplete(stagedCandidate.geo)
+    );
     const stagedCleanForGeo =
-      stagedCompleteForGeo && stagedCandidate?.validationStatus === "pass";
+      stagedCompleteForGeo &&
+      stagedCandidate?.validationStatus === "pass" &&
+      candidateResolution !== "needs_selection";
     if (
       (!geoLocked && !isGeoComplete && !stagedCleanForGeo) ||
-      (!locationLocked && !hasCleanLocation && !stagedCandidate?.proposedLocation)
+      (!locationLocked &&
+        !hasCleanLocation &&
+        !stagedCandidate?.proposedLocation)
     ) {
       cohorts.push("needs_research");
       cohortCounts.needs_research++;
@@ -951,7 +1614,7 @@ export async function buildGeoLogoOverview(params: {
       cohortCounts.logos++;
     }
 
-    // Cohort 4: Ready for column verification & locking (has at least one unlocked column with data ready to verify)
+    // Cohort 4: Ready for column verification & locking
     const hasVerifiableUnlocked =
       (!geoLocked && hasCanonicalGeo) ||
       (!locationLocked && hasCleanLocation) ||
@@ -961,7 +1624,7 @@ export async function buildGeoLogoOverview(params: {
       cohortCounts.verify_lock++;
     }
 
-    // Cohort 5: Locked archive (at least one of the 3 target columns is permanently locked)
+    // Cohort 5: Locked archive
     if (geoLocked || locationLocked || logoLocked) {
       cohorts.push("locked_archive");
       cohortCounts.locked_archive++;
@@ -974,6 +1637,9 @@ export async function buildGeoLogoOverview(params: {
     if (hasMapsUrl) mapsUrlCount++;
     if (hasGeoCoords) geoCoordsCount++;
     if (stagedCandidate && !isGeoComplete && !geoLocked) stagedReadyCount++;
+    if (hasMultipleCandidates && cohorts.includes("staged_sync")) {
+      multipleCandidatesCount++;
+    }
     if (location.length > 0) locationFilledCount++;
     if (hasCleanLocation) locationCleanCount++;
     if (logoUrl.length > 0) logoPresentCount++;
@@ -1006,6 +1672,14 @@ export async function buildGeoLogoOverview(params: {
       locationLocked,
       logoLocked,
       stagedCandidate,
+      geoCandidates,
+      selectedCandidateId,
+      candidateResolution,
+      hasMultipleCandidates,
+      researchTargets,
+      researchTargetReasons,
+      stagedGroundingLinks,
+      stagedResearchMeta,
       logoCandidates,
       cohorts,
     });
@@ -1022,6 +1696,8 @@ export async function buildGeoLogoOverview(params: {
       s3PublicBaseUrl: s3Cfg.publicBaseUrl || null,
       s3MissingVars: s3Cfg.missingVars,
       geminiConfigured: params.geminiConfigured,
+      commandCodeConfigured,
+      searchProvider,
     },
     metrics: {
       totalInstitutions: rows.length,
@@ -1032,6 +1708,7 @@ export async function buildGeoLogoOverview(params: {
       geoCoordsCount,
       missingGeoCount,
       stagedReadyCount,
+      multipleCandidatesCount,
       locationFilledCount,
       locationCleanCount,
       logoPresentCount,
@@ -1047,13 +1724,80 @@ export async function buildGeoLogoOverview(params: {
   };
 }
 
+function extractJsonObjectSafe(raw: string): Record<string, unknown> {
+  const trimmed = raw.trim();
+  const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  const candidate = fenced ? fenced[1].trim() : trimmed;
+  const firstBrace = candidate.indexOf("{");
+  const lastBrace = candidate.lastIndexOf("}");
+  if (firstBrace === -1 || lastBrace === -1 || lastBrace <= firstBrace) {
+    return {};
+  }
+  try {
+    const parsed = JSON.parse(candidate.slice(firstBrace, lastBrace + 1));
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+      ? (parsed as Record<string, unknown>)
+      : {};
+  } catch {
+    return {};
+  }
+}
+
+function buildCompactDossierContext(
+  dossier: Record<string, unknown> | null
+): string {
+  if (!dossier) return "(no local dossier on disk)";
+  const facts = (dossier.extracted_facts ?? {}) as Record<string, unknown>;
+  const compact: Record<string, unknown> = {
+    website: dossier.website ?? facts.website ?? null,
+    town: dossier.town ?? null,
+    county: dossier.county ?? null,
+    places_geo: facts.places_geo ?? null,
+    logo_candidates: Array.isArray(facts.logo_candidates)
+      ? facts.logo_candidates.slice(0, 6)
+      : [],
+    addresses: facts.addresses ?? facts.location ?? null,
+    phones: Array.isArray(facts.phones) ? facts.phones.slice(0, 3) : undefined,
+    emails: Array.isArray(facts.emails) ? facts.emails.slice(0, 3) : undefined,
+  };
+  return JSON.stringify(compact, null, 2).slice(0, 3500);
+}
+
+function buildTargetedSingleSearchQuery(params: {
+  institutionName: string;
+  county: string;
+  town: string;
+  targets: GeoLogoTargetField[];
+  researcherHint?: string;
+}): string {
+  const { institutionName, county, town, targets, researcherHint } = params;
+  const locPart = [town, county, "Kenya"].filter(Boolean).join(" ");
+  const wantsGeo = targets.includes("geo");
+  const wantsLoc = targets.includes("location");
+  const wantsLogo = targets.includes("logo_url");
+  const hintPart = researcherHint?.trim()
+    ? researcherHint.trim().slice(0, 60)
+    : "";
+
+  const keywords: string[] = [];
+  if (wantsGeo) keywords.push("google maps coordinates location");
+  else if (wantsLoc) keywords.push("physical campus address road location");
+  if (wantsLogo) keywords.push("official website logo");
+
+  return `"${institutionName}" ${locPart} ${hintPart} ${keywords.join(" ")}`
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 /**
- * Two-Pass Gemini Grounded Geo & Maps Research
- * Pass A: Google Maps grounding ONLY (strictly no responseMimeType/responseSchema, extracts groundingChunks.maps.uri)
- * Pass B: Normalize grounded response (and if Maps found nothing, run Google Search fallback) into validated GeoObject + location
+ * Targeted Column-Scoped Research Orchestrator for Geo, Location & Logo
+ * - Supports Command Code (deepseek-v4.1-flash default, stealth/glyph-cluster:free) + Gemini (gemini-4-hydrogen)
+ * - Strictly researches ONLY missing or mismatched unlocked fields among [geo, location, logo_url]
+ * - Command Code runs AT MOST ONE Firecrawl/Tavily search request per institution
+ * - Returns up to 3 independently validated geo candidates for ranking & manual selection
  */
-export async function researchGeoWithGemini(params: {
-  ai: GoogleGenAI;
+export async function researchGeoLocationLogo(params: {
+  ai?: GoogleGenAI | null;
   model: string;
   institution: {
     id: string;
@@ -1063,282 +1807,632 @@ export async function researchGeoWithGemini(params: {
     website: string;
     location: string;
   };
+  canonicalRow?: Record<string, unknown> | null;
+  stagingRow?: Record<string, unknown> | null;
+  targetedFields: GeoLogoTargetField[];
+  skippedCleanOrLockedFields: GeoLogoTargetField[];
+  mismatchContext?: string[];
+  existingCandidates?: GeoCandidateOption[];
   researcherHint?: string;
 }): Promise<GeoResearchCandidate> {
-  const { ai, institution } = params;
-  const activeModel = params.model || "gemini-4-hydrogen";
+  const { institution, targetedFields, skippedCleanOrLockedFields } = params;
+  const requestedModel = GEO_RESEARCH_ALLOWED_MODELS.has(params.model)
+    ? params.model
+    : DEFAULT_GEO_RESEARCH_MODEL;
+  const activeModel = normalizeCommandCodeModelId(requestedModel);
+  const isGemini = activeModel.startsWith("gemini-");
+  const providerUsed: "commandcode" | "gemini" = isGemini
+    ? "gemini"
+    : "commandcode";
+
+  const wantsGeo = targetedFields.includes("geo");
+  const wantsLocation = targetedFields.includes("location");
+  const wantsLogo = targetedFields.includes("logo_url");
+
   const countyKey = normalizeCountyKey(institution.county);
   const centroid = countyKey ? KENYA_COUNTY_CENTROIDS[countyKey] : undefined;
+  const dossier = readInstitutionDossier(institution.id);
+  const dossierSummary = buildCompactDossierContext(dossier);
 
   const groundingLinks: GeoGroundingLink[] = [];
   const seenUris = new Set<string>();
   const addLink = (uri: string, title: string, kind: "maps" | "web") => {
     const clean = uri.trim();
-    if (!clean || !/^https?:\/\//i.test(clean) || seenUris.has(clean)) return;
+    if (!isSafeExternalUrl(clean) || seenUris.has(clean)) return;
     seenUris.add(clean);
     groundingLinks.push({ uri: clean, title: title.trim() || clean, kind });
   };
 
-  // --- Pass A: Dedicated Google Maps Grounding (NO responseMimeType / NO responseSchema) ---
-  let mapsRawText = "";
-  let mapsSucceeded = false;
+  // Early return if nothing needs research (all 3 fields are complete/clean or locked)
+  if (targetedFields.length === 0) {
+    return {
+      institutionId: institution.id,
+      geo: parseGeoObject(params.canonicalRow?.geo),
+      geoCandidates: params.existingCandidates ?? [],
+      selectedCandidateId: params.existingCandidates?.[0]?.id ?? null,
+      candidateResolution:
+        params.existingCandidates && params.existingCandidates.length > 0
+          ? "single_clear"
+          : "none",
+      proposedLocation: null,
+      locationAction: "keep_canonical",
+      proposedLogoUrl: null,
+      targetedFields: [],
+      skippedCleanOrLockedFields,
+      validationStatus: "pass",
+      validationNotes: [
+        "All unlocked target fields (geo, location, logo_url) are already complete or clean — skipped research.",
+      ],
+      groundingLinks: [],
+      rawSummary:
+        "No missing or mismatched unlocked columns required research.",
+      modelUsed: activeModel,
+      providerUsed,
+      searchProviderUsed: "none",
+      searchQueryUsed: null,
+      passUsed: isGemini ? "google_maps" : "commandcode_dossier",
+    };
+  }
+
+  const mismatchBlock =
+    params.mismatchContext && params.mismatchContext.length > 0
+      ? `\nPRIOR MISMATCH / WARNING TO CORRECT:\n${params.mismatchContext
+          .map((m) => `- ${m}`)
+          .join("\n")}\nDo NOT repeat the rejected wrong-county or generic town-only match above.`
+      : "";
+
+  let extracted: Record<string, unknown> = {};
+  let searchProviderUsed: GeoResearchCandidate["searchProviderUsed"] = "none";
+  let searchQueryUsed: string | null = null;
+  let passUsed: GeoResearchCandidate["passUsed"] = "commandcode_dossier";
+  let rawFallbackSummary = "";
   let groundedPlaceId = "";
 
-  try {
-    const mapsPrompt = `Find the exact Google Maps listing for this Kenyan educational institution:
+  if (!isGemini) {
+    // --- Command Code Path (DeepSeek default / Glyph alternative) + Strictly MAX 1 External Search Call ---
+    const ccKey = getCommandCodeApiKey();
+    if (!ccKey) {
+      throw new Error(
+        "COMMANDCODE_API_KEY is not configured in Settings > Secrets."
+      );
+    }
+
+    const query = buildTargetedSingleSearchQuery({
+      institutionName: institution.name,
+      county: institution.county,
+      town: institution.town,
+      targets: targetedFields,
+      researcherHint: params.researcherHint,
+    });
+    searchQueryUsed = query;
+
+    const searchResult = await runSingleExternalSearch(query);
+    searchProviderUsed = searchResult.provider;
+    passUsed =
+      searchResult.hits.length > 0
+        ? "commandcode_search"
+        : "commandcode_dossier";
+
+    for (const hit of searchResult.hits) {
+      addLink(
+        hit.url,
+        hit.title,
+        isValidMapsUrl(hit.url) ? "maps" : "web"
+      );
+    }
+
+    const searchHitsBlock =
+      searchResult.hits.length > 0
+        ? searchResult.hits
+            .map(
+              (h, idx) =>
+                `[${idx + 1}] ${h.title}\nURL: ${h.url}\nSnippet: ${h.snippet}`
+            )
+            .join("\n\n")
+        : "(no external web search hits available)";
+
+    const systemPrompt = `You are the VeritasHE column-scoped institutional data researcher for Kenya's higher education directory (Schologic).
+Research ONLY the requested target fields: [${targetedFields.join(", ")}].
+Do NOT modify or return values for skipped/clean/locked fields: [${skippedCleanOrLockedFields.join(", ") || "none"}].
+
+Return ONLY a valid JSON object matching this exact structure:
+{
+  "geo_candidates": [
+    {
+      "label": "Short campus/listing label (e.g. Main Campus, Town Campus)",
+      "maps_url": "https://maps.google.com/... or null",
+      "place_id": "string or null",
+      "plus_code": "string or null",
+      "lat": number or null,
+      "lng": number or null,
+      "formatted_address": "string or null",
+      "reported_county": "string or null",
+      "business_status": "operational" | "closed_temporarily" | "closed_permanently" | "unknown" | null,
+      "source_url": "string or null",
+      "confidence": "high" | "medium" | "low",
+      "notes": "1-sentence verification reasoning"
+    }
+  ],
+  "clean_location": "string or null",
+  "logo_url": "direct https image URL or null",
+  "summary": "concise 1-2 sentence summary of evidence found"
+}
+
+STRICT RULES:
+1. If "geo" is NOT in target fields, return "geo_candidates": [].
+2. If "geo" IS in target fields, return 1 to 3 distinct plausible candidates ONLY if supported by the evidence below (multiple campuses or ambiguous matches should be listed as separate items in geo_candidates so an operator can select). Never fabricate a maps_url or place_id.
+3. lat and lng MUST be valid numeric Kenya coordinates (lat between -4.85 and 5.25, lng between 33.85 and 42.0) located in "${institution.county || "Kenya"}" County; otherwise set lat/lng null.
+4. If "location" is NOT in target fields, return "clean_location": null. Otherwise return a specific physical street, road, building, landmark, or campus locality (NEVER a Google Plus Code and NEVER equal to the county name "${institution.county}").
+5. If "logo_url" is NOT in target fields, return "logo_url": null. Otherwise return ONLY an official direct image URL (.png/.svg/.webp/.jpg) from the institution's own website or verified evidence — NEVER a third-party directory/aggregator (kenyaplex, tvetnearme, distancefromto, facebook, etc.).`;
+
+    const userPrompt = `INSTITUTION:
+- ID: ${institution.id}
+- Name: ${institution.name}
+- Canonical County: ${institution.county || "(unknown)"}
+- Canonical Town: ${institution.town || "(unknown)"}
+- Canonical Website: ${institution.website || "(unknown)"}
+- Current Location: ${institution.location || "(empty)"}
+${centroid ? `- County Center Reference: lat ${centroid.lat}, lng ${centroid.lng} (max radius ${centroid.maxRadiusKm} km)` : ""}
+${params.researcherHint ? `- Operator Hint: ${params.researcherHint}` : ""}
+${mismatchBlock}
+
+TARGET FIELDS TO RESEARCH: [${targetedFields.join(", ")}]
+
+LOCAL DOSSIER CONTEXT:
+${dossierSummary}
+
+SINGLE WEB SEARCH RESULTS (${searchResult.provider.toUpperCase()} — query: ${query}):
+${searchHitsBlock}
+
+Return valid JSON only.`;
+
+    const endpointUrl = resolveCommandCodeChatCompletionsUrl(
+      process.env.COMMANDCODE_BASE_URL
+    );
+
+    const resp = await fetch(endpointUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${ccKey}`,
+      },
+      body: JSON.stringify({
+        model: activeModel,
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: userPrompt },
+        ],
+        temperature: 0.1,
+      }),
+      signal: AbortSignal.timeout(90000),
+    });
+
+    const textBody = await resp.text();
+    if (!resp.ok) {
+      throw new Error(
+        `Command Code API HTTP ${resp.status} (${endpointUrl}): ${textBody.slice(0, 300)}`
+      );
+    }
+    const parsed = JSON.parse(textBody) as {
+      choices?: Array<{ message?: { content?: string } }>;
+    };
+    const rawContent = parsed.choices?.[0]?.message?.content ?? "";
+    rawFallbackSummary = rawContent.slice(0, 400);
+    extracted = extractJsonObjectSafe(rawContent);
+  } else {
+    // --- Gemini 4 Hydrogen Path (Native Maps Grounding + Structured Normalization) ---
+    if (!params.ai) {
+      throw new Error("GEMINI_API_KEY is not configured in Settings > Secrets.");
+    }
+    const ai = params.ai;
+    let mapsRawText = "";
+    let mapsSucceeded = false;
+    let searchRawText = "";
+    let usedSearchFallback = false;
+
+    if (wantsGeo || wantsLocation) {
+      try {
+        const mapsPrompt = `Find the exact Google Maps listing(s) for this Kenyan educational institution:
 Institution Name: ${institution.name}
 County: ${institution.county || "Kenya"}
 Town / Area: ${institution.town || "(unknown)"}
 Current Address Note: ${institution.location || "(empty)"}
 Official Website: ${institution.website || "(unknown)"}
-${params.researcherHint ? `Operator Hint: ${params.researcherHint}` : ""}
+${params.researcherHint ? `Operator Hint: ${params.researcherHint}` : ""}${mismatchBlock}
 
+Target fields needed: ${targetedFields.join(", ")}.
 Provide:
-1. The exact Google Maps place name and formatted physical street/road address in ${institution.county || "Kenya"}.
+1. Up to 3 plausible Google Maps place names and formatted physical street/road addresses in ${institution.county || "Kenya"} (if there are multiple campuses or ambiguous listings, report each clearly).
 2. Exact latitude and longitude coordinates (decimal degrees) if available.
 3. Google Place ID or Plus Code if known.
-4. Business operational status (e.g., OPERATIONAL).
+4. Business operational status.
 Be careful NOT to confuse it with a similarly named place in a different Kenyan county.`;
 
-    const mapsResp = await ai.models.generateContent({
-      model: activeModel,
-      contents: mapsPrompt,
-      config: {
-        tools: [{ googleMaps: {} }],
-        ...(centroid
-          ? {
-              toolConfig: {
-                retrievalConfig: {
-                  latLng: {
-                    latitude: centroid.lat,
-                    longitude: centroid.lng,
+        // Mandatory googleMaps grounding rule: NO responseMimeType / NO responseSchema
+        const mapsResp = await ai.models.generateContent({
+          model: activeModel,
+          contents: mapsPrompt,
+          config: {
+            tools: [{ googleMaps: {} }],
+            ...(centroid
+              ? {
+                  toolConfig: {
+                    retrievalConfig: {
+                      latLng: {
+                        latitude: centroid.lat,
+                        longitude: centroid.lng,
+                      },
+                    },
                   },
-                },
-              },
-            }
-          : {}),
-      },
-    });
+                }
+              : {}),
+          },
+        });
 
-    mapsRawText = (mapsResp.text ?? "").trim();
-    const cand = mapsResp.candidates?.[0] as
-      | {
-          groundingMetadata?: {
-            groundingChunks?: Array<{
-              maps?: {
-                uri?: string;
-                title?: string;
-                placeId?: string;
-                placeAnswerSources?: {
-                  reviewSnippets?: Array<{ uri?: string; title?: string }>;
-                };
+        mapsRawText = (mapsResp.text ?? "").trim();
+        const cand = mapsResp.candidates?.[0] as
+          | {
+              groundingMetadata?: {
+                groundingChunks?: Array<{
+                  maps?: {
+                    uri?: string;
+                    title?: string;
+                    placeId?: string;
+                    placeAnswerSources?: {
+                      reviewSnippets?: Array<{ uri?: string; title?: string }>;
+                    };
+                  };
+                  web?: { uri?: string; title?: string };
+                }>;
               };
-              web?: { uri?: string; title?: string };
-            }>;
-          };
-        }
-      | undefined;
+            }
+          | undefined;
 
-    for (const ch of cand?.groundingMetadata?.groundingChunks ?? []) {
-      if (ch.maps?.uri) {
-        addLink(ch.maps.uri, ch.maps.title || institution.name, "maps");
-        mapsSucceeded = true;
-      }
-      if (!groundedPlaceId && ch.maps?.placeId?.trim()) {
-        groundedPlaceId = ch.maps.placeId.trim();
-      }
-      if (ch.maps?.placeAnswerSources?.reviewSnippets) {
-        for (const snip of ch.maps.placeAnswerSources.reviewSnippets) {
-          if (snip.uri) {
-            addLink(snip.uri, snip.title || "Maps Review", "maps");
+        for (const ch of cand?.groundingMetadata?.groundingChunks ?? []) {
+          if (ch.maps?.uri) {
+            addLink(ch.maps.uri, ch.maps.title || institution.name, "maps");
+            mapsSucceeded = true;
+          }
+          if (!groundedPlaceId && ch.maps?.placeId?.trim()) {
+            groundedPlaceId = ch.maps.placeId.trim();
+          }
+          if (ch.maps?.placeAnswerSources?.reviewSnippets) {
+            for (const snip of ch.maps.placeAnswerSources.reviewSnippets) {
+              if (snip.uri) {
+                addLink(snip.uri, snip.title || "Maps Review", "maps");
+              }
+            }
+          }
+          if (ch.web?.uri) {
+            addLink(ch.web.uri, ch.web.title || "Web Result", "web");
           }
         }
-      }
-      if (ch.web?.uri) {
-        addLink(ch.web.uri, ch.web.title || "Web Result", "web");
+      } catch (err) {
+        mapsRawText = `Maps grounding warning: ${
+          err instanceof Error ? err.message : String(err)
+        }`;
       }
     }
-  } catch (err) {
-    mapsRawText = `Maps grounding warning: ${
-      err instanceof Error ? err.message : String(err)
-    }`;
-  }
 
-  // --- Optional Search Fallback if Maps grounding returned no Maps URI OR lacked decimal coordinates ---
-  let searchRawText = "";
-  let usedSearchFallback = false;
-  const mapsTextHasCoords =
-    /-?\d{1,2}\.\d{3,}[,\s]+3\d\.\d{3,}/.test(mapsRawText) ||
-    groundingLinks.some((l) => Boolean(extractCoordsFromMapsUrl(l.uri)));
+    const mapsTextHasCoords =
+      /-?\d{1,2}\.\d{3,}[,\s]+3\d\.\d{3,}/.test(mapsRawText) ||
+      groundingLinks.some((l) => Boolean(extractCoordsFromMapsUrl(l.uri)));
 
-  if (!mapsSucceeded || !mapsTextHasCoords) {
-    usedSearchFallback = true;
-    try {
-      const searchPrompt = `Search for the exact Google Maps link, decimal GPS latitude/longitude coordinates, and physical street/campus location of "${institution.name}" in ${institution.town || ""} ${institution.county || ""} Kenya.
+    if ((wantsGeo && (!mapsSucceeded || !mapsTextHasCoords)) || wantsLogo) {
+      usedSearchFallback = true;
+      try {
+        const searchPrompt = `Search for ONLY these missing fields [${targetedFields.join(", ")}] for "${institution.name}" in ${institution.town || ""} ${institution.county || ""} Kenya.
 ${institution.website ? `Official website: ${institution.website}` : ""}
-${params.researcherHint ? `Operator Hint: ${params.researcherHint}` : ""}
-Report any official Google Maps URL, campus road/street/building address, and exact decimal latitude & longitude (needed to plot on a Kenya map).`;
+${params.researcherHint ? `Operator Hint: ${params.researcherHint}` : ""}${mismatchBlock}
+${wantsGeo ? "- Find official Google Maps URL, campus address, and exact decimal latitude & longitude." : ""}
+${wantsLocation ? "- Find physical street/road/campus location (never county name or Plus Code)." : ""}
+${wantsLogo ? "- Find the institution's official direct logo image URL from its official website (not third-party directories)." : ""}`;
 
-      const searchResp = await ai.models.generateContent({
-        model: activeModel,
-        contents: searchPrompt,
-        config: {
-          tools: [{ googleSearch: {} }],
-        },
-      });
-      searchRawText = (searchResp.text ?? "").trim();
-      const cand = searchResp.candidates?.[0] as
-        | {
-            groundingMetadata?: {
-              groundingChunks?: Array<{
-                web?: { uri?: string; title?: string };
-              }>;
-            };
+        const searchResp = await ai.models.generateContent({
+          model: activeModel,
+          contents: searchPrompt,
+          config: {
+            tools: [{ googleSearch: {} }],
+          },
+        });
+        searchRawText = (searchResp.text ?? "").trim();
+        const cand = searchResp.candidates?.[0] as
+          | {
+              groundingMetadata?: {
+                groundingChunks?: Array<{
+                  web?: { uri?: string; title?: string };
+                }>;
+              };
+            }
+          | undefined;
+        for (const ch of cand?.groundingMetadata?.groundingChunks ?? []) {
+          if (ch.web?.uri) {
+            addLink(
+              ch.web.uri,
+              ch.web.title || institution.name,
+              isValidMapsUrl(ch.web.uri) ? "maps" : "web"
+            );
           }
-        | undefined;
-      for (const ch of cand?.groundingMetadata?.groundingChunks ?? []) {
-        if (ch.web?.uri) {
-          const isMaps = isValidMapsUrl(ch.web.uri);
-          addLink(
-            ch.web.uri,
-            ch.web.title || institution.name,
-            isMaps ? "maps" : "web"
-          );
         }
+      } catch {
+        // Proceed with available grounding notes
       }
-    } catch {
-      // Continue to structuring pass with whatever text we gathered
     }
-  }
 
-  // --- Pass B: Structured Normalization (JSON Schema without Maps tool) ---
-  const primaryMapsLink = groundingLinks.find((l) => l.kind === "maps")?.uri ?? "";
-  const normalizePrompt = `Extract a clean, verified geographic JSON record from the grounded research notes below for "${institution.name}" (${institution.town || ""}, ${institution.county || ""} County, Kenya).
+    searchProviderUsed = mapsSucceeded
+      ? "google_maps"
+      : usedSearchFallback
+      ? "google_search"
+      : "none";
+    passUsed =
+      mapsSucceeded && usedSearchFallback
+        ? "mixed"
+        : mapsSucceeded
+        ? "google_maps"
+        : "google_search_fallback";
+    rawFallbackSummary = mapsRawText.slice(0, 400) || searchRawText.slice(0, 400);
 
-GROUNDED GOOGLE MAPS LINKS:
+    const normalizePrompt = `Extract a clean, strictly scoped JSON record from the grounded research notes below for "${institution.name}" (${institution.town || ""}, ${institution.county || ""} County, Kenya).
+TARGET FIELDS ONLY: [${targetedFields.join(", ")}].
+
+GROUNDED LINKS:
 ${
   groundingLinks
     .map((l) => `- [${l.kind.toUpperCase()}] ${l.title}: ${l.uri}`)
     .join("\n") || "(none)"
 }
 
-PASS A (GOOGLE MAPS GROUNDING NOTES):
+LOCAL DOSSIER CONTEXT:
+${dossierSummary}
+
+MAPS GROUNDING NOTES:
 ${mapsRawText || "(none)"}
 
-PASS B (WEB SEARCH FALLBACK NOTES):
+WEB SEARCH NOTES:
 ${searchRawText || "(none)"}
 
 STRICT RULES:
-1. Only populate maps_url if it is a real Google Maps URL from the grounding links or notes above (never fabricate a URL).
-2. lat and lng MUST be valid numeric Kenya coordinates (lat between -4.85 and 5.25, lng between 33.85 and 42.0) and MUST be in ${institution.county || "Kenya"} County; otherwise return null.
-3. clean_location must be a specific physical street, road, building, landmark, or campus locality (e.g., "Along Kisumu-Busia Road, Maseno"). It MUST NOT be a raw Google Plus Code and MUST NOT simply equal the county name "${institution.county}".
-4. If the grounded evidence is ambiguous or points to a different county, leave uncertain fields null and explain in summary.`;
+1. If "geo" is in target fields, populate geo_candidates with 1..3 distinct real Google Maps / coordinate matches found in the notes/links above (never fabricate URLs). If "geo" is NOT targeted, return [].
+2. lat and lng MUST be valid Kenya coordinates (lat -4.85..5.25, lng 33.85..42.0) inside ${institution.county || "Kenya"} County; otherwise null.
+3. If "location" is in target fields, set clean_location to a physical street/road/campus locality (never a Plus Code or bare county name "${institution.county}"). Otherwise null.
+4. If "logo_url" is in target fields, set logo_url to a direct official image URL from the institution's site (never a directory aggregator). Otherwise null.`;
 
-  let extracted: Record<string, unknown> = {};
-  try {
-    const structResp = await ai.models.generateContent({
-      model: activeModel,
-      contents: normalizePrompt,
-      config: {
-        responseMimeType: "application/json",
-        responseSchema: {
-          type: Type.OBJECT,
-          properties: {
-            maps_url: { type: Type.STRING, nullable: true },
-            place_id: { type: Type.STRING, nullable: true },
-            plus_code: { type: Type.STRING, nullable: true },
-            lat: { type: Type.NUMBER, nullable: true },
-            lng: { type: Type.NUMBER, nullable: true },
-            formatted_address: { type: Type.STRING, nullable: true },
-            business_status: { type: Type.STRING, nullable: true },
-            clean_location: { type: Type.STRING, nullable: true },
-            summary: { type: Type.STRING },
+    try {
+      const structResp = await ai.models.generateContent({
+        model: activeModel,
+        contents: normalizePrompt,
+        config: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: Type.OBJECT,
+            properties: {
+              geo_candidates: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    label: { type: Type.STRING, nullable: true },
+                    maps_url: { type: Type.STRING, nullable: true },
+                    place_id: { type: Type.STRING, nullable: true },
+                    plus_code: { type: Type.STRING, nullable: true },
+                    lat: { type: Type.NUMBER, nullable: true },
+                    lng: { type: Type.NUMBER, nullable: true },
+                    formatted_address: { type: Type.STRING, nullable: true },
+                    reported_county: { type: Type.STRING, nullable: true },
+                    business_status: { type: Type.STRING, nullable: true },
+                    source_url: { type: Type.STRING, nullable: true },
+                    confidence: { type: Type.STRING, nullable: true },
+                    notes: { type: Type.STRING, nullable: true },
+                  },
+                },
+              },
+              clean_location: { type: Type.STRING, nullable: true },
+              logo_url: { type: Type.STRING, nullable: true },
+              summary: { type: Type.STRING },
+            },
           },
         },
-      },
-    });
-    const txt = (structResp.text ?? "").trim();
-    if (txt) {
-      extracted = JSON.parse(txt) as Record<string, unknown>;
+      });
+      extracted = extractJsonObjectSafe(structResp.text ?? "");
+    } catch {
+      extracted = {};
     }
-  } catch {
-    extracted = {};
   }
 
-  // Prefer the real grounded Maps link from groundingChunks if model omitted or altered it
-  const candidateMapsUrl =
-    (typeof extracted.maps_url === "string" && isValidMapsUrl(extracted.maps_url)
-      ? extracted.maps_url.trim()
-      : "") || primaryMapsLink;
+  // --- Validate & Rank Returned Geo Candidates ---
+  const providerTag = isGemini
+    ? passUsed === "google_search_fallback"
+      ? "gemini_search"
+      : "gemini_maps"
+    : `commandcode_${activeModel.replace(/[^a-z0-9]+/gi, "_")}`;
 
-  const normalizedGeo = normalizeGeoPayload(
-    {
-      ...extracted,
-      place_id:
-        (typeof extracted.place_id === "string" && extracted.place_id.trim()) ||
-        groundedPlaceId ||
-        null,
-      maps_url: candidateMapsUrl || null,
-      source_url: groundingLinks[0]?.uri ?? null,
-    },
-    mapsSucceeded ? "gemini_maps" : "gemini_search"
-  );
+  const primaryMapsLink = groundingLinks.find((l) => l.kind === "maps")?.uri ?? "";
+  const rawGeoCands = Array.isArray(extracted.geo_candidates)
+    ? (extracted.geo_candidates as Array<Record<string, unknown>>).slice(0, 3)
+    : [];
 
-  const validation = validateGeoAgainstInstitution({
-    geo: normalizedGeo,
-    county: institution.county,
-    town: institution.town,
-    institutionName: institution.name,
-  });
+  // Fallback compatibility if model returned flat fields instead of geo_candidates array
+  if (
+    wantsGeo &&
+    rawGeoCands.length === 0 &&
+    (extracted.maps_url || extracted.lat || primaryMapsLink)
+  ) {
+    rawGeoCands.push({
+      label: `${institution.name} (Primary)`,
+      maps_url: extracted.maps_url ?? primaryMapsLink,
+      place_id: extracted.place_id ?? groundedPlaceId ?? null,
+      plus_code: extracted.plus_code ?? null,
+      lat: extracted.lat ?? null,
+      lng: extracted.lng ?? null,
+      formatted_address: extracted.formatted_address ?? null,
+      business_status: extracted.business_status ?? null,
+    });
+  }
 
-  const modelCleanLoc =
+  const rawModelCleanLoc =
+    wantsLocation &&
     typeof extracted.clean_location === "string" &&
     isCleanLocationString(extracted.clean_location, institution.county)
       ? extracted.clean_location.trim()
-      : extractCleanLocationFromGeo(
-          normalizedGeo,
-          institution.county,
-          institution.town
-        );
+      : null;
 
-  let proposedLocation: string | null = null;
-  let locationAction: GeoResearchCandidate["locationAction"] = "none";
-  if (!institution.location.trim()) {
-    if (modelCleanLoc) {
-      proposedLocation = modelCleanLoc;
-      locationAction = "backfill_empty";
-    }
-  } else if (!isCleanLocationString(institution.location, institution.county)) {
-    if (modelCleanLoc) {
-      proposedLocation = modelCleanLoc;
-      locationAction = "replace_dirty";
-    }
-  } else {
-    locationAction = "keep_canonical";
+  const builtResearchCandidates: GeoCandidateOption[] = [];
+  if (wantsGeo) {
+    rawGeoCands.forEach((rawC, idx) => {
+      const candMapsUrl =
+        (typeof rawC.maps_url === "string" && isValidMapsUrl(rawC.maps_url)
+          ? rawC.maps_url.trim()
+          : "") || (idx === 0 ? primaryMapsLink : "");
+
+      const normGeo = normalizeGeoPayload(
+        {
+          ...rawC,
+          place_id:
+            (typeof rawC.place_id === "string" && rawC.place_id.trim()) ||
+            (idx === 0 ? groundedPlaceId : "") ||
+            null,
+          maps_url: candMapsUrl || null,
+          source_url:
+            (isSafeExternalUrl(rawC.source_url) ? rawC.source_url.trim() : null) ||
+            groundingLinks[idx]?.uri ||
+            groundingLinks[0]?.uri ||
+            null,
+        },
+        providerTag
+      );
+
+      if (Object.keys(normGeo).length === 0) return;
+
+      const val = validateGeoAgainstInstitution({
+        geo: normGeo,
+        county: institution.county,
+        town: institution.town,
+        institutionName: institution.name,
+        reportedCounty:
+          typeof rawC.reported_county === "string"
+            ? rawC.reported_county
+            : undefined,
+      });
+
+      const locProp = wantsLocation
+        ? buildLocationProposal({
+            canonicalLoc: institution.location,
+            county: institution.county,
+            town: institution.town,
+            geo: normGeo,
+            explicitLocation: rawModelCleanLoc,
+          })
+        : { proposedLocation: null, locationAction: "keep_canonical" as const };
+
+      const shortModel = isGemini
+        ? "Gemini Maps"
+        : activeModel.includes("deepseek")
+        ? "DeepSeek"
+        : "Command Code";
+
+      builtResearchCandidates.push({
+        id: `research_${idx + 1}`,
+        source: idx === 0 ? "research_primary" : "research_alt",
+        label:
+          typeof rawC.label === "string" && rawC.label.trim()
+            ? `${shortModel}: ${rawC.label.trim().slice(0, 60)}`
+            : `${shortModel} Candidate #${idx + 1}`,
+        geo: normGeo,
+        proposedLocation: locProp.proposedLocation,
+        locationAction: locProp.locationAction,
+        validationStatus: val.status,
+        validationNotes: val.notes,
+        distanceFromCountyKm: val.distanceFromCountyKm,
+        confidence:
+          rawC.confidence === "high" ||
+          rawC.confidence === "medium" ||
+          rawC.confidence === "low"
+            ? rawC.confidence
+            : undefined,
+        notes: typeof rawC.notes === "string" ? rawC.notes.trim() : undefined,
+      });
+    });
   }
 
-  const dossier = readInstitutionDossier(institution.id);
+  // Combine newly researched candidates with any existing non-mismatched dossier/staging candidates cleanly
+  const preserveExisting = (params.existingCandidates ?? []).filter(
+    (c) =>
+      c.source === "local_dossier" &&
+      (c.validationStatus === "pass" || builtResearchCandidates.length === 0)
+  );
+  const rankedCandidates = deduplicateAndRankCandidates([
+    ...builtResearchCandidates,
+    ...preserveExisting,
+  ]);
+  const resolution = resolveCandidateSelection({
+    candidates: rankedCandidates,
+    manualSelectedCandidateId: null,
+  });
+
+  const primaryCand = resolution.chosen;
+  const primaryGeo = primaryCand?.geo ?? {};
+
+  // Location proposal (supports location-only research even when geo wasn't targeted)
+  let proposedLocation: string | null = primaryCand?.proposedLocation ?? null;
+  let locationAction: GeoResearchCandidate["locationAction"] =
+    primaryCand?.locationAction ?? "none";
+  if (wantsLocation && !proposedLocation && rawModelCleanLoc) {
+    proposedLocation = rawModelCleanLoc;
+    locationAction = institution.location.trim()
+      ? "replace_dirty"
+      : "backfill_empty";
+  }
+
+  // Logo URL discovery validation
+  let proposedLogoUrl: string | null = null;
+  let logoCandidateRejectedReason: string | null = null;
+  if (wantsLogo && typeof extracted.logo_url === "string" && extracted.logo_url.trim()) {
+    const rawLogo = extracted.logo_url.trim();
+    const rej = isRejectedLogoUrl(rawLogo);
+    if (rej) {
+      logoCandidateRejectedReason = rej;
+    } else if (isSafeExternalUrl(rawLogo)) {
+      proposedLogoUrl = rawLogo;
+    }
+  }
+
   const rawSummary =
     (typeof extracted.summary === "string" && extracted.summary.trim()) ||
-    mapsRawText.slice(0, 400) ||
-    searchRawText.slice(0, 400) ||
-    (dossier ? "Grounded lookup completed." : "No grounded location notes returned.");
+    rawFallbackSummary ||
+    "Targeted research completed.";
+
+  const finalValidationStatus: GeoValidationStatus = wantsGeo
+    ? primaryCand?.validationStatus ?? "missing"
+    : "pass";
+  const finalValidationNotes = wantsGeo
+    ? primaryCand?.validationNotes ?? [
+        "No valid Google Maps URL or Kenya coordinates found for this institution.",
+      ]
+    : [
+        `Geo already clean/locked — researched only [${targetedFields.join(", ")}].`,
+      ];
 
   return {
     institutionId: institution.id,
-    geo: normalizedGeo,
+    geo: primaryGeo,
+    geoCandidates: rankedCandidates,
+    selectedCandidateId: resolution.selectedCandidateId,
+    candidateResolution: resolution.candidateResolution,
     proposedLocation,
     locationAction,
-    validationStatus: validation.status,
-    validationNotes: validation.notes,
+    proposedLogoUrl,
+    logoCandidateRejectedReason,
+    targetedFields,
+    skippedCleanOrLockedFields,
+    validationStatus: finalValidationStatus,
+    validationNotes: finalValidationNotes,
     groundingLinks,
     rawSummary,
     modelUsed: activeModel,
-    passUsed:
-      mapsSucceeded && usedSearchFallback
-        ? "mixed"
-        : mapsSucceeded
-        ? "google_maps"
-        : "google_search_fallback",
+    providerUsed,
+    searchProviderUsed,
+    searchQueryUsed,
+    passUsed,
   };
 }
+

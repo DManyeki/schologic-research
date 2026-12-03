@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import type {
   ColumnVerifyCheck,
+  GeoCandidateOption,
   GeoLogoCohort,
   GeoLogoOverviewPayload,
   GeoLogoRowItem,
@@ -47,7 +48,7 @@ const COHORT_TABS: Array<{
     id: "needs_research",
     step: "02",
     label: "Research Missing Geo",
-    shortDesc: "Live Gemini Maps grounding for gaps",
+    shortDesc: "Command Code (1-req search) & Gemini Maps for gaps",
   },
   {
     id: "logos",
@@ -69,10 +70,26 @@ const COHORT_TABS: Array<{
   },
 ];
 
-const RESEARCH_MODELS = [
-  { id: "gemini-4-hydrogen", label: "Gemini 4 Hydrogen (Maps Grounding)" },
-  { id: "gemini-3.1-flash-lite", label: "Gemini 3.1 Flash Lite" },
-  { id: "gemini-3.5-flash", label: "Gemini 3.5 Flash" },
+const RESEARCH_MODELS: Array<{
+  id: string;
+  label: string;
+  provider: "commandcode" | "gemini";
+}> = [
+  {
+    id: "deepseek/deepseek-v4.1-flash",
+    label: "Command Code · DeepSeek v4.1 Flash (Default)",
+    provider: "commandcode",
+  },
+  {
+    id: "stealth/glyph-cluster:free",
+    label: "Command Code · Glyph Cluster Free",
+    provider: "commandcode",
+  },
+  {
+    id: "gemini-4-hydrogen",
+    label: "Gemini 4 Hydrogen (Maps Grounding)",
+    provider: "gemini",
+  },
 ];
 
 function formatBytes(bytes: number): string {
@@ -82,7 +99,7 @@ function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
-function isSafeHttpUrl(raw: string | null | undefined): boolean {
+function isSafeHttpUrl(raw: string | null | undefined): raw is string {
   if (!raw) return false;
   try {
     const u = new URL(raw);
@@ -103,13 +120,14 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
 
   const [activeCohort, setActiveCohort] = useState<GeoLogoCohort>("staged_sync");
   const [searchQuery, setSearchQuery] = useState("");
-  const [stagedFilter, setStagedFilter] = useState<"all" | "pass" | "flagged">("all");
+  const [stagedFilter, setStagedFilter] = useState<"all" | "pass" | "flagged" | "multi">("all");
   const [selectedRowId, setSelectedRowId] = useState<string | null>(null);
   const [checkedIds, setCheckedIds] = useState<Set<string>>(new Set());
 
   const [banner, setBanner] = useState<{
     kind: "success" | "error" | "info";
     text: string;
+    action?: { label: string; onClick: () => void };
   } | null>(null);
 
   // Phase 1 Staged Sync state
@@ -132,13 +150,17 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
     }>;
   } | null>(null);
 
-  // Phase 2 Live Geo Research state
-  const [researchModel, setResearchModel] = useState("gemini-4-hydrogen");
+  // Phase 2 Live Research state (Command Code DeepSeek default + 2 alternatives)
+  const [researchModel, setResearchModel] = useState("deepseek/deepseek-v4.1-flash");
   const [researchHint, setResearchHint] = useState("");
   const [researchingIds, setResearchingIds] = useState<Set<string>>(new Set());
   const [researchById, setResearchById] = useState<
     Record<string, GeoResearchCandidate>
   >({});
+  const [activeCandidateIdByRow, setActiveCandidateIdByRow] = useState<
+    Record<string, string>
+  >({});
+  const [isSavingCandidateSelection, setIsSavingCandidateSelection] = useState(false);
   const [batchResearchProgress, setBatchResearchProgress] = useState<{
     current: number;
     total: number;
@@ -224,7 +246,8 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
       if (activeCohort === "staged_sync") {
         if (
           stagedFilter === "pass" &&
-          row.stagedCandidate?.validationStatus !== "pass"
+          (row.stagedCandidate?.validationStatus !== "pass" ||
+            row.hasMultipleCandidates)
         ) {
           return false;
         }
@@ -232,6 +255,9 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
           stagedFilter === "flagged" &&
           row.stagedCandidate?.validationStatus === "pass"
         ) {
+          return false;
+        }
+        if (stagedFilter === "multi" && !row.hasMultipleCandidates) {
           return false;
         }
       }
@@ -248,6 +274,45 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
     return cohortRows.find((r) => r.id === selectedRowId) ?? cohortRows[0];
   }, [cohortRows, selectedRowId]);
 
+  const getRowGeoCandidates = useCallback(
+    (row: GeoLogoRowItem): GeoCandidateOption[] => {
+      const fresh = researchById[row.id];
+      if (fresh && fresh.geoCandidates && fresh.geoCandidates.length > 0) {
+        return fresh.geoCandidates;
+      }
+      return row.geoCandidates ?? [];
+    },
+    [researchById]
+  );
+
+  const getRowActiveCandidate = useCallback(
+    (row: GeoLogoRowItem): GeoCandidateOption | null => {
+      const cands = getRowGeoCandidates(row);
+      if (cands.length === 0) return null;
+      const pickedId =
+        activeCandidateIdByRow[row.id] ??
+        researchById[row.id]?.selectedCandidateId ??
+        row.selectedCandidateId;
+      if (pickedId) {
+        const match = cands.find((c) => c.id === pickedId);
+        if (match) return match;
+      }
+      return cands[0];
+    },
+    [getRowGeoCandidates, activeCandidateIdByRow, researchById]
+  );
+
+  const getRowHasMultipleCandidates = useCallback(
+    (row: GeoLogoRowItem): boolean => {
+      const fresh = researchById[row.id];
+      if (fresh) {
+        return fresh.candidateResolution === "needs_selection";
+      }
+      return row.hasMultipleCandidates;
+    },
+    [researchById]
+  );
+
   // Clear checked selection when switching cohorts
   useEffect(() => {
     setCheckedIds(new Set());
@@ -255,15 +320,17 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
     setUnlockReason("");
   }, [activeCohort]);
 
-  // Sync inspector editable draft when selected row or research candidate changes
+  // Sync inspector editable draft when selected row, fresh research, or manually selected candidate changes
   useEffect(() => {
     if (!selectedRow) return;
     const researched = researchById[selectedRow.id];
+    const activeCand = getRowActiveCandidate(selectedRow);
     const srcGeo =
-      activeCohort === "needs_research" && researched
-        ? researched.geo
-        : activeCohort === "staged_sync" && selectedRow.stagedCandidate
-        ? selectedRow.stagedCandidate.geo
+      activeCohort === "staged_sync" || activeCohort === "needs_research"
+        ? activeCand?.geo ??
+          researched?.geo ??
+          selectedRow.stagedCandidate?.geo ??
+          selectedRow.geo
         : selectedRow.geo;
 
     setDraftMapsUrl(String(srcGeo?.maps_url ?? ""));
@@ -284,25 +351,26 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
     setDraftAddress(String(srcGeo?.formatted_address ?? ""));
 
     const proposedLoc =
-      activeCohort === "needs_research" && researched?.proposedLocation
-        ? researched.proposedLocation
-        : activeCohort === "staged_sync" &&
-          selectedRow.stagedCandidate?.proposedLocation
-        ? selectedRow.stagedCandidate.proposedLocation
+      activeCohort === "staged_sync" || activeCohort === "needs_research"
+        ? activeCand?.proposedLocation ??
+          researched?.proposedLocation ??
+          selectedRow.stagedCandidate?.proposedLocation ??
+          selectedRow.location
         : selectedRow.location;
     setDraftLocation(proposedLoc || "");
     setDraftApplyLocation(
       Boolean(
         !selectedRow.locationLocked &&
-          ((activeCohort === "needs_research" && researched?.proposedLocation) ||
-            (activeCohort === "staged_sync" &&
-              selectedRow.stagedCandidate?.proposedLocation))
+          (activeCohort === "staged_sync" || activeCohort === "needs_research") &&
+          (activeCand?.proposedLocation ||
+            researched?.proposedLocation ||
+            selectedRow.stagedCandidate?.proposedLocation)
       )
     );
     setCustomLogoUrl("");
     setUploadedLogoDataUrl(null);
     setUnlockTargetCol(null);
-  }, [selectedRow, activeCohort, researchById]);
+  }, [selectedRow, activeCohort, researchById, activeCandidateIdByRow, getRowActiveCandidate]);
 
   const toggleCheck = (id: string) => {
     setCheckedIds((prev) => {
@@ -334,23 +402,28 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
       return;
     }
     const items = rowsToSync
-      .filter((r) => r.stagedCandidate && (!r.geoLocked || !r.locationLocked))
+      .filter((r) => {
+        const activeCand = getRowActiveCandidate(r);
+        return Boolean((activeCand || r.stagedCandidate) && (!r.geoLocked || !r.locationLocked));
+      })
       .map((r) => {
-        const shouldSendGeo = Boolean(!r.geoLocked && !r.isGeoComplete);
+        const activeCand = getRowActiveCandidate(r);
+        const geoToSend = activeCand?.geo ?? r.stagedCandidate?.geo;
+        const locToSend = activeCand?.proposedLocation ?? r.stagedCandidate?.proposedLocation ?? null;
+        const sourceToSend = activeCand?.source ?? r.stagedCandidate?.source ?? "staged_sync";
+        const shouldSendGeo = Boolean(!r.geoLocked && !r.isGeoComplete && geoToSend && Object.keys(geoToSend).length > 0);
         const shouldSendLocation = Boolean(
           syncIncludeLocation &&
             !r.locationLocked &&
             !r.hasCleanLocation &&
-            r.stagedCandidate!.proposedLocation
+            locToSend
         );
         return {
           institutionId: r.id,
-          geo: shouldSendGeo ? r.stagedCandidate!.geo : undefined,
-          location: shouldSendLocation
-            ? r.stagedCandidate!.proposedLocation
-            : null,
+          geo: shouldSendGeo ? geoToSend : undefined,
+          location: shouldSendLocation ? locToSend : null,
           applyLocation: shouldSendLocation,
-          source: r.stagedCandidate!.source,
+          source: sourceToSend,
         };
       })
       .filter((it) => Boolean(it.geo || it.applyLocation));
@@ -450,7 +523,7 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
     }
   };
 
-  // --- Phase 2: Live Gemini Maps Grounding Research ---
+  // --- Phase 2: Column-Scoped Research (Command Code 1-Req Search / Gemini Maps Grounding) ---
   const runResearchForRow = async (
     row: GeoLogoRowItem,
     hint?: string
@@ -475,10 +548,16 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
       });
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data?.error || "Maps grounding research failed.");
+        throw new Error(data?.error || "Targeted research failed.");
       }
       const cand = data.candidate as GeoResearchCandidate;
       setResearchById((prev) => ({ ...prev, [row.id]: cand }));
+      if (cand.selectedCandidateId) {
+        setActiveCandidateIdByRow((prev) => ({
+          ...prev,
+          [row.id]: cand.selectedCandidateId as string,
+        }));
+      }
       return cand;
     } catch (err) {
       setBanner({
@@ -497,6 +576,54 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
     }
   };
 
+  const handleSingleResearch = async (row: GeoLogoRowItem, hint?: string) => {
+    setBanner(null);
+    const cand = await runResearchForRow(row, hint);
+    if (!cand) return;
+
+    if (cand.targetedFields.length === 0) {
+      setBanner({
+        kind: "info",
+        text: `${row.name}: All unlocked columns (geo, location, logo_url) are already complete or clean — skipped research.`,
+      });
+      return;
+    }
+
+    if (cand.savedToStaging) {
+      await loadOverview();
+      onRefreshNeonStatus();
+    }
+
+    const searchTag =
+      cand.searchProviderUsed === "none"
+        ? "dossier only"
+        : cand.searchProviderUsed;
+    const multiNote =
+      cand.candidateResolution === "needs_selection"
+        ? ` Found ${cand.geoCandidates.length} candidates — choose one in the inspector.`
+        : "";
+    const stagingNote = cand.savedToStaging
+      ? " Saved to Neon staging."
+      : cand.stagingSaveNote
+      ? ` ${cand.stagingSaveNote}`
+      : "";
+
+    setBanner({
+      kind: cand.validationStatus === "pass" ? "success" : "info",
+      text: `${row.name}: Researched [${cand.targetedFields.join(", ")}] via ${cand.modelUsed} (${searchTag}) → ${cand.validationStatus.toUpperCase()}.${multiNote}${stagingNote}`,
+      action:
+        activeCohort === "needs_research" && cand.savedToStaging
+          ? {
+              label: "Open in 01 Staged & Dossier Sync →",
+              onClick: () => {
+                setSelectedRowId(row.id);
+                setActiveCohort("staged_sync");
+              },
+            }
+          : undefined,
+    });
+  };
+
   const handleBatchResearch = async () => {
     const targets = cohortRows.filter((r) => checkedIds.has(r.id)).slice(0, 20);
     if (targets.length === 0) return;
@@ -504,6 +631,8 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
     setBatchResearchProgress({ current: 0, total: targets.length });
     setBanner(null);
     let grounded = 0;
+    let multiCount = 0;
+    let savedCount = 0;
     let processedCount = 0;
 
     for (let i = 0; i < targets.length; i++) {
@@ -513,16 +642,86 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
       setBatchResearchProgress({ current: i + 1, total: targets.length });
       const res = await runResearchForRow(row);
       processedCount++;
-      if (res && res.validationStatus === "pass") grounded++;
+      if (res) {
+        if (res.validationStatus === "pass") grounded++;
+        if (res.candidateResolution === "needs_selection") multiCount++;
+        if (res.savedToStaging) savedCount++;
+      }
     }
 
     setBatchResearchProgress(null);
+    if (savedCount > 0) {
+      await loadOverview();
+      onRefreshNeonStatus();
+    }
     setBanner({
       kind: "success",
-      text: `Grounded research ${
+      text: `Research ${
         batchStopRef.current ? "stopped" : "finished"
-      } (${processedCount}/${targets.length} processed, ${grounded} clean pass). Inspect Maps links before saving.`,
+      } (${processedCount}/${targets.length} processed · ${grounded} clean pass · ${multiCount} multi-candidate · ${savedCount} saved to staging).`,
+      action:
+        activeCohort === "needs_research" && savedCount > 0
+          ? {
+              label: "Open in 01 Staged & Dossier Sync →",
+              onClick: () => setActiveCohort("staged_sync"),
+            }
+          : undefined,
     });
+  };
+
+  const handleSaveCandidateSelectionToStaging = async (
+    row: GeoLogoRowItem,
+    cand: GeoCandidateOption
+  ) => {
+    if (!overview?.readiness.neonConnected) {
+      setBanner({
+        kind: "error",
+        text: "Sign in to Neon in Connect & Queue before saving candidate choices to staging.",
+      });
+      return;
+    }
+    setIsSavingCandidateSelection(true);
+    setBanner(null);
+    try {
+      const res = await fetch("/api/geo-logo/select-candidate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", ...neonAuthHeader },
+        body: JSON.stringify({
+          institutionId: row.id,
+          candidateId: cand.id,
+          geo: cand.geo,
+          location: cand.proposedLocation ?? null,
+          applyLocation: Boolean(cand.proposedLocation && !row.locationLocked),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data?.error || "Failed to save candidate choice.");
+      }
+      setActiveCandidateIdByRow((prev) => ({ ...prev, [row.id]: cand.id }));
+      setResearchById((prev) => {
+        if (!prev[row.id]) return prev;
+        const next = { ...prev };
+        delete next[row.id];
+        return next;
+      });
+      setBanner({
+        kind: "success",
+        text: `Selected "${cand.label}" for "${row.name}" in Neon staging. Multi-candidate flag cleared — ready to sync.`,
+      });
+      await loadOverview();
+      onRefreshNeonStatus();
+    } catch (err) {
+      setBanner({
+        kind: "error",
+        text:
+          err instanceof Error
+            ? err.message
+            : "Failed to save candidate choice.",
+      });
+    } finally {
+      setIsSavingCandidateSelection(false);
+    }
   };
 
   const handleApplyDraftGeo = async () => {
@@ -538,18 +737,22 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
     setBanner(null);
     try {
       const researched = researchById[selectedRow.id];
+      const activeCand = getRowActiveCandidate(selectedRow);
       const hasAnyDraftGeo = Boolean(
         draftMapsUrl.trim() ||
           draftLat.trim() ||
           draftLng.trim() ||
           draftAddress.trim()
       );
+      const baseGeo =
+        activeCohort === "staged_sync" || activeCohort === "needs_research"
+          ? activeCand?.geo ??
+            researched?.geo ??
+            selectedRow.stagedCandidate?.geo ??
+            selectedRow.geo
+          : selectedRow.geo;
       const geoPayload: Record<string, unknown> = {
-        ...(activeCohort === "needs_research" && researched
-          ? researched.geo
-          : activeCohort === "staged_sync" && selectedRow.stagedCandidate
-          ? selectedRow.stagedCandidate.geo
-          : selectedRow.geo),
+        ...baseGeo,
         maps_url: draftMapsUrl.trim() || null,
         lat: draftLat.trim() ? Number(draftLat.trim()) : null,
         lng: draftLng.trim() ? Number(draftLng.trim()) : null,
@@ -567,9 +770,10 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
             draftApplyLocation && !selectedRow.locationLocked && draftLocation.trim()
           ),
           source:
-            activeCohort === "needs_research"
-              ? researched?.passUsed || "gemini_maps"
-              : selectedRow.stagedCandidate?.source || "manual",
+            researched?.passUsed ||
+            activeCand?.source ||
+            selectedRow.stagedCandidate?.source ||
+            "manual",
           evidenceUrl: draftMapsUrl.trim() || undefined,
         }),
       });
@@ -903,6 +1107,25 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
   const pct = (n: number) =>
     totalInst > 0 ? `${Math.round((n / totalInst) * 100)}%` : "0%";
 
+  const selectedModelObj =
+    RESEARCH_MODELS.find((m) => m.id === researchModel) ?? RESEARCH_MODELS[0];
+  const isSelectedResearchProviderReady =
+    selectedModelObj.provider === "gemini"
+      ? Boolean(readiness?.geminiConfigured)
+      : Boolean(readiness?.commandCodeConfigured);
+  const researchProviderHint =
+    selectedModelObj.provider === "gemini"
+      ? readiness?.geminiConfigured
+        ? "Maps Grounding"
+        : "Missing GEMINI_API_KEY"
+      : readiness?.commandCodeConfigured
+      ? readiness?.searchProvider === "firecrawl"
+        ? "1-req search: Firecrawl"
+        : readiness?.searchProvider === "tavily"
+        ? "1-req search: Tavily"
+        : "Dossier only (no search key)"
+      : "Missing COMMANDCODE_API_KEY";
+
   return (
     <div className="flex-1 min-h-0 flex flex-col bg-[#0B0F17] text-slate-100 overflow-hidden">
       {/* 4-Metric Coverage Header */}
@@ -1076,11 +1299,22 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
               : "bg-sky-950/40 border-sky-900/70 text-sky-200"
           }`}
         >
-          <span>{banner.text}</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <span>{banner.text}</span>
+            {banner.action && (
+              <button
+                type="button"
+                onClick={banner.action.onClick}
+                className="font-semibold text-sky-300 hover:text-sky-200 underline underline-offset-2 cursor-pointer whitespace-nowrap"
+              >
+                {banner.action.label}
+              </button>
+            )}
+          </div>
           <button
             type="button"
             onClick={() => setBanner(null)}
-            className="text-slate-400 hover:text-slate-200 cursor-pointer"
+            className="text-slate-400 hover:text-slate-200 cursor-pointer shrink-0"
             aria-label="Dismiss message"
           >
             <X className="w-3.5 h-3.5" />
@@ -1191,13 +1425,17 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
                     ["all", "All"],
                     ["pass", "Pass Only"],
                     ["flagged", "Flagged / Mismatch"],
+                    [
+                      "multi",
+                      `Multiple Candidates (${metrics?.multipleCandidatesCount ?? 0})`,
+                    ],
                   ] as const
                 ).map(([key, label]) => (
                   <button
                     key={key}
                     type="button"
                     onClick={() => setStagedFilter(key)}
-                    className={`px-2 py-0.5 rounded cursor-pointer ${
+                    className={`px-2 py-0.5 rounded cursor-pointer whitespace-nowrap font-mono tabular-nums ${
                       stagedFilter === key
                         ? "bg-[#1E293B] text-slate-100 font-medium"
                         : "text-slate-400 hover:text-slate-200"
@@ -1207,7 +1445,7 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
                   </button>
                 ))}
               </div>
-              <label className="inline-flex items-center gap-1.5 text-slate-300 cursor-pointer">
+              <label className="inline-flex items-center gap-1.5 text-slate-300 cursor-pointer whitespace-nowrap">
                 <input
                   type="checkbox"
                   checked={syncIncludeLocation}
@@ -1219,18 +1457,28 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
             </>
           )}
 
-          {activeCohort === "needs_research" && (
-            <select
-              value={researchModel}
-              onChange={(e) => setResearchModel(e.target.value)}
-              className="px-2.5 py-1 text-xs font-mono bg-[#0B0F17] border border-slate-700 rounded text-slate-200 focus:outline-none focus:border-sky-500"
-            >
-              {RESEARCH_MODELS.map((m) => (
-                <option key={m.id} value={m.id} className="bg-[#111827]">
-                  {m.label}
-                </option>
-              ))}
-            </select>
+          {(activeCohort === "staged_sync" || activeCohort === "needs_research") && (
+            <div className="flex items-center gap-2">
+              <select
+                value={researchModel}
+                onChange={(e) => setResearchModel(e.target.value)}
+                aria-label="Research model"
+                className="px-2.5 py-1 text-xs font-mono bg-[#0B0F17] border border-slate-700 rounded text-slate-200 focus:outline-none focus:border-sky-500"
+              >
+                {RESEARCH_MODELS.map((m) => (
+                  <option key={m.id} value={m.id} className="bg-[#111827]">
+                    {m.label}
+                  </option>
+                ))}
+              </select>
+              <span
+                className={`font-mono text-[11px] whitespace-nowrap ${
+                  isSelectedResearchProviderReady ? "text-slate-400" : "text-amber-400"
+                }`}
+              >
+                {researchProviderHint}
+              </span>
+            </div>
           )}
 
           {activeCohort === "verify_lock" && (
@@ -1261,12 +1509,43 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
         <div className="flex items-center gap-2 shrink-0">
           {activeCohort === "staged_sync" && (
             <>
+              {batchResearchProgress ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    batchStopRef.current = true;
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-rose-700 text-white rounded hover:bg-rose-600 cursor-pointer whitespace-nowrap"
+                >
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  Stop ({batchResearchProgress.current}/{batchResearchProgress.total})
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  disabled={checkedIds.size === 0 || !isSelectedResearchProviderReady}
+                  title={
+                    isSelectedResearchProviderReady
+                      ? "Research missing or mismatched geo/location/logo fields for selected rows and save to staging"
+                      : researchProviderHint
+                  }
+                  onClick={handleBatchResearch}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#161F30] border border-sky-700/70 text-sky-300 rounded hover:bg-slate-800 disabled:opacity-40 cursor-pointer whitespace-nowrap"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Research Selected ({Math.min(checkedIds.size, 20)})
+                </button>
+              )}
               <button
                 type="button"
                 disabled={isSyncingBatch || cohortRows.length === 0}
                 onClick={() => {
                   const passing = cohortRows
-                    .filter((r) => r.stagedCandidate?.validationStatus === "pass")
+                    .filter(
+                      (r) =>
+                        r.stagedCandidate?.validationStatus === "pass" &&
+                        !r.hasMultipleCandidates
+                    )
                     .slice(0, 50);
                   handleSyncStagedRows(passing);
                 }}
@@ -1306,12 +1585,17 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
               ) : (
                 <button
                   type="button"
-                  disabled={checkedIds.size === 0 || !readiness?.geminiConfigured}
+                  disabled={checkedIds.size === 0 || !isSelectedResearchProviderReady}
+                  title={
+                    isSelectedResearchProviderReady
+                      ? "Research missing/mismatched geo, location, or logo fields and save results to staging"
+                      : researchProviderHint
+                  }
                   onClick={handleBatchResearch}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-sky-600 text-white rounded hover:bg-sky-500 disabled:opacity-40 cursor-pointer whitespace-nowrap"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
-                  Run Grounded Research ({Math.min(checkedIds.size, 20)})
+                  Run Research ({Math.min(checkedIds.size, 20)})
                 </button>
               )}
             </>
@@ -1483,10 +1767,14 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
                   const isChecked = checkedIds.has(row.id);
                   const isRowResearching = researchingIds.has(row.id);
                   const researched = researchById[row.id];
+                  const rowCands = getRowGeoCandidates(row);
+                  const activeCand = getRowActiveCandidate(row);
+                  const rowHasMulti = getRowHasMultipleCandidates(row);
                   const valStatus =
-                    activeCohort === "needs_research" && researched
-                      ? researched.validationStatus
-                      : row.stagedCandidate?.validationStatus ?? "missing";
+                    activeCand?.validationStatus ??
+                    researched?.validationStatus ??
+                    row.stagedCandidate?.validationStatus ??
+                    "missing";
 
                   return (
                     <tr
@@ -1607,11 +1895,15 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
                         {isRowResearching ? (
                           <span className="inline-flex items-center gap-1 text-sky-400">
                             <Loader2 className="w-3 h-3 animate-spin" />
-                            Grounding
+                            Researching
                           </span>
                         ) : activeCohort === "staged_sync" ||
                           activeCohort === "needs_research" ? (
-                          valStatus === "pass" ? (
+                          rowHasMulti ? (
+                            <span className="text-amber-400">
+                              MULTI CAND ({rowCands.length})
+                            </span>
+                          ) : valStatus === "pass" ? (
                             <span className="text-emerald-400">PASS</span>
                           ) : valStatus === "county_mismatch" ? (
                             <span className="text-rose-400">COUNTY MISMATCH</span>
@@ -1778,28 +2070,65 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
                 )}
               </section>
 
-              {/* PHASE 1 & 2 INSPECTOR: Staged Sync & Live Grounded Geo Research */}
+              {/* PHASE 1 & 2 INSPECTOR: Staged Sync, Multi-Candidate Picker & Targeted Research */}
               {(activeCohort === "staged_sync" ||
-                activeCohort === "needs_research") && (
+                activeCohort === "needs_research") && (() => {
+                const freshRes = researchById[selectedRow.id];
+                const rowCands = getRowGeoCandidates(selectedRow);
+                const activeCand = getRowActiveCandidate(selectedRow);
+                const rowHasMulti = getRowHasMultipleCandidates(selectedRow);
+                const groundingLinks =
+                  freshRes?.groundingLinks?.length
+                    ? freshRes.groundingLinks
+                    : selectedRow.stagedGroundingLinks ?? [];
+                const activeValStatus =
+                  activeCand?.validationStatus ??
+                  freshRes?.validationStatus ??
+                  selectedRow.stagedCandidate?.validationStatus ??
+                  null;
+                const activeValNotes =
+                  activeCand?.validationNotes ??
+                  freshRes?.validationNotes ??
+                  selectedRow.stagedCandidate?.validationNotes ??
+                  [];
+                const activeDistanceKm =
+                  activeCand?.distanceFromCountyKm ??
+                  selectedRow.stagedCandidate?.distanceFromCountyKm ??
+                  null;
+                const lastModel =
+                  freshRes?.modelUsed ?? selectedRow.stagedResearchMeta?.modelUsed;
+                const lastSearch =
+                  freshRes?.searchProviderUsed ??
+                  selectedRow.stagedResearchMeta?.searchProviderUsed;
+                const lastTargeted =
+                  freshRes?.targetedFields ??
+                  selectedRow.stagedResearchMeta?.targetedFields;
+
+                return (
                 <section className="space-y-3.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] uppercase tracking-wider text-slate-400 font-medium flex items-center gap-1.5">
                       <MapPin className="w-3.5 h-3.5 text-sky-400" />
                       {activeCohort === "staged_sync"
-                        ? "Staged / Dossier Geo Candidate"
-                        : "Live Gemini Maps Grounding"}
+                        ? "Staged / Researched Candidate"
+                        : "Targeted Gap Research"}
                     </span>
 
                     <button
                       type="button"
                       disabled={
                         researchingIds.has(selectedRow.id) ||
-                        !readiness?.geminiConfigured
+                        !isSelectedResearchProviderReady
+                      }
+                      title={
+                        isSelectedResearchProviderReady
+                          ? `Research only missing/mismatched fields using ${selectedModelObj.label}`
+                          : researchProviderHint
                       }
                       onClick={() =>
-                        runResearchForRow(selectedRow, researchHint)
+                        handleSingleResearch(selectedRow, researchHint)
                       }
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold bg-sky-600 text-white rounded hover:bg-sky-500 disabled:opacity-40 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold bg-sky-600 text-white rounded hover:bg-sky-500 disabled:opacity-40 cursor-pointer whitespace-nowrap"
                     >
                       {researchingIds.has(selectedRow.id) ? (
                         <Loader2 className="w-3 h-3 animate-spin" />
@@ -1807,9 +2136,34 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
                         <Sparkles className="w-3 h-3" />
                       )}
                       {activeCohort === "staged_sync"
-                        ? "Re-Research Live"
-                        : "Run Maps Grounding"}
+                        ? "Re-Research Mismatch"
+                        : "Run Targeted Research"}
                     </button>
+                  </div>
+
+                  {/* Unboxed Column-Scope & Last Run Metadata */}
+                  <div className="text-[11px] text-slate-400 space-y-1">
+                    <div>
+                      <span className="text-slate-500">Research scope: </span>
+                      {selectedRow.researchTargets.length > 0 ? (
+                        <span className="font-mono text-sky-300">
+                          {selectedRow.researchTargetReasons.join(" · ")}
+                        </span>
+                      ) : (
+                        <span className="font-mono text-emerald-400">
+                          all unlocked fields complete/clean
+                        </span>
+                      )}
+                    </div>
+                    {lastModel && (
+                      <div className="font-mono text-[10px] text-slate-500">
+                        Last run: {lastModel}
+                        {lastSearch ? ` · ${lastSearch}` : ""}
+                        {lastTargeted && lastTargeted.length > 0
+                          ? ` · targeted [${lastTargeted.join(", ")}]`
+                          : ""}
+                      </div>
+                    )}
                   </div>
 
                   {/* Optional hint for targeted research */}
@@ -1821,51 +2175,202 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
                     className="w-full px-2.5 py-1.5 text-xs bg-[#0B0F17] border border-slate-800 rounded text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-sky-500"
                   />
 
-                  {/* Validation Notes */}
-                  {(() => {
-                    const activeRes =
-                      activeCohort === "needs_research"
-                        ? researchById[selectedRow.id]
-                        : selectedRow.stagedCandidate;
-                    if (!activeRes) return null;
-                    const isPass = activeRes.validationStatus === "pass";
-                    return (
-                      <div
-                        className={`p-3 rounded border text-xs space-y-1.5 ${
-                          isPass
-                            ? "bg-emerald-950/20 border-emerald-900/60 text-emerald-200"
-                            : "bg-amber-950/25 border-amber-900/60 text-amber-200"
-                        }`}
-                      >
-                        <div className="flex items-center justify-between font-mono text-[11px] font-semibold">
-                          <span>
-                            VALIDATION: {activeRes.validationStatus.toUpperCase()}
-                          </span>
-                          {"distanceFromCountyKm" in activeRes &&
-                            activeRes.distanceFromCountyKm != null && (
-                              <span className="tabular-nums">
-                                {activeRes.distanceFromCountyKm} km from county center
-                              </span>
-                            )}
-                        </div>
-                        {activeRes.validationNotes.map((n, i) => (
-                          <p key={i} className="text-[11px] opacity-90 leading-snug">
-                            {n}
-                          </p>
-                        ))}
+                  {/* Multi-Candidate Manual Selection Panel */}
+                  {rowCands.length > 1 && (
+                    <div className="p-3 rounded bg-[#0B0F17] border border-slate-800 space-y-2.5">
+                      <div className="flex items-center justify-between gap-2 text-[11px]">
+                        <span className="uppercase tracking-wider font-medium text-slate-300">
+                          Candidate Selection ({rowCands.length})
+                        </span>
+                        <span
+                          className={`font-mono font-semibold ${
+                            rowHasMulti
+                              ? "text-amber-400"
+                              : selectedRow.candidateResolution === "resolved_manual"
+                              ? "text-emerald-400"
+                              : "text-sky-400"
+                          }`}
+                        >
+                          {rowHasMulti
+                            ? "SELECT MANUALLY"
+                            : selectedRow.candidateResolution === "resolved_manual"
+                            ? "MANUAL CHOICE SAVED"
+                            : "AUTO-RANKED"}
+                        </span>
                       </div>
-                    );
-                  })()}
 
-                  {/* Grounding Links (Mandatory display for Google Maps grounding URIs) */}
-                  {researchById[selectedRow.id]?.groundingLinks?.length ? (
+                      <div className="space-y-1.5">
+                        {rowCands.map((cand) => {
+                          const isPicked = activeCand?.id === cand.id;
+                          const candLat = cand.geo.lat ?? cand.geo.latitude;
+                          const candLng = cand.geo.lng ?? cand.geo.longitude;
+                          return (
+                            <label
+                              key={cand.id}
+                              onClick={() =>
+                                setActiveCandidateIdByRow((prev) => ({
+                                  ...prev,
+                                  [selectedRow.id]: cand.id,
+                                }))
+                              }
+                              className={`block p-2.5 rounded border cursor-pointer transition-colors ${
+                                isPicked
+                                  ? "border-sky-500 bg-[#161F30]"
+                                  : "border-slate-800 bg-[#0F1521] hover:border-slate-700"
+                              }`}
+                            >
+                              <div className="flex items-start gap-2">
+                                <input
+                                  type="radio"
+                                  name={`cand-${selectedRow.id}`}
+                                  checked={isPicked}
+                                  onChange={() =>
+                                    setActiveCandidateIdByRow((prev) => ({
+                                      ...prev,
+                                      [selectedRow.id]: cand.id,
+                                    }))
+                                  }
+                                  className="mt-0.5 accent-sky-500 shrink-0"
+                                />
+                                <div className="min-w-0 flex-1 space-y-1">
+                                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                                    <span className="font-medium text-slate-100 truncate">
+                                      {cand.label}
+                                    </span>
+                                    <span
+                                      className={`font-mono shrink-0 ${
+                                        cand.validationStatus === "pass"
+                                          ? "text-emerald-400"
+                                          : cand.validationStatus === "county_mismatch"
+                                          ? "text-rose-400"
+                                          : "text-amber-400"
+                                      }`}
+                                    >
+                                      {cand.validationStatus.toUpperCase()}
+                                    </span>
+                                  </div>
+                                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono tabular-nums text-[10px] text-slate-400">
+                                    {candLat != null && candLng != null && (
+                                      <span>
+                                        {Number(candLat).toFixed(5)}, {Number(candLng).toFixed(5)}
+                                      </span>
+                                    )}
+                                    {cand.distanceFromCountyKm != null && (
+                                      <span>· {cand.distanceFromCountyKm} km</span>
+                                    )}
+                                    {isSafeHttpUrl(cand.geo.maps_url) && (
+                                      <a
+                                        href={cand.geo.maps_url}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        onClick={(e) => e.stopPropagation()}
+                                        className="inline-flex items-center gap-0.5 text-sky-400 hover:underline"
+                                      >
+                                        · Maps
+                                        <ExternalLink className="w-2.5 h-2.5" />
+                                      </a>
+                                    )}
+                                  </div>
+                                  {cand.geo.formatted_address && (
+                                    <div className="text-[11px] text-slate-300 truncate">
+                                      {cand.geo.formatted_address}
+                                    </div>
+                                  )}
+                                  {(cand.notes || cand.validationNotes[0]) && (
+                                    <div className="text-[10px] text-slate-400 leading-snug">
+                                      {cand.notes || cand.validationNotes[0]}
+                                    </div>
+                                  )}
+                                </div>
+                              </div>
+                            </label>
+                          );
+                        })}
+                      </div>
+
+                      {activeCand && (
+                        <button
+                          type="button"
+                          disabled={
+                            isSavingCandidateSelection || !readiness?.neonConnected
+                          }
+                          onClick={() =>
+                            handleSaveCandidateSelectionToStaging(
+                              selectedRow,
+                              activeCand
+                            )
+                          }
+                          className="w-full py-1.5 text-xs font-medium bg-[#161F30] border border-sky-700/70 text-sky-300 rounded hover:bg-slate-800 disabled:opacity-40 cursor-pointer flex items-center justify-center gap-1.5"
+                        >
+                          {isSavingCandidateSelection && (
+                            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          )}
+                          Save Selected Candidate to Staging
+                        </button>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Discovered Logo Notice (when logo_url was targeted in research) */}
+                  {(freshRes?.proposedLogoUrl || freshRes?.logoCandidateRejectedReason) && (
+                    <div className="p-2.5 rounded bg-[#0B0F17] border border-slate-800 text-[11px] space-y-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-sky-400">
+                          {freshRes.proposedLogoUrl
+                            ? "LOGO DISCOVERED (STAGED)"
+                            : "LOGO CANDIDATE REJECTED"}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setActiveCohort("logos")}
+                          className="text-sky-300 hover:underline cursor-pointer whitespace-nowrap"
+                        >
+                          Review in 03 Logos &amp; Bucket →
+                        </button>
+                      </div>
+                      <div className="font-mono text-[10px] text-slate-400 truncate">
+                        {freshRes.proposedLogoUrl || freshRes.logoCandidateRejectedReason}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Validation Notes */}
+                  {activeValStatus && (
+                    <div
+                      className={`p-3 rounded border text-xs space-y-1.5 ${
+                        activeValStatus === "pass"
+                          ? "bg-emerald-950/20 border-emerald-900/60 text-emerald-200"
+                          : "bg-amber-950/25 border-amber-900/60 text-amber-200"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between font-mono text-[11px] font-semibold">
+                        <span>
+                          VALIDATION: {activeValStatus.toUpperCase()}
+                        </span>
+                        {activeDistanceKm != null && (
+                          <span className="tabular-nums">
+                            {activeDistanceKm} km from county center
+                          </span>
+                        )}
+                      </div>
+                      {activeValNotes.map((n, i) => (
+                        <p key={i} className="text-[11px] opacity-90 leading-snug">
+                          {n}
+                        </p>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Grounding & Search Links (Persisted in Staging or Fresh) */}
+                  {groundingLinks.length > 0 && (
                     <div className="p-3 rounded bg-[#0B0F17] border border-slate-800 space-y-1.5">
                       <div className="text-[11px] font-semibold text-sky-400 uppercase tracking-wider">
-                        Google Maps &amp; Web Grounding Links
+                        Maps &amp; Web Evidence Links
                       </div>
                       <ul className="space-y-1">
-                        {researchById[selectedRow.id].groundingLinks.map(
-                          (link) => (
+                        {groundingLinks
+                          .filter((link) => isSafeHttpUrl(link.uri))
+                          .map((link) => (
                             <li key={link.uri}>
                               <a
                                 href={link.uri}
@@ -1879,11 +2384,10 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
                                 </span>
                               </a>
                             </li>
-                          )
-                        )}
+                          ))}
                       </ul>
                     </div>
-                  ) : null}
+                  )}
 
                   {/* Editable Geo & Location Fields */}
                   <div className="space-y-2.5 text-xs">
@@ -1999,7 +2503,8 @@ export const GeoLogosView: React.FC<GeoLogosViewProps> = ({
                     </button>
                   </div>
                 </section>
-              )}
+                );
+              })()}
 
               {/* PHASE 3 INSPECTOR: Logo Discovery, WebP/SVG Optimization & S3 Upload */}
               {activeCohort === "logos" && (

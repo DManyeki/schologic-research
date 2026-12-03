@@ -362,6 +362,36 @@ export type GeoValidationStatus =
   | 'invalid_coords'
   | 'missing';
 
+export type GeoLogoTargetField = 'geo' | 'location' | 'logo_url';
+
+export type GeoCandidateSource =
+  | 'neon_staging'
+  | 'local_dossier'
+  | 'both'
+  | 'research_primary'
+  | 'research_alt'
+  | 'canonical_upgrade';
+
+export interface GeoCandidateOption {
+  id: string;
+  source: GeoCandidateSource;
+  label: string;
+  geo: GeoObject;
+  proposedLocation: string | null;
+  locationAction: 'keep_canonical' | 'backfill_empty' | 'replace_dirty' | 'none';
+  validationStatus: GeoValidationStatus;
+  validationNotes: string[];
+  distanceFromCountyKm?: number | null;
+  confidence?: 'high' | 'medium' | 'low';
+  notes?: string;
+}
+
+export type CandidateResolutionStatus =
+  | 'single_clear'
+  | 'resolved_manual'
+  | 'needs_selection'
+  | 'none';
+
 export interface GeoSyncCandidate {
   source: 'neon_staging' | 'local_dossier' | 'both';
   geo: GeoObject;
@@ -370,6 +400,7 @@ export interface GeoSyncCandidate {
   validationStatus: GeoValidationStatus;
   validationNotes: string[];
   distanceFromCountyKm?: number | null;
+  selectedCandidateId?: string;
 }
 
 export interface GeoGroundingLink {
@@ -381,14 +412,26 @@ export interface GeoGroundingLink {
 export interface GeoResearchCandidate {
   institutionId: string;
   geo: GeoObject;
+  geoCandidates: GeoCandidateOption[];
+  selectedCandidateId: string | null;
+  candidateResolution: CandidateResolutionStatus;
   proposedLocation: string | null;
   locationAction: 'keep_canonical' | 'backfill_empty' | 'replace_dirty' | 'none';
+  proposedLogoUrl?: string | null;
+  logoCandidateRejectedReason?: string | null;
+  targetedFields: GeoLogoTargetField[];
+  skippedCleanOrLockedFields: GeoLogoTargetField[];
   validationStatus: GeoValidationStatus;
   validationNotes: string[];
   groundingLinks: GeoGroundingLink[];
   rawSummary: string;
   modelUsed: string;
-  passUsed: 'google_maps' | 'google_search_fallback' | 'mixed';
+  providerUsed: 'commandcode' | 'gemini';
+  searchProviderUsed?: 'firecrawl' | 'tavily' | 'google_maps' | 'google_search' | 'none';
+  searchQueryUsed?: string | null;
+  savedToStaging?: boolean;
+  stagingSaveNote?: string;
+  passUsed: 'commandcode_search' | 'commandcode_dossier' | 'google_maps' | 'google_search_fallback' | 'mixed';
 }
 
 export interface LogoCandidateItem {
@@ -445,6 +488,21 @@ export interface GeoLogoRowItem {
   locationLocked: boolean;
   logoLocked: boolean;
   stagedCandidate: GeoSyncCandidate | null;
+  geoCandidates: GeoCandidateOption[];
+  selectedCandidateId: string | null;
+  candidateResolution: CandidateResolutionStatus;
+  hasMultipleCandidates: boolean;
+  researchTargets: GeoLogoTargetField[];
+  researchTargetReasons: string[];
+  stagedGroundingLinks?: GeoGroundingLink[];
+  stagedResearchMeta?: {
+    modelUsed?: string;
+    providerUsed?: string;
+    searchProviderUsed?: string;
+    researchedAt?: string;
+    targetedFields?: GeoLogoTargetField[];
+    rawSummary?: string;
+  } | null;
   logoCandidates: LogoCandidateItem[];
   cohorts: GeoLogoCohort[];
 }
@@ -460,6 +518,8 @@ export interface GeoLogoOverviewPayload {
     s3PublicBaseUrl: string | null;
     s3MissingVars: string[];
     geminiConfigured: boolean;
+    commandCodeConfigured: boolean;
+    searchProvider: 'firecrawl' | 'tavily' | 'none';
   };
   metrics: {
     totalInstitutions: number;
@@ -470,6 +530,7 @@ export interface GeoLogoOverviewPayload {
     geoCoordsCount: number;
     missingGeoCount: number;
     stagedReadyCount: number;
+    multipleCandidatesCount: number;
     locationFilledCount: number;
     locationCleanCount: number;
     logoPresentCount: number;
@@ -483,5 +544,6 @@ export interface GeoLogoOverviewPayload {
   rows: GeoLogoRowItem[];
   sourceMode: 'neon' | 'local_dossiers_only';
 }
+
 
 

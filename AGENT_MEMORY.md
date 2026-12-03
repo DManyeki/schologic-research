@@ -82,13 +82,21 @@ CREATE INDEX IF NOT EXISTS idx_institutions_locked_fields_gin
 
 ## 4. Approved 5-Phase Execution Workflow (`2. Geo & Logos` Tab)
 
-1. **Phase 0 — Readiness & Lock Guard**: Verify Neon Auth session, lock column migration (`locked_fields`, `column_state_jsonb`), S3 bucket readiness, and `GEMINI_API_KEY`.
-2. **Phase 1 — Staged & Dossier Sync (`staged_sync`)**: Sync pre-existing `geo` (`maps_url` + `lat`/`lng`) and safe empty/dirty `location` from both Neon `institution_research_staging` and local `data/evidence/institutions/*/dossier.json`. Validates Kenya bounds, 47-county centroid radius, and flags Nominatim town-only pins.
-3. **Phase 2 — Live Grounded Research (`needs_research`)**: Two-pass Gemini lookup (`gemini-4-hydrogen` default):
-   - Pass A: Google Maps grounding (`tools: [{ googleMaps: {} }]`, strictly no `responseMimeType`/`responseSchema`), biased to the county centroid, extracting `groundingChunks.maps.uri` (displayed as clickable external links) and `placeId`.
-   - Pass A2 (automatic fallback): Google Search grounding (`tools: [{ googleSearch: {} }]`) if Maps grounding returned no Maps URI **or** lacked decimal coordinates (ensuring both `maps_url` and `lat`/`lng` are found).
-   - Pass B: Structured JSON normalization into schema-compliant `geo` + clean `location`.
-4. **Phase 3 — Logo Fetch, Optimize & Self-Host (`logos`)**: Collect candidates from canonical row, Neon staging, local dossiers, live official-website scrape, or manual upload; preview optimized WebP/SVG on transparency checkerboard; upload to Neon S3 bucket and update `logo_url`.
+1. **Phase 0 — Readiness & Lock Guard**: Verify Neon Auth session, lock column migration (`locked_fields`, `column_state_jsonb`), S3 bucket readiness, `COMMANDCODE_API_KEY` (plus optional `FIRECRAWL_API_KEY` / `TAVILY_API_KEY`), and `GEMINI_API_KEY`.
+2. **Phase 1 — Staged & Dossier Sync (`staged_sync`)**:
+   - Sync pre-existing and newly researched `geo` (`maps_url` + `lat`/`lng`) and safe empty/dirty `location` from Neon `institution_research_staging` and local `data/evidence/institutions/*/dossier.json`.
+   - Independently validates every candidate source (Neon staging, local dossier, live research) against Kenya bounds, 47-county centroid radius, and Nominatim town-only detection.
+   - **Multi-Candidate Ranking & Manual Selection**: Deduplicates overlapping pins (<0.15 km / same `place_id` / same `maps_url`), auto-selects only when a single complete `pass` candidate clearly wins, and flags unresolved ties as `MULTIPLE CANDIDATES` (excluded from bulk "Sync Top 50 Clean Passing"). Operators can inspect and manually pick a candidate via the inspector radio UI and save their selection to staging (`POST /api/geo-logo/select-candidate`) or commit directly to canonical `public.institutions`.
+   - Supports direct single-row (**Re-Research Mismatch**) and batch (**Research Selected**, up to 20 rows) research right from `01 Staged & Dossier Sync`.
+3. **Phase 2 — Column-Scoped Live Research (`needs_research` & `staged_sync`)**:
+   - **Research Models**:
+     - Default: **Command Code · `deepseek-v4.1-flash`**
+     - Alternative 1: **Command Code · `stealth/glyph-cluster:free`**
+     - Alternative 2: **Gemini · `gemini-4-hydrogen`** (native Google Maps grounding without `responseMimeType`/`responseSchema`, plus Google Search fallback when coords/logo are needed).
+   - **Strict 1-Request Search Cap**: Command Code runs execute **at most ONE** external web search call per institution (Firecrawl when `FIRECRAWL_API_KEY` is configured, falling back to Tavily only if Firecrawl is absent or fails).
+   - **Strict Column Scoping**: Server recomputes unlocked missing/mismatched fields among `geo`, `location`, and `logo_url` (`computeGeoLogoResearchTargets`), passes prior mismatch warnings and local dossier facts into the prompt, and skips locked or already clean/complete columns.
+   - **Staging Persistence**: All live research outputs automatically upsert into `institution_research_staging` (preserving existing `research_data` keys and storing candidates, metadata, and grounding links under `research_data.geo_research`) and log an audit row in `research_runs`, making every researched institution immediately accessible from `01 Staged & Dossier Sync`.
+4. **Phase 3 — Logo Fetch, Optimize & Self-Host (`logos`)**: Collect candidates from canonical row, Neon staging (including newly researched `proposed_logo_url`), local dossiers, live official-website scrape, or manual upload; preview optimized WebP/SVG on transparency checkerboard; upload to Neon S3 bucket and update `logo_url`.
 5. **Phase 4 — Focused Verification & Permanent Locking (`verify_lock` -> `locked_archive`)**:
    - `geo`: Must pass county validation AND have **both** valid `maps_url` AND Kenya-bounded `lat`/`lng`.
    - `location`: Must be non-empty, no Plus Code, and distinct from `county`.
@@ -101,9 +109,9 @@ CREATE INDEX IF NOT EXISTS idx_institutions_locked_fields_gin
 
 - **Completed**:
   - All 5 phases implemented across backend (`server.ts`, `server/neonClient.ts`, `server/pipelineEngine.ts`, `server/geoLogoPipeline.ts`, `server/logoService.ts`, `server/researchRunner.ts`) and frontend (`GeoLogosView.tsx`, `TopBar.tsx`, `ConflictsSyncView.tsx`, `DiffWorkspace.tsx`, `App.tsx`, `dataParser.ts`).
-  - Neon S3 bucket secrets (`AWS_ENDPOINT_URL_S3`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `AWS_S3_BUCKET="logo"`) and the Neon `locked_fields` + `column_state_jsonb` SQL migration are configured and live; the setup drawer and readiness strip were removed from `GeoLogosView` to maximize table/inspector workspace.
+  - Command Code (`deepseek-v4.1-flash` default, `stealth/glyph-cluster:free`) + Gemini (`gemini-4-hydrogen`) targeted Geo/Location/Logo research with strict 1-request Firecrawl/Tavily cap, automatic Neon staging upsert, direct research from `01 Staged & Dossier Sync`, and multi-candidate manual picker UI (`POST /api/geo-logo/select-candidate`).
   - Per-column coverage strip live in **2. Geo & Logos** tracking exact counts for `geo` (complete vs. partial / `maps_url` / `coords`), `location` (clean vs. filled / missing), `logo_url` (total vs. bucket-hosted / external), and permanently locked columns.
 - **Remaining Operational Notes**:
-  1. Sign in to Neon in **1. Connect & Queue** whenever running live writes.
+  1. Sign in to Neon in **1. Connect & Queue** whenever running live writes or persisting research to `institution_research_staging`.
   2. Confirm `logo` bucket access level is `public_read` in Neon Object Storage if any live HTTP check returns 403.
-  3. Ensure `GEMINI_API_KEY` is set in server secrets before running Phase 2 live Maps research.
+  3. Ensure `COMMANDCODE_API_KEY` (plus `FIRECRAWL_API_KEY` or `TAVILY_API_KEY` for 1-request web search) and/or `GEMINI_API_KEY` are set in server secrets before running live research.

@@ -7,6 +7,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { GoogleGenAI, ThinkingLevel, Type } from "@google/genai";
 import type {
+  GeoLogoTargetField,
   GroundSource,
   VerifyInstitutionRequest,
   VerifyInstitutionResponse,
@@ -25,6 +26,7 @@ import {
   patchInstitutionResilient,
   probeLockSchemaReady,
   probeNeonAuthCapabilities,
+  resolveS3BucketConfig,
   revokeNeonSession,
   upsertStagingInNeon,
   type PipelineQueueName,
@@ -38,6 +40,8 @@ import {
   computeStagingDiffAndConflicts,
   evaluateDeterministicVerification,
   filterUnlockedUpdates,
+  isValidKenyaCoords,
+  isValidMapsUrl,
   mergeVerifiedFieldsPreservingLocked,
   parseColumnState,
   parseLockedFields,
@@ -46,10 +50,19 @@ import {
 } from "./server/pipelineEngine.ts";
 import { runStage1Research } from "./server/researchRunner.ts";
 import {
+  buildGeoCandidateCollection,
   buildGeoLogoOverview,
+  collectLogoCandidatesForRow,
+  computeGeoLogoResearchTargets,
+  DEFAULT_GEO_RESEARCH_MODEL,
+  GEO_RESEARCH_ALLOWED_MODELS,
+  getCommandCodeApiKey,
   isCleanLocationString,
+  isSelfHostedLogoUrl,
+  loadLocalDossierIndex,
   normalizeGeoPayload,
-  researchGeoWithGemini,
+  parseGeoObject,
+  researchGeoLocationLogo,
 } from "./server/geoLogoPipeline.ts";
 import {
   discoverLogosFromWebsite,
@@ -1304,9 +1317,11 @@ app.get("/api/geo-logo/overview", async (req, res) => {
   try {
     const sessionToken = extractBearerSessionToken(req.headers.authorization);
     const geminiConfigured = getApiKeyCandidates().length > 0;
+    const commandCodeConfigured = Boolean(getCommandCodeApiKey());
     const overview = await buildGeoLogoOverview({
       sessionToken,
       geminiConfigured,
+      commandCodeConfigured,
     });
     res.json(overview);
   } catch (err) {
@@ -1508,6 +1523,7 @@ app.post("/api/geo-logo/sync-staged", async (req, res) => {
 
 app.post("/api/geo-logo/research-geo", async (req, res) => {
   try {
+    const sessionToken = extractBearerSessionToken(req.headers.authorization);
     const body = (req.body ?? {}) as {
       institution?: {
         id: string;
@@ -1519,46 +1535,351 @@ app.post("/api/geo-logo/research-geo", async (req, res) => {
       };
       model?: string;
       researcherHint?: string;
+      targetFields?: string[];
     };
 
-    if (!body.institution?.id || !body.institution?.name) {
+    const rawId = String(body.institution?.id ?? "").trim();
+    const rawName = String(body.institution?.name ?? "").trim();
+    if (!rawId || !rawName) {
       res.status(400).json({ error: "institution.id and institution.name are required." });
       return;
     }
-
-    const candidates = getApiKeyCandidates();
-    if (candidates.length === 0) {
-      res.status(401).json({
-        error: "GEMINI_API_KEY is not configured in Settings > Secrets.",
-      });
+    if (!/^[A-Za-z0-9._-]{2,120}$/.test(rawId)) {
+      res.status(400).json({ error: "Invalid institution ID format." });
       return;
     }
 
     const selectedModel =
-      body.model && ALLOWED_MODELS.has(body.model)
+      body.model && GEO_RESEARCH_ALLOWED_MODELS.has(body.model)
         ? body.model
-        : "gemini-4-hydrogen";
+        : DEFAULT_GEO_RESEARCH_MODEL;
+    const isGeminiModel = selectedModel.startsWith("gemini-");
 
-    const ai = createGeminiClient(candidates[0].key);
-    const result = await researchGeoWithGemini({
+    let ai: GoogleGenAI | null = null;
+    if (isGeminiModel) {
+      const candidates = getApiKeyCandidates();
+      if (candidates.length === 0) {
+        res.status(401).json({
+          error: "GEMINI_API_KEY is not configured in Settings > Secrets.",
+        });
+        return;
+      }
+      ai = createGeminiClient(candidates[0].key);
+    } else if (!getCommandCodeApiKey()) {
+      res.status(401).json({
+        error:
+          "COMMANDCODE_API_KEY is not configured in Settings > Secrets. Add it or switch to Gemini 4 Hydrogen.",
+      });
+      return;
+    }
+
+    // Fetch authoritative canonical & staging rows from Neon when connected
+    let canonicalRow: Record<string, unknown> | null = null;
+    let stagingRow: Record<string, unknown> | null = null;
+    let neonBundleLoaded = false;
+    try {
+      const bundle = await fetchInstitutionBundle(rawId, sessionToken);
+      canonicalRow = bundle.institution;
+      stagingRow = bundle.staging;
+      neonBundleLoaded = Boolean(canonicalRow);
+    } catch {
+      // Allow local/offline research preview when Neon is not authenticated
+    }
+
+    const dossierIndex = loadLocalDossierIndex();
+    const dossierEntry = dossierIndex.get(rawId);
+    const s3Cfg = await resolveS3BucketConfig();
+
+    const effectiveCanonical: Record<string, unknown> = canonicalRow ?? {
+      id: rawId,
+      name: rawName,
+      county: body.institution?.county ?? "",
+      town: body.institution?.town ?? "",
+      website: body.institution?.website ?? "",
+      location: body.institution?.location ?? "",
+      geo: {},
+      logo_url: "",
+      locked_fields: [],
+    };
+
+    const instCounty = String(effectiveCanonical.county ?? body.institution?.county ?? "").trim();
+    const instTown = String(effectiveCanonical.town ?? body.institution?.town ?? "").trim();
+    const instWebsite = String(effectiveCanonical.website ?? body.institution?.website ?? "").trim();
+    const instLocation = String(effectiveCanonical.location ?? body.institution?.location ?? "").trim();
+    const instGeo = parseGeoObject(effectiveCanonical.geo);
+    const instLogoUrl = String(effectiveCanonical.logo_url ?? "").trim();
+
+    const lockedSet = new Set(parseLockedFields(effectiveCanonical));
+    const geoLocked = lockedSet.has("geo");
+    const locationLocked = lockedSet.has("location");
+    const logoLocked = lockedSet.has("logo_url");
+
+    const isGeoComplete =
+      isValidMapsUrl(instGeo.maps_url) &&
+      isValidKenyaCoords(instGeo.lat ?? instGeo.latitude, instGeo.lng ?? instGeo.longitude);
+    const hasCleanLocation = isCleanLocationString(instLocation, instCounty);
+    const isLogoSelfHosted = isSelfHostedLogoUrl(instLogoUrl, s3Cfg.publicBaseUrl);
+
+    const candidateCollection = buildGeoCandidateCollection({
+      canonicalRow: effectiveCanonical,
+      stagingRow,
+      dossierGeo: dossierEntry?.placesGeo ?? null,
+    });
+    const logoCandidates = collectLogoCandidatesForRow({
+      canonicalRow: effectiveCanonical,
+      stagingRow,
+      dossierLogos: dossierEntry?.logoCandidates ?? [],
+    });
+
+    const computedTargets = computeGeoLogoResearchTargets({
+      geoLocked,
+      locationLocked,
+      logoLocked,
+      isGeoComplete,
+      hasCleanLocation,
+      isLogoSelfHosted,
+      stagedCandidate: candidateCollection.stagedCandidate,
+      candidateResolution: candidateCollection.candidateResolution,
+      logoCandidates,
+    });
+
+    const ALL_GEO_LOGO_FIELDS: GeoLogoTargetField[] = ["geo", "location", "logo_url"];
+    const unlockedIncompleteFields = new Set<GeoLogoTargetField>();
+    if (!geoLocked && !isGeoComplete) unlockedIncompleteFields.add("geo");
+    if (!locationLocked && !hasCleanLocation) unlockedIncompleteFields.add("location");
+    if (!logoLocked && !isLogoSelfHosted) unlockedIncompleteFields.add("logo_url");
+
+    let targetedFields: GeoLogoTargetField[] = [...computedTargets.targets];
+    if (Array.isArray(body.targetFields) && body.targetFields.length > 0) {
+      const requestedValid = body.targetFields.filter(
+        (f): f is GeoLogoTargetField =>
+          (f === "geo" || f === "location" || f === "logo_url") &&
+          unlockedIncompleteFields.has(f)
+      );
+      if (requestedValid.length > 0) {
+        targetedFields = Array.from(new Set(requestedValid));
+      }
+    } else if (
+      targetedFields.length === 0 &&
+      body.researcherHint?.trim() &&
+      unlockedIncompleteFields.has("geo")
+    ) {
+      // Allow explicit operator re-research with a manual hint on unlocked incomplete geo
+      targetedFields = ["geo"];
+    }
+
+    const skippedCleanOrLockedFields = ALL_GEO_LOGO_FIELDS.filter(
+      (f) => !targetedFields.includes(f)
+    );
+
+    const mismatchContext: string[] = [];
+    for (const c of candidateCollection.geoCandidates) {
+      if (c.validationStatus !== "pass") {
+        const coordStr =
+          c.geo.lat != null && c.geo.lng != null ? ` (${c.geo.lat}, ${c.geo.lng})` : "";
+        mismatchContext.push(
+          `${c.label} [${c.validationStatus}]${coordStr}: ${c.validationNotes.join(" ")}`
+        );
+      }
+    }
+
+    const startedAt = new Date().toISOString();
+    const result = await researchGeoLocationLogo({
       ai,
       model: selectedModel,
       institution: {
-        id: body.institution.id,
-        name: body.institution.name,
-        county: body.institution.county ?? "",
-        town: body.institution.town ?? "",
-        website: body.institution.website ?? "",
-        location: body.institution.location ?? "",
+        id: rawId,
+        name: String(effectiveCanonical.name ?? rawName).trim(),
+        county: instCounty,
+        town: instTown,
+        website: instWebsite,
+        location: instLocation,
       },
-      researcherHint: body.researcherHint,
+      canonicalRow: effectiveCanonical,
+      stagingRow,
+      targetedFields,
+      skippedCleanOrLockedFields,
+      mismatchContext,
+      existingCandidates: candidateCollection.geoCandidates,
+      researcherHint:
+        typeof body.researcherHint === "string"
+          ? body.researcherHint.trim().slice(0, 300)
+          : undefined,
     });
+
+    // Auto-persist research outputs into Neon institution_research_staging so they immediately return to 01 Staged & Dossier Sync
+    if (targetedFields.length > 0) {
+      if (!neonBundleLoaded && !sessionToken) {
+        result.savedToStaging = false;
+        result.stagingSaveNote =
+          "Sign in to Neon to persist research outputs to institution_research_staging.";
+      } else {
+        try {
+          const existingResearchData =
+            stagingRow?.research_data &&
+            typeof stagingRow.research_data === "object" &&
+            !Array.isArray(stagingRow.research_data)
+              ? { ...(stagingRow.research_data as Record<string, unknown>) }
+              : {};
+
+          const finishedAt = new Date().toISOString();
+          existingResearchData.geo_research = {
+            model_used: result.modelUsed,
+            provider_used: result.providerUsed,
+            search_provider_used: result.searchProviderUsed,
+            search_query_used: result.searchQueryUsed,
+            targeted_fields: result.targetedFields,
+            researched_at: finishedAt,
+            raw_summary: result.rawSummary,
+            grounding_links: result.groundingLinks,
+            candidates: result.geoCandidates.slice(0, 4).map((c) => ({
+              id: c.id,
+              source: c.source,
+              label: c.label,
+              geo: c.geo,
+              proposedLocation: c.proposedLocation,
+              locationAction: c.locationAction,
+              validationStatus: c.validationStatus,
+              validationNotes: c.validationNotes,
+              distanceFromCountyKm: c.distanceFromCountyKm,
+              confidence: c.confidence ?? null,
+              notes: c.notes ?? null,
+            })),
+            selected_candidate_id:
+              result.candidateResolution === "single_clear"
+                ? result.selectedCandidateId
+                : null,
+            proposed_logo_url: result.proposedLogoUrl ?? null,
+          };
+
+          const stagingPatch: Record<string, unknown> = {
+            research_data: existingResearchData,
+            research_status: "researched",
+            executed_by: "veritashe:geo_logo_research",
+          };
+
+          if (targetedFields.includes("geo") && Object.keys(result.geo).length > 0) {
+            stagingPatch.geo = result.geo;
+          }
+          if (
+            targetedFields.includes("location") &&
+            result.proposedLocation &&
+            isCleanLocationString(result.proposedLocation, instCounty)
+          ) {
+            stagingPatch.location = result.proposedLocation.trim();
+          }
+          if (targetedFields.includes("logo_url") && result.proposedLogoUrl) {
+            stagingPatch.logo_url = result.proposedLogoUrl;
+          }
+
+          await upsertStagingInNeon(rawId, stagingPatch, sessionToken);
+
+          await insertResearchRunInNeon(
+            {
+              institution_id: rawId,
+              started_at: startedAt,
+              finished_at: finishedAt,
+              model: result.modelUsed,
+              outcome:
+                result.validationStatus === "pass" ? "success" : result.validationStatus,
+              executed_by: "veritashe:geo_logo_research",
+            },
+            sessionToken
+          ).catch(() => {});
+
+          result.savedToStaging = true;
+          result.stagingSaveNote =
+            "Saved to Neon staging — accessible in 01 Staged & Dossier Sync.";
+        } catch (saveErr) {
+          result.savedToStaging = false;
+          result.stagingSaveNote =
+            saveErr instanceof Error
+              ? `Could not persist to Neon staging: ${saveErr.message}`
+              : "Could not persist to Neon staging.";
+        }
+      }
+    }
 
     res.json({ candidate: result });
   } catch (err) {
     res.status(500).json({
       error:
-        err instanceof Error ? err.message : "Grounded Maps/Geo research failed.",
+        err instanceof Error ? err.message : "Targeted Geo/Location/Logo research failed.",
+    });
+  }
+});
+
+app.post("/api/geo-logo/select-candidate", async (req, res) => {
+  try {
+    const sessionToken = extractBearerSessionToken(req.headers.authorization);
+    const body = (req.body ?? {}) as {
+      institutionId?: string;
+      candidateId?: string;
+      geo?: Record<string, unknown>;
+      location?: string | null;
+      applyLocation?: boolean;
+    };
+
+    const instId = String(body.institutionId ?? "").trim();
+    const candidateId = String(body.candidateId ?? "").trim();
+    if (!instId || !/^[A-Za-z0-9._-]{2,120}$/.test(instId)) {
+      res.status(400).json({ error: "Valid institutionId is required." });
+      return;
+    }
+    if (!candidateId || candidateId.length > 120) {
+      res.status(400).json({ error: "Valid candidateId is required." });
+      return;
+    }
+
+    const bundle = await fetchInstitutionBundle(instId, sessionToken);
+    if (!bundle.institution) {
+      res.status(404).json({ error: "Institution not found in Neon." });
+      return;
+    }
+
+    const county = String(bundle.institution.county ?? "").trim();
+    const existingResearchData =
+      bundle.staging?.research_data &&
+      typeof bundle.staging.research_data === "object" &&
+      !Array.isArray(bundle.staging.research_data)
+        ? { ...(bundle.staging.research_data as Record<string, unknown>) }
+        : {};
+    const existingGeoResearch =
+      existingResearchData.geo_research &&
+      typeof existingResearchData.geo_research === "object" &&
+      !Array.isArray(existingResearchData.geo_research)
+        ? { ...(existingResearchData.geo_research as Record<string, unknown>) }
+        : {};
+
+    existingGeoResearch.selected_candidate_id = candidateId;
+    existingGeoResearch.selected_at = new Date().toISOString();
+    existingResearchData.geo_research = existingGeoResearch;
+
+    const stagingPatch: Record<string, unknown> = {
+      research_data: existingResearchData,
+      research_status: "researched",
+      executed_by: "veritashe:candidate_select",
+    };
+
+    if (body.geo && Object.keys(body.geo).length > 0) {
+      stagingPatch.geo = normalizeGeoPayload(body.geo, "manual_candidate_select");
+    }
+    if (body.applyLocation && body.location) {
+      if (!isCleanLocationString(body.location, county)) {
+        res.status(400).json({
+          error: `Location "${body.location}" violates schema rules (cannot be a Plus Code or equal county "${county}").`,
+        });
+        return;
+      }
+      stagingPatch.location = body.location.trim();
+    }
+
+    const staging = await upsertStagingInNeon(instId, stagingPatch, sessionToken);
+    res.json({ success: true, staging });
+  } catch (err) {
+    res.status(500).json({
+      error:
+        err instanceof Error ? err.message : "Failed to save candidate selection in staging.",
     });
   }
 });
